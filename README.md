@@ -7,7 +7,8 @@
 
   Bezplatný vzdělávací projekt pro všechny, kteří se učí česky jako cizí jazyk.
 
-  [Otevřít Czechly](https://czechly-cz.github.io/czechly/) ·
+  [Otevřít Czechly – GitHub Pages](https://czechly-cz.github.io/czechly/) ·
+  [Vercel – statický náhled](https://czechly-sigma.vercel.app/) ·
   [Lekce](https://czechly-cz.github.io/czechly/#beginner) ·
   [Slovník](https://czechly-cz.github.io/czechly/#dictionary) ·
   [Materiály](https://czechly-cz.github.io/czechly/#materials)
@@ -72,16 +73,16 @@ Pracovní list a slovník se zobrazují podle dostupných publikovaných lekcí.
 | E-mail a heslo | Podporováno v Supabase Auth |
 | Uživatelské jméno | Přihlášení přes Edge Function `czechly-username-login` |
 | SMS / Apple | Není aktivní |
-| Vercel | **Účet Hobby založen, nasazení zatím neověřeno** |
+| Vercel | **Hobby – statické nasazení READY, cloudové přihlášení zatím neaktivní** |
 | Generativní AI | Není připojena; existuje pomocník z výukového obsahu |
 
 Přihlášení, registrace a obnova hesla závisejí na skutečném nastavení Supabase Auth, ověření e-mailu a doručování zpráv. Před veřejným oznámením těchto funkcí je nutné ověřit kompletní uživatelský tok. Správce má přístup k editorské administraci podle přidělené role; nová registrace roli správce automaticky nezískává.
 
 ### Vercel – plánovaný hosting
 
-Soubor [vercel.json](vercel.json) připravuje statické nasazení z `apps/web/public`. **Účet Vercel Hobby je založený. Vytvoření projektu ani nasazení zatím nebylo ověřeno; automatické Git nasazování zůstává vypnuté.** Nebyla objednána žádná doména ani placená služba.
+Soubor [vercel.json](vercel.json) připravuje statické nasazení z `apps/web/public`. **Účet Vercel Hobby a projekt Czechly jsou založeny. První produkční statické nasazení z větve `main` má stav READY. Automatické Git nasazování zůstává vypnuté.** Nebyla objednána žádná doména ani placená služba.
 
-Případná adresa `czechly.vercel.app` je pouze návrh; její dostupnost nebyla potvrzena. Před aktivací je nutné ověřit podmínky bezplatného tarifu, oprávnění k účtu a repozitáři, vlastnictví konkrétní adresy a bezpečnostní nastavení. Na novém hostingu zatím není aktivní cloudový přihlašovací režim. Ještě bude nutné upravit důvěryhodný origin, OAuth návratové URL a zásady ochrany soukromí. Do té doby zůstává jediným hlavním webem GitHub Pages.
+Přidělená a ověřená adresa je [czechly-sigma.vercel.app](https://czechly-sigma.vercel.app/). Server vrací HTTP 200. Adresa `czechly.vercel.app` nebyla ověřena. Před aktivací je nutné ověřit podmínky bezplatného tarifu, oprávnění k účtu a repozitáři, vlastnictví konkrétní adresy a bezpečnostní nastavení. Na novém hostingu zatím není aktivní cloudový přihlašovací režim. Ještě bude nutné upravit důvěryhodný origin, OAuth návratové URL a zásady ochrany soukromí. Do té doby zůstává jediným hlavním webem GitHub Pages.
 
 ## Technologie a struktura
 
@@ -160,7 +161,8 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 - [x] Slovník, knihovna materiálů a pracovní listy
 - [x] Automatické a ruční publikování lekcí
 - [x] Příprava alternativního hostingu
-- [ ] Ověření a případná aktivace Vercelu
+- [x] První statické nasazení Vercel Hobby a ověření HTTP 200
+- [ ] Aktivace synchronizace a cloudového přihlašování na Vercelu
 - [ ] Ověření přihlašovacích toků, obnovy hesla a provozní administrace
 - [ ] Rozšíření dalších lekcí a pravidelného publikačního plánu
 - [ ] Prověření generativního jazykového asistenta
