@@ -14,7 +14,7 @@ const cookie = () => ({ httpOnly: true, sameSite: 'lax' as const, path: '/',
   secure: process.env.NODE_ENV === 'production' });
 const Credentials = z.object({ email: z.string().trim().toLowerCase().email(),
   password: z.string().min(8).max(200) });
-const Register = Credentials.extend({ age15: z.literal(true), uiLang: z.enum(['ru', 'uk', 'cs']) });
+const Register = Credentials.extend({ age15: z.literal(true), uiLang: z.enum(['ru', 'uk', 'cs', 'en']) });
 
 function parse<T extends z.ZodTypeAny>(schema: T, body: unknown): z.infer<T> {
   const r = schema.safeParse(body);

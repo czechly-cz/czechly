@@ -18,6 +18,7 @@ enum Lang {
   ru
   cs
   uk
+  en
 }
 enum Level {
   beginner
@@ -56,9 +57,11 @@ model Lesson {
   title String
   titleRu String
   titleUk String
+  titleEn String?
   textCs String
   textRu String
   textUk String
+  textEn String?
   examples Json
   questions Json
   published Boolean @default(false)

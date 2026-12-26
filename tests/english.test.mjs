@@ -31,3 +31,22 @@ test('English student UI renders lessons, hints, materials and game',()=>{
  run('checked=null;gameAct("gameStart","beginner")');
  assert.equal(run('game.rounds.length'),10);
 });
+test('assistant uses curriculum, follow-ups, no unsupported fabricated answer, legal pages in four languages',()=>{
+ const root={innerHTML:'',addEventListener(){}};
+ const ctx=vm.createContext({document:{querySelector:()=>root,documentElement:{}},window:{addEventListener(){}},location:{hostname:'localhost',search:'?lang=en'},URLSearchParams,localStorage:{getItem(){return null},setItem(){}},data,console});
+ vm.runInContext(code.slice(0,code.lastIndexOf('\n(async()=>')),ctx);
+ const run=s=>vm.runInContext(s,ctx);
+ run('lessons=data');
+ assert.equal(run('tutorAnswer("How do I use jsem and jsi?").id'),'byt');
+ assert.equal(run('tutorAnswer("Give more examples").id'),'byt');
+ assert.equal(run('tutorAnswer("Explain the accusative").id'),'accusative');
+ assert.equal(run('tutorAnswer("What is the weather tomorrow?").id'),null);
+ assert.match(run('ai()'),/no generative AI/);
+ for(const l of ['cs','ru','uk','en']){
+  run('lang='+JSON.stringify(l));
+  assert.match(run('legalPage("privacy")'),/czechly.cz@gmail.com/);
+  assert.match(run('legalPage("terms")'),/czechly.cz@gmail.com/);
+  assert.equal(run('legalDocs[lang].privacy[1].length'),9);
+  assert.equal(run('legalDocs[lang].terms[1].length'),7);
+ }
+});

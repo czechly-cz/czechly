@@ -93,3 +93,9 @@ Testy: databázové čtení jako anon (18 lekcí), počet 180 úloh, Supabase se
 - The admin editor supports English content fields in cloud/static mode. The legacy self-hosted API still uses its existing three-language profile enum; the hosted Supabase public site supports all four interface languages.
 - The local curriculum assistant is not a generative AI service. No new paid service was added.
 - English UI/lesson integrity checks: node --test tests/english.test.mjs.
+
+## Czechly 2.6
+- Prisma migration adds optional English lesson fields and the English language enum to the legacy API, fixing the prior seed failure in CI; English hints and feedback are preserved through the API. Legacy content validation accepts 3- or 4-language examples.
+- Public legal pages `#privacy` and `#terms` have four language versions; footer and login links. Drafts explicitly flag pending controller identity, retention and provider checks. Review and complete these before treating them as finalized policies.
+- Study assistant has chat history in memory, curriculum-topic lookup, follow-up examples, links to lessons and reset. No generative model or external question transmission in the public web UI.
+- Domain migration notes: docs/domain.md. No DNS or OAuth setting was changed.
