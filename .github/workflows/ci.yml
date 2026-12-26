@@ -33,6 +33,8 @@ jobs:
       - run: npm run build -w apps/api
       - run: npm run build -w apps/web
       - run: node --check apps/web/public/app.js
+      - run: node --check apps/web/public/cloud.js
+      - run: node --test tests/cloud-auth.test.mjs
       - run: npx prisma migrate deploy --schema apps/api/prisma/schema.prisma
       - run: node apps/api/dist/seed.js
       - run: |

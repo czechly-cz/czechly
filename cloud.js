@@ -2,7 +2,9 @@
 // Publishable key is intentionally public. Authorization is enforced by Postgres RLS.
 globalThis.CzechlyCloud=(()=>{
  const url='https://xpvwhxebkznkfanfzjpw.supabase.co', key="sb_publishable_kSW8B57BZSxaQZoIaXON2g_5vsHTZho";
- const registration=false, google=false, sms=false;
+ let registration=false, google=false, sms=false;
+ const redirect='https://czechly-cz.github.io/czechly/';
+ const enc=encodeURIComponent;
  let session=null;
  const storage='czechly:cloud-session';
  try{session=JSON.parse(localStorage.getItem(storage))}catch{}
@@ -18,20 +20,51 @@ globalThis.CzechlyCloud=(()=>{
   if(r.status===204)return null;return r.json();
  }
  function setSession(s){if(s?.access_token)persist({...s,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600)});}
- let onboarding=false;
+ let onboarding=false,callbackMessage='';
  const callback=new URLSearchParams(location.hash.slice(1));
- if(callback.get('access_token')&&['invite','recovery','signup'].includes(callback.get('type'))){
+ if(callback.get('access_token')&&['invite','recovery','signup','magiclink'].includes(callback.get('type'))){
   setSession({access_token:callback.get('access_token'),refresh_token:callback.get('refresh_token'),expires_in:Number(callback.get('expires_in')||3600)});
-  onboarding=true;history.replaceState(null,'',location.pathname+location.search+'#login');
+  onboarding=['invite','recovery'].includes(callback.get('type'));history.replaceState(null,'',location.pathname+location.search+(onboarding?'#login':'#profile'));
+ }
+ if(callback.get('error')){callbackMessage='Confirmation failed or expired.';history.replaceState(null,'',location.pathname+'#login')}
+ async function authSettings(){
+  try{const a=await request('/auth/v1/settings','GET',undefined,{},false);
+  registration=a.disable_signup===false&&a.external?.email===true;
+  google=a.external?.google===true;
+  // SMS deliberately disabled until provider and budget approved separately.
+  sms=false;
+  }catch{}
+ }
+ const callbackCode=new URLSearchParams(location.search).get('code');
+ async function finishOAuth(){
+  if(!callbackCode)return;
+  const verifier=sessionStorage.getItem('czechly:pkce');sessionStorage.removeItem('czechly:pkce');
+  history.replaceState(null,'',location.pathname+'#login');
+  if(!verifier){callbackMessage='Google session expired. Try again.';return}
+  try{setSession(await request('/auth/v1/token?grant_type=pkce','POST',{auth_code:callbackCode,code_verifier:verifier},{},false));history.replaceState(null,'',location.pathname+'#profile')}
+  catch{callbackMessage='Google login failed. Try again.'}
+ }
+ async function startGoogle(){
+  if(!google)throw Error('Google provider not configured');
+  const bytes=crypto.getRandomValues(new Uint8Array(32));const verifier=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
+  const challenge=btoa(String.fromCharCode(...hash)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  sessionStorage.setItem('czechly:pkce',verifier);
+  location.assign(url+'/auth/v1/authorize?provider=google&redirect_to='+enc(redirect)+'&code_challenge='+enc(challenge)+'&code_challenge_method=s256');
  }
  function rows(table,query=''){return request('/rest/v1/czechly_'+table+'?'+query)}
  async function user(){if(!session)return null;let u=await request('/auth/v1/user');let roles=await rows('roles','select=role&user_id=eq.'+u.id);let p=await rows('profiles','select=*&user_id=eq.'+u.id);return {id:u.id,role:roles[0]?.role||'student',username:p[0]?.username||'',ageConfirmed:!!p[0]}}
  async function api(path,method='GET',data){
-  if(path==='health'){await rows('lessons','select=id&limit=1');return {ok:true,aiEnabled:false}}
+  if(path==='health'){await authSettings();await finishOAuth();await rows('lessons','select=id&limit=1');return {ok:true,aiEnabled:false}}
   if(path==='me'){let u=await user();if(!u)throw Error('Not signed in');return u}
   if(path==='auth/password'){if(!session||!onboarding)throw Error('No invitation session');await request('/auth/v1/user','PUT',{password:data.password});onboarding=false;return user()}
+  if(path==='auth/google'){if(!data.age15)throw Error('15+');return startGoogle()}
+  if(path==='auth/sms'){if(!sms||!data.age15)throw Error('SMS provider not enabled');if(!/^\+[1-9]\d{7,14}$/.test(data.phone))throw Error('International phone number required');return request('/auth/v1/otp','POST',{phone:data.phone,create_user:registration},{},false)}
+  if(path==='auth/verify-sms'){if(!sms)throw Error('SMS provider not enabled');let result=await request('/auth/v1/verify','POST',{phone:data.phone,token:data.code,type:'sms'},{},false);setSession(result);return user()}
+  if(path==='auth/recover'){await request('/auth/v1/recover?redirect_to='+enc(redirect),'POST',{email:data.email},{},false);return {}}
+  if(path==='auth/login'&&!String(data.email).includes('@')){const result=await request('/functions/v1/czechly-username-login','POST',{username:data.email,password:data.password},{},false);setSession(result);return user()}
   if(path==='auth/login'){let s=await request('/auth/v1/token?grant_type=password','POST',{email:data.email,password:data.password},{},false);setSession(s);return user()}
-  if(path==='auth/register'){if(!registration)throw Error('Registration not yet open');if(!data.age15)throw Error('15+');let s=await request('/auth/v1/signup','POST',{email:data.email,password:data.password},{},false);setSession(s);return {pending:!s.access_token}}
+  if(path==='auth/register'){if(!registration)throw Error('Registration not yet open');if(!data.age15)throw Error('15+');if(data.password.length<8)throw Error('Password must have at least 8 characters');let s=await request('/auth/v1/signup?redirect_to='+enc(redirect),'POST',{email:data.email,password:data.password,data:{age15:true}},{},false);if(s.access_token){persist(null);throw Error('Email verification must be enabled in Supabase')}return {pending:true}}
   if(path==='auth/logout'){try{await request('/auth/v1/logout','POST')}finally{persist(null)}return {}}
   if(path==='lessons'||path==='admin/lessons'&&method==='GET'){let arr=await rows('lessons','select=id,payload,published&order=id');return arr.map(r=>({...r.payload,id:r.id,published:r.published})).filter(l=>path!=='lessons'||l.published)}
   if(path==='progress'){const u=await user();if(!u)return [];let arr=await rows('progress','select=*&user_id=eq.'+u.id);return arr.map(p=>({lessonId:p.lesson_id,score:p.score,maxScore:p.max_score,updatedAt:p.updated_at}))}
@@ -44,7 +77,7 @@ globalThis.CzechlyCloud=(()=>{
    let u=await user();if(!u?.ageConfirmed)throw Error('Complete profile first');let score=l.questions.filter((q,i)=>check(q,data.answers[i])).length;
    await request('/rest/v1/czechly_progress?on_conflict=user_id,lesson_id','POST',{user_id:u.id,lesson_id:id,score,max_score:l.questions.length,updated_at:new Date().toISOString()},{Prefer:'resolution=merge-duplicates'});return {score};
   }
-  if(path==='profile/setup'){let u=await user();if(!u||!data.age15)throw Error('15+');await request('/rest/v1/czechly_profiles?on_conflict=user_id','POST',{user_id:u.id,username:data.username,age_confirmed:true},{Prefer:'resolution=merge-duplicates'});return user()}
+  if(path==='profile/setup'){let u=await user();if(!u||!data.age15)throw Error('15+');await request('/rest/v1/czechly_profiles?on_conflict=user_id','POST',{user_id:u.id,username:String(data.username).toLowerCase(),age_confirmed:true},{Prefer:'resolution=merge-duplicates'});return user()}
   if(path==='admin/users'){return rows('profiles','select=username,created_at&order=created_at.desc')}
   if(path.startsWith('admin/lessons')){
    let id=path.split('/')[2]||crypto.randomUUID();
@@ -60,5 +93,5 @@ globalThis.CzechlyCloud=(()=>{
   if(path.startsWith('admin/materials/')&&method==='DELETE'){let id=path.split('/')[2];let r=await rows('materials','select=path&id=eq.'+encodeURIComponent(id));if(r[0]){await request('/storage/v1/object/czechly-pdf/'+encodeURIComponent(r[0].path),'DELETE');await request('/rest/v1/czechly_materials?id=eq.'+encodeURIComponent(id),'DELETE')}return {}}
   throw Error('Unsupported request');
  }
- return {api,registration,google,sms,get onboarding(){return onboarding}};
+ return {api,get registration(){return registration},get google(){return google},get sms(){return sms},get callbackMessage(){return callbackMessage},get onboarding(){return onboarding}};
 })();

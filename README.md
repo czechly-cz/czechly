@@ -63,3 +63,10 @@ Veřejná verze je nasazená z kořene main (Pages branch deployment). Statické
 5. Veřejný kontakt: czechly.cz@gmail.com. Nepoužívej osobní e-maily správce v repozitáři.
 
 Testy: databázové čtení jako anon (18 lekcí), počet 180 úloh, Supabase security advisors bez nálezů, API TypeScript build prošel. Lokální Chromium v tomto prostředí chybí; CI má samostatný browser test. Před veřejnou registrací otestuj skutečný přihlašovací tok, obnovu hesla a RLS s testovacím studentským a administrátorským účtem.
+
+## Czechly 2.2 – přihlašovací toky
+- Přihlášení e-mail/heslo, registrace s potvrzením 15+, obnova hesla, vlastní uživatelské jméno (3–30 znaků, písmena/číslice/podtržítko), Google OAuth s PKCE, a připravený SMS OTP tok. Google a registrace se nabízejí podle veřejného nastavení Auth; SMS zůstává deaktivováno v cloud.js do schválení poskytovatele a nákladů.
+- Username login využívá nasazenou Edge Function czechly-username-login. Funkce hledá pouze potvrzené přihlašovací identifikátory a ověřuje heslo prostřednictvím Supabase Auth; nezveřejňuje identifikátor či tajné klíče, limituje pokusy. V prohlížeči je jen publishable key. Zdroje v supabase/functions/czechly-username-login/index.ts.
+- SQL změny v supabase/auth-22.sql: unikátní canonical username, uzamčené tabulky pokusů, aktivace prvního prověřeného **pozvaného** vlastníka. Obyčejná registrace roli admin nepřiděluje. Po registraci vlastníka bez pozvánky musí oprávněný správce ručně ověřit email a přidělit roli.
+- V Dashboardu je nutné nastavit Site URL a Redirect URLs na https://czechly-cz.github.io/czechly/; ponechat potvrzení e-mailu, nastavit SMTP pro zprávy mimo tým, ověřit reset hesla, CAPTCHA/rate limits. Google vyžaduje OAuth Client ID/Secret a callback podle dashboardu. SMS vyžaduje poskytovatele; nic placeného zatím nepovoleno. Před veřejným oznámením registrace ověř funkčnost doručování a doplň plné zásady/retenci, smazání účtu a MFA pro admina.
+- Testy cloud auth: node --test tests/cloud-auth.test.mjs (mock HTTP; není to end-to-end ověření skutečného přihlášení).
