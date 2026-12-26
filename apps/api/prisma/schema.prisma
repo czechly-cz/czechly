@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  student
+  editor
+  admin
+}
+enum Status {
+  active
+  blocked
+}
+enum Lang {
+  ru
+  cs
+  uk
+}
+enum Level {
+  beginner
+  advanced
+}
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(student)
+  status       Status    @default(active)
+  uiLang       Lang      @default(uk)
+  level        Level     @default(beginner)
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+  consents     Consent[]
+  progress     Progress[]
+}
+model Session {
+  tokenHash String   @id
+  userId    String
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+model Consent {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String
+  grantedAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Lesson {
+  id String @id @default(uuid())
+  track Level
+  title String
+  titleRu String
+  titleUk String
+  textCs String
+  textRu String
+  textUk String
+  examples Json
+  questions Json
+  published Boolean @default(false)
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  progress Progress[]
+}
+
+model Progress {
+  userId String
+  lessonId String
+  score Int
+  maxScore Int
+  completedAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  @@id([userId, lessonId])
+}
+
+model Material {
+  id String @id @default(uuid())
+  title String
+  fileName String
+  data Bytes
+  published Boolean @default(false)
+  createdAt DateTime @default(now())
+}

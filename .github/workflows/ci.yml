@@ -1,0 +1,50 @@
+name: Czechly checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: czechly
+          POSTGRES_PASSWORD: czechly
+          POSTGRES_DB: czechly
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U czechly"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://czechly:czechly@localhost:5432/czechly
+      REGISTRATION_ENABLED: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w apps/api
+      - run: npm run build -w apps/web
+      - run: node --check apps/web/public/app.js
+      - run: npx prisma migrate deploy --schema apps/api/prisma/schema.prisma
+      - run: node apps/api/dist/seed.js
+      - run: |
+          ADMIN_EMAIL=test-admin@example.test ADMIN_PASSWORD='CI-admin-password-only' node apps/api/dist/create-admin.js
+          node apps/api/dist/main.js > /tmp/czechly-api.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://localhost:4000/health && break; sleep 1; done
+          node --test tests/api.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 --directory apps/web/public &
+          python tests/smoke.py
