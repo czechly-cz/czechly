@@ -26,8 +26,8 @@ with sync_playwright() as p:
     page.locator('button[data-act="go:ai"]').first.click();page.locator('#tutorInput').fill('Jak používat jsem?');page.locator('#ask button').click();page.locator('.chat-answer').wait_for();assert 'Já jsem' in page.locator('.chat-answer').inner_text()
     page.locator('#tutorInput').fill('Další příklad');page.locator('#ask button').click();assert page.locator('.chat-answer').count()==2
     page.locator('[data-act=tutorReset]').click();assert page.locator('.chat-answer').count()==0
-    page.locator('[data-act=go:privacy]').first.click();page.get_by_role('heading',name='Zásady zpracování a ochrany osobních údajů').wait_for()
-    page.locator('[data-act=go:terms]').first.click();page.get_by_role('heading',name='Obchodní podmínky / podmínky používání').wait_for()
+    page.locator('[data-act="go:privacy"]').first.click();page.get_by_role('heading',name='Zásady zpracování a ochrany osobních údajů').wait_for()
+    page.locator('[data-act="go:terms"]').first.click();page.get_by_role('heading',name='Obchodní podmínky / podmínky používání').wait_for()
     page.locator('button[data-act="go:practice"]').first.click()
     page.locator('[data-act="go:game"]').click()
     page.locator('[data-act="gameStart:beginner"]').click()
