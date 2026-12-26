@@ -84,3 +84,12 @@ Testy: databázové čtení jako anon (18 lekcí), počet 180 úloh, Supabase se
 - Administrátor může vyhledat dokončené profily, procházet je po 25 a zobrazit nejvýše 100 nejnovějších výsledků konkrétního studenta; editor ani běžný student nemá přístup. Záměrně bez e-mailů, telefonů a změn rolí či mazání uživatelů. Kopírování lekce otevírá nepublikovaný koncept.
 - PDF: CZECHLY_PDF24=1 python scripts/pdf.py. Apple a SMTP zůstávají samostatné konfigurační úkoly; žádné nové placené služby.
 - Rozšířený výklad ve všech 22 lekcích: pravidla, praktické příklady a typické chyby ve třech jazycích. SQL supabase/explanations-24.sql mění jen texty odpovídající původní verzi, aby nepřepisoval úpravy administrátora. PDF pracovní listy zůstávají stručným doprovodem.
+
+## Czechly 2.5 – English
+- English is a fourth public interface language alongside Czech, Russian and Ukrainian. Direct entry: https://czechly-cz.github.io/czechly/?lang=en. The existing default is unchanged.
+- 22 English lesson explanations, Czech examples with English translations, 220 exercises with English hints and feedback. Answers remain in Czech. The translation game supports English.
+- Three English PDF workbooks: A1–A2 (18 pages), B1–B2 (18 pages) and practical situations (8 pages). Generate using CZECHLY_PDF_EN=1 CZECHLY_PDF24=1 python scripts/pdf.py.
+- English fields in the Supabase lesson payload require no schema change. SQL updates only matching previous content; conflicting custom lesson edits require review. The live accusative lesson was updated separately to preserve its edited examples and choices.
+- The admin editor supports English content fields in cloud/static mode. The legacy self-hosted API still uses its existing three-language profile enum; the hosted Supabase public site supports all four interface languages.
+- The local curriculum assistant is not a generative AI service. No new paid service was added.
+- English UI/lesson integrity checks: node --test tests/english.test.mjs.

@@ -39,6 +39,16 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(300)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path='/tmp/czechly-mobile.png',full_page=True)
+    page.select_option('#lang','en')
+    page.get_by_role('heading',name='Speak Czech. Without fear.').wait_for()
+    page.locator('button[data-act="go:beginner"]').last.click()
+    page.locator('button[data-act="lesson:sentence"]').click()
+    page.get_by_role('heading',name='Sentence structure').wait_for()
+    assert "Today I work at home." in page.locator('main').inner_text()
+    for word in ["Dnes","pracuji","doma"]:
+        page.locator('.options button').filter(has_text=word).last.click()
+    page.locator('[data-act=check]').click()
+    assert "Neutral word order" in page.locator('main').inner_text()
     assert not errors, errors
-    print('PASS: desktop/mobile layout; 3 languages; sentence sorting; fill; scoring; persisted progress; curriculum assistant; admin editing and adding question.')
+    print('PASS: desktop/mobile layout; 4 languages; sentence sorting; fill; scoring; persisted progress; curriculum assistant; admin editing and adding question.')
     browser.close()

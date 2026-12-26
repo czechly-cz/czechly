@@ -12,7 +12,7 @@ pdfmetrics.registerFont(TTFont('D','/usr/share/fonts/truetype/dejavu/DejaVuSans.
 pdfmetrics.registerFont(TTFont('DB','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'))
 logo=ImageReader(Image.open(p/'logo.webp').convert('RGB'))
 W,H=A4
-for lang in ['ru','uk']:
+for lang in (['en'] if os.getenv('CZECHLY_PDF_EN') else ['ru','uk']):
  for track in (['practice24'] if os.getenv('CZECHLY_PDF24') else ['beginner','advanced']):
   suffix=lang.capitalize()
   file=p/'pdf'/f'czechly-{track}-{lang}.pdf'
@@ -40,18 +40,19 @@ for lang in ['ru','uk']:
     if line:c.drawString(40,y,line);y-=leading
    return y
   for l in [x for x in lessons if (x['id'] in ['questions-daily','shopping','appointments','false-friends'] if track=='practice24' else x['track']==track and x['id'] not in ['questions-daily','shopping','appointments','false-friends'])]:
-   header(l['title'+suffix], 'Рабочий лист' if lang=='ru' else 'Робочий аркуш')
+   header(l['title'+suffix], {'ru':'Рабочий лист','uk':'Робочий аркуш','en':'Worksheet'}[lang])
    y=lines(l['text'+suffix].split('\n\n')[0],H-151)
    y-=8
-   for ex in l['examples']: y=lines(ex[0]+'  /  '+ex[1 if lang=='ru' else 2],y,10);y-=3
+   for ex in l['examples']: y=lines(ex[0]+'  /  '+ex[{'ru':1,'uk':2,'en':3}[lang]],y,10);y-=3
    y-=10
    for i,q in enumerate(l['questions']):
-    y=lines(f"{i+1}. {q['prompt']}",y,10,'DB',14)
+    y=lines(f"{i+1}. {q.get('promptEn',q['prompt']) if lang=='en' else q['prompt']}",y,10,'DB',14)
+    if lang=='en': y=lines(q['hintEn'],y,9,leading=12)
     if q['options']: y=lines('  /  '.join(q['options']),y,9,leading=13)
     c.setStrokeColor(HexColor('#b5c5dd'));c.line(40,y-5,W-40,y-5);y-=22
    assert y>38,(l['id'],y)
    c.showPage()
-   header(l['title'+suffix], 'Ответы и объяснения' if lang=='ru' else 'Відповіді та пояснення')
+   header(l['title'+suffix], {'ru':'Ответы и объяснения','uk':'Відповіді та пояснення','en':'Answers and explanations'}[lang])
    y=H-151
    for i,q in enumerate(l['questions']):
     y=lines(f"{i+1}. "+' / '.join(q['answers']),y,11,'DB')
