@@ -1,0 +1,303 @@
+beginner|gender|Rod podstatných jmen|Род существительных|Рід іменників|Noun gender
+Ten patří k mužskému, ta k ženskému a to ke střednímu rodu. Rod se uč spolu se slovem; koncovka pomáhá, ale není spolehlivá.|Ten — мужской, ta — женский, to — средний род. Учи слово вместе с родом; окончание помогает, но бывают исключения.|Ten — чоловічий, ta — жіночий, to — середній рід. Вчи слово разом із родом; закінчення допомагає, але бувають винятки.|Ten marks masculine, ta feminine, to neuter. Learn gender with each noun; endings are clues, not absolute rules.
+[Ten] dům je velký.|Этот дом большой.|Цей будинок великий.|That house is large.|Ta/To
+[Ta] škola je nová.|Эта школа новая.|Ця школа нова.|That school is new.|Ten/To
+[To] město je krásné.|Этот город красивый.|Це місто гарне.|That city is beautiful.|Ten/Ta
+[Ten] stůl je malý.|Этот стол маленький.|Цей стіл малий.|That table is small.|Ta/To
+[To] okno je otevřené.|Это окно открыто.|Це вікно відчинене.|That window is open.|Ten/Ta
+
+beginner|adjectives|Přídavná jména|Прилагательные|Прикметники|Adjective agreement
+V prvním pádě jednotného čísla tvrdé přídavné jméno končí -ý, -á, -é podle rodu. Měkká přídavná jména mají -í ve všech třech rodech.|В именительном падеже ед. числа твёрдые прилагательные имеют -ý, -á, -é по роду; мягкие — -í.|У називному відмінку однини тверді прикметники мають -ý, -á, -é за родом; м’які — -í.|In nominative singular, hard adjectives end in -ý, -á, -é by gender; soft adjectives use -í.
+To je [nový] telefon.|Это новый телефон.|Це новий телефон.|This is a new phone.|nová/nové
+To je [nová] taška.|Это новая сумка.|Це нова сумка.|This is a new bag.|nový/nové
+To je [nové] auto.|Это новая машина.|Це нове авто.|This is a new car.|nový/nová
+To je [dobrá] zpráva.|Это хорошая новость.|Це добра новина.|This is good news.|dobrý/dobré
+To je [cizí] jazyk.|Это иностранный язык.|Це іноземна мова.|This is a foreign language.|cizý/cizá
+
+beginner|numbers|Čísla a množství|Числа и количество|Числа й кількість|Numbers and quantities
+Po jedna používáme jednotné číslo, po dva až čtyři zpravidla množné číslo prvního pádu, po pěti a více druhý pád množného čísla (v základním vyjádření počtu).|После один — ед. число, после 2–4 обычно им. падеж мн. числа, после 5 и больше — род. падеж мн. числа.|Після один — однина, після 2–4 зазвичай називний множини, після 5 і більше — родовий множини.|In basic quantity expressions, one takes singular, two to four usually nominative plural, and five or more genitive plural.
+Jedna [koruna].|Одна крона.|Одна крона.|One crown.|koruny/korun
+Dvě [koruny].|Две кроны.|Дві крони.|Two crowns.|koruna/korun
+Pět [korun].|Пять крон.|П’ять крон.|Five crowns.|koruna/koruny
+Tři [jablka].|Три яблока.|Три яблука.|Three apples.|jablko/jablek
+Deset [jablek].|Десять яблок.|Десять яблук.|Ten apples.|jablko/jablka
+
+beginner|time|Čas a denní režim|Время и распорядок дня|Час і розпорядок дня|Time and daily routines
+Pro hodinu používáme v, pro část dne ráno, odpoledne, večer bez předložky. Od a do vymezují začátek a konec.|Для часа используем v, части дня ráno, odpoledne, večer — без предлога. Od и do обозначают границы.|Для години вживаємо v, частини дня ráno, odpoledne, večer — без прийменника. Od і do позначають межі.|Use v for clock time, bare ráno, odpoledne, večer for parts of day; od and do mark a time range.
+Vstávám [v] sedm.|Встаю в семь.|Встаю о сьомій.|I get up at seven.|do/od
+Pracuji [od] osmi hodin.|Работаю с восьми часов.|Працюю з восьмої.|I work from eight.|do/v
+Jsem v práci [do] pěti.|Я на работе до пяти.|Я на роботі до п’ятої.|I am at work until five.|od/v
+[Ráno] snídám.|Утром завтракаю.|Вранці снідаю.|I eat breakfast in the morning.|V ráno/Do ráno
+[Večer] čtu.|Вечером читаю.|Увечері читаю.|I read in the evening.|V večer/Od večer
+
+beginner|locative|Kde? Šestý pád|Где? Предложный падеж|Де? Місцевий відмінок|Where? Locative case
+Po v a na při otázce kde používáme šestý pád: v práci, ve škole, na poště. Směr (kam) často vyžaduje jinou předložku nebo pád.|После v и na при вопросе где употребляем предложный: v práci, ve škole, na poště. Направление требует другой формы.|Після v і na на питання де вживаємо місцевий: v práci, ve škole, na poště. Напрямок потребує іншої форми.|With v and na answering where, use locative: v práci, ve škole, na poště. Direction uses different forms.
+Jsem ve [škole].|Я в школе.|Я в школі.|I am at school.|škola/školu
+Bydlím v [Praze].|Я живу в Праге.|Я живу в Празі.|I live in Prague.|Praha/Prahu
+Čekám na [zastávce].|Жду на остановке.|Чекаю на зупинці.|I wait at the stop.|zastávka/zastávku
+Sedím v [autě].|Сижу в машине.|Сиджу в авто.|I sit in the car.|auto/auta
+Jsem na [poště].|Я на почте.|Я на пошті.|I am at the post office.|pošta/poštu
+
+beginner|genitive|Druhý pád v praxi|Родительный падеж|Родовий відмінок|Genitive in practice
+Předložky bez, do, od, u vždy vyžadují druhý pád. Pád vyjadřuje také původ či nepřítomnost. Uč se celé spojení.|Предлоги bez, do, od, u требуют родительного падежа. Он выражает также происхождение или отсутствие.|Прийменники bez, do, od, u вимагають родового відмінка. Він також виражає походження чи відсутність.|Bez, do, od, u require the genitive, also used to express origin or absence. Learn whole phrases.
+Jdu do [školy].|Иду в школу.|Іду до школи.|I am going to school.|škola/školu
+Káva bez [mléka].|Кофе без молока.|Кава без молока.|Coffee without milk.|mléko/mléku
+Jsem z [Ukrajiny].|Я из Украины.|Я з України.|I am from Ukraine.|Ukrajina/Ukrajině
+Byl jsem u [lékaře].|Я был у врача.|Я був у лікаря.|I was at the doctor’s.|lékař/lékaři
+Dopis od [kamaráda].|Письмо от друга.|Лист від друга.|A letter from a friend.|kamarád/kamarádem
+
+beginner|directions|Cesta a orientace|Как найти дорогу|Як знайти дорогу|Directions
+Rozkazovací tvary jděte, zahněte, pokračujte jsou zdvořilé pokyny. Rovně, vlevo, vpravo vyjadřují směr.|Jděte, zahněte, pokračujte — вежливые указания. Rovně, vlevo, vpravo обозначают направление.|Jděte, zahněte, pokračujte — ввічливі вказівки. Rovně, vlevo, vpravo позначають напрямок.|Jděte, zahněte, pokračujte are polite commands. Rovně, vlevo, vpravo express direction.
+Prosím, [jděte] rovně.|Пожалуйста, идите прямо.|Будь ласка, ідіть прямо.|Please go straight.|jdu/jde
+[Zahněte] vlevo.|Поверните налево.|Поверніть ліворуч.|Turn left.|Zahnu/Zahne
+[Pokračujte] až k mostu.|Продолжайте до моста.|Продовжуйте до мосту.|Continue to the bridge.|Pokračuji/Pokračuje
+Kde je [nádraží]?|Где вокзал?|Де вокзал?|Where is the station?|nádražím/nádražího
+Jděte [přes] ulici.|Перейдите через улицу.|Перейдіть через вулицю.|Go across the street.|bez/u
+
+beginner|plural|Množné číslo|Множественное число|Множина|Plural nouns
+První pád množného čísla má různé koncovky: ženy, města, stoly, studenti. U životných mužských jmen pozor na změny souhlásek.|Именительный мн. числа имеет окончания: ženy, města, stoly, studenti. У одушевлённых мужского рода бывают изменения согласных.|Називний множини має закінчення: ženy, města, stoly, studenti. У чоловічих істот можливі зміни приголосних.|Nominative plural endings vary: ženy, města, stoly, studenti. Masculine animate nouns may change consonants.
+Dva [stoly] jsou nové.|Два стола новые.|Два столи нові.|Two tables are new.|stůl/stolů
+Dvě [ženy] čekají.|Две женщины ждут.|Дві жінки чекають.|Two women are waiting.|žena/žen
+Tři [města] jsou velká.|Три города большие.|Три міста великі.|Three cities are large.|město/měst
+Ti [studenti] čtou.|Эти студенты читают.|Ці студенти читають.|Those students read.|student/studentů
+Dvě [okna] jsou otevřená.|Два окна открыты.|Два вікна відчинені.|Two windows are open.|okno/oken
+
+beginner|imperative|Rozkazovací způsob|Повелительное наклонение|Наказовий спосіб|Imperatives
+Tvary čekej, počkej jsou pro ty; čekejte, počkejte pro vy. Prosím změkčuje žádost. Záporný pokyn tvoří ne-.|Čekej, počkej — на ты; čekejte, počkejte — на вы. Prosím смягчает просьбу. Отрицание с ne-.|Čekej, počkej — на ти; čekejte, počkejte — на ви. Prosím пом’якшує прохання. Заперечення з ne-.|Čekej, počkej address one familiar person; čekejte, počkejte address vous-style you or plural. Prosím softens commands; ne- negates them.
+Prosím, [počkejte] tady, pane.|Подождите здесь, пожалуйста.|Зачекайте тут, будь ласка.|Please wait here, sir.|počkám/počká
+Petře, [otevři] dveře.|Пётр, открой дверь.|Петре, відчини двері.|Petr, open the door.|otevřu/otevře
+Děti, [poslouchejte].|Дети, слушайте.|Діти, слухайте.|Children, listen.|poslouchám/poslouchá
+Prosím, [nekuřte] zde.|Пожалуйста, не курите здесь.|Будь ласка, не паліть тут.|Please do not smoke here.|nekouřím/nekouří
+Evo, [napiš] mi.|Ева, напиши мне.|Єво, напиши мені.|Eva, write to me.|napíšu/napíše
+
+advanced|motion|Jít a chodit|Идти и ходить|Іти й ходити|Motion verbs
+Jít a jet označují aktuální cestu jedním směrem; chodit a jezdit opakovaný pohyb nebo zvyk. Jet/jezdit zpravidla znamená dopravní prostředek.|Jít и jet — движение в одном направлении сейчас; chodit и jezdit — повторяющееся движение. Jet/jezdit обычно транспортом.|Jít і jet — рух в одному напрямку зараз; chodit і jezdit — повторюваний рух. Jet/jezdit зазвичай транспортом.|Jít and jet express a current journey in one direction; chodit and jezdit repeated movement. Jet/jezdit typically involve transport.
+Právě [jdu] pěšky domů.|Сейчас иду домой пешком.|Зараз іду пішки додому.|I am walking home now.|jezdím/jede
+Každý den [chodím] pěšky do školy.|Каждый день хожу пешком в школу.|Щодня ходжу пішки до школи.|I walk to school every day.|jedu/jde
+Právě [jedu] vlakem.|Сейчас еду поездом.|Зараз їду потягом.|I am travelling by train now.|jdu/chodím
+Obvykle [jezdím] autobusem.|Обычно езжу автобусом.|Зазвичай їжджу автобусом.|I usually travel by bus.|chodím/jede
+Zítra [půjdu] pěšky.|Завтра пойду пешком.|Завтра піду пішки.|Tomorrow I will walk.|pojedu/jde
+
+advanced|passive|Trpný rod|Страдательный залог|Пасивний стан|Passive voice
+Trpný rod tvoří být a příčestí: dopis byl napsán, žádost byla přijata. Příčestí se shoduje s podmětem. Zvratné se se hodí k obecným postupům.|Пассив: být + причастие; причастие согласуется с подлежащим. Se часто обозначает общий процесс.|Пасив: být + дієприкметник; він узгоджується з підметом. Se часто позначає загальний процес.|Passive uses být plus participle agreeing with the subject. Reflexive se often expresses general procedures.
+Dopis byl [odeslán].|Письмо было отправлено.|Лист було надіслано.|The letter was sent.|odeslána/odesláno
+Žádost byla [přijata].|Заявка была принята.|Заяву було прийнято.|The application was accepted.|přijat/přijato
+Auto bylo [opraveno].|Машина была отремонтирована.|Авто було відремонтовано.|The car was repaired.|opraven/opravena
+Okna byla [umyta].|Окна были вымыты.|Вікна було вимито.|The windows were washed.|umyt/umyto
+Vstupenky se [prodávají] online.|Билеты продаются онлайн.|Квитки продаються онлайн.|Tickets are sold online.|prodává/prodávám
+
+advanced|reported|Nepřímá řeč|Косвенная речь|Непряма мова|Reported speech
+Oznamovací větu uvádí že, otázku ano/ne jestli či zda. U otázky se zájmenem zachováme kdo, kde, kdy. Pozor na změnu osoby.|Утверждение вводит že, вопрос да/нет — jestli или zda; вопросительное слово сохраняется. Меняй лицо по смыслу.|Твердження вводить že, питання так/ні — jestli або zda; питальне слово зберігається. Змінюй особу за змістом.|Use že for statements, jestli or zda for yes/no questions, and keep question words in other questions. Adjust pronouns to context.
+Řekl, [že] přijde.|Он сказал, что придёт.|Він сказав, що прийде.|He said he would come.|aby/kde
+Ptala se, [jestli] mám čas.|Она спросила, есть ли у меня время.|Вона запитала, чи маю час.|She asked whether I had time.|že/aby
+Nevím, [kde] bydlí.|Я не знаю, где он живёт.|Я не знаю, де він живе.|I do not know where he lives.|že/aby
+Zeptal se, [kdy] odjíždíme.|Он спросил, когда мы уезжаем.|Він запитав, коли ми їдемо.|He asked when we were leaving.|že/aby
+Oznámila, [že] nepřijde.|Она сообщила, что не придёт.|Вона повідомила, що не прийде.|She announced she would not come.|kdyby/aby
+
+advanced|purpose|Účel a aby|Цель и aby|Мета й aby|Purpose clauses
+Aby vyjadřuje účel nebo požadavek; tvary abych, abys, aby, abychom, abyste, aby se řídí osobou. Následuje příčestí.|Aby выражает цель или требование; формы abych, abys, aby, abychom, abyste зависят от лица. Далее причастие.|Aby виражає мету чи вимогу; форми abych, abys, aby, abychom, abyste залежать від особи. Далі дієприкметник.|Aby expresses purpose or a request; abych, abys, aby, abychom, abyste vary by subject and take a past participle.
+Učím se, [abych] uspěl.|Учусь, чтобы добиться успеха.|Вчуся, щоб досягти успіху.|I study in order to succeed.|aby/abyste
+Přeji si, [abys] přišel.|Хочу, чтобы ты пришёл.|Хочу, щоб ти прийшов.|I wish you would come.|abych/abychom
+Přišli jsme, [abychom] pomohli.|Мы пришли, чтобы помочь.|Ми прийшли, щоб допомогти.|We came to help.|abych/abyste
+Prosím, [abyste] počkali.|Прошу, чтобы вы подождали.|Прошу, щоб ви зачекали.|Please wait.|abych/abys
+Zavolám mu, [aby] věděl.|Позвоню ему, чтобы он знал.|Зателефоную йому, щоб він знав.|I will call him so he knows.|abych/abys
+
+advanced|condition|Kdyby a podmínka|Условие с kdyby|Умова з kdyby|Hypothetical conditions
+Kdyby vyjadřuje hypotézu; kdybych, kdybys, kdyby, kdybychom a kdybyste souhlasí s osobou. V hlavní větě obvykle následuje podmiňovací způsob.|Kdyby выражает гипотезу, формы меняются по лицам. В главной части обычно условное наклонение.|Kdyby виражає гіпотезу, форми змінюються за особами. У головній частині зазвичай умовний спосіб.|Kdyby expresses a hypothetical condition and changes by person; the main clause typically uses the conditional.
+[Kdybych] měl čas, přišel bych.|Если бы у меня было время, я бы пришёл.|Якби я мав час, прийшов би.|If I had time, I would come.|Kdyby/Kdybys
+[Kdybys] chtěl, pomohl bych ti.|Если бы ты хотел, я бы помог.|Якби ти хотів, я б допоміг.|If you wanted, I would help.|Kdybych/Kdybychom
+[Kdybychom] věděli, zavolali bychom.|Если бы мы знали, позвонили бы.|Якби ми знали, зателефонували б.|If we knew, we would call.|Kdybych/Kdybyste
+[Kdybyste] mohl, ozvěte se.|Если бы вы могли, свяжитесь со мной.|Якби ви могли, зв’яжіться зі мною.|If you could, please get in touch.|Kdybych/Kdybys
+[Kdyby] pršelo, zůstali bychom doma.|Если бы шёл дождь, остались бы дома.|Якби йшов дощ, залишилися б удома.|If it rained, we would stay home.|Kdybych/Kdybys
+
+advanced|possessive|Svůj a jeho|Свой и его|Свій та його|Reflexive possession
+Svůj odkazuje na vlastníka, který je podmětem věty. Jeho, její, jejich odkazují na jinou osobu. Svůj se skloňuje podle vlastněného předmětu.|Svůj указывает на владельца-подлежащее. Jeho, její, jejich — на других владельцев. Svůj склоняется по предмету.|Svůj вказує на власника-підмет. Jeho, její, jejich — на інших власників. Svůj відмінюється за предметом.|Svůj refers to the sentence subject as owner; jeho, její, jejich refer to other owners. Svůj agrees with the possessed noun.
+Petr si vzal [svůj] kabát.|Пётр взял своё пальто.|Петро взяв своє пальто.|Petr took his own coat.|svou/své
+Eva si vzala [svou] tašku.|Ева взяла свою сумку.|Єва взяла свою сумку.|Eva took her own bag.|svůj/svého
+Dítě našlo [své] hračky.|Ребёнок нашёл свои игрушки.|Дитина знайшла свої іграшки.|The child found its own toys.|svůj/svého
+Petr vzal Evě [její] telefon.|Пётр взял телефон Евы.|Петро взяв телефон Єви.|Petr took Eva’s phone.|jeho/svůj
+Mluvím o [svém] plánu.|Говорю о своём плане.|Говорю про свій план.|I am talking about my own plan.|svůj/svého
+
+advanced|wordform|Slovotvorba|Словообразование|Словотвір|Word formation
+Od sloves často tvoříme podstatná jména koncovkou -ní či -tí: číst → čtení, otevřít → otevření. Slovní druh musí odpovídat funkci ve větě.|От глаголов образуем существительные на -ní или -tí: číst → čtení. Часть речи соответствует функции в предложении.|Від дієслів утворюємо іменники на -ní або -tí: číst → čtení. Частина мови відповідає функції в реченні.|Verbs often form nouns ending in -ní or -tí: číst → čtení. Word class must fit the sentence.
+Děkuji za [pozvání].|Спасибо за приглашение.|Дякую за запрошення.|Thank you for the invitation.|pozvat/pozvu
+[Čtení] mě baví.|Мне нравится чтение.|Мені подобається читання.|I enjoy reading.|Čístu/Čtu
+Po [zaplacení] odejdeme.|После оплаты уйдём.|Після оплати підемо.|We will leave after payment.|zaplatit/zaplatím
+[Otevření] výstavy je v pátek.|Открытие выставки в пятницу.|Відкриття виставки в п’ятницю.|The exhibition opens on Friday.|Otevřít/Otevřu
+Bez [povolení] nevstupujte.|Не входите без разрешения.|Не входьте без дозволу.|Do not enter without permission.|povolit/povolím
+
+advanced|vocative|Pátý pád a oslovování|Звательный падеж|Кличний відмінок|Vocative and address
+V přímém oslovení používáme pátý pád: pane Nováku, Evo, Petře. Oslovení ve větě oddělujeme čárkou. V úředním e-mailu se hodí Vážený pane či Vážená paní.|При обращении используем звательный падеж: pane Nováku, Evo, Petře. Отделяем обращение запятой.|У прямому звертанні вживаємо кличний: pane Nováku, Evo, Petře. Відокремлюємо звертання комою.|Use the vocative in direct address: pane Nováku, Evo, Petře. Separate addresses with commas; formal emails use Vážený pane or Vážená paní.
+Dobrý den, pane [Nováku].|Здравствуйте, господин Новак.|Добрий день, пане Новаку.|Hello, Mr Novák.|Novák/Novákem
+Ahoj, [Petře]!|Привет, Пётр!|Привіт, Петре!|Hi, Petr!|Petr/Petra
+[Evo], pojď sem.|Ева, иди сюда.|Єво, йди сюди.|Eva, come here.|Eva/Evě
+Vážený [pane] řediteli, děkuji.|Уважаемый господин директор, спасибо.|Шановний пане директоре, дякую.|Dear Mr Director, thank you.|pán/pána
+Milá [Jano], ozvi se.|Дорогая Яна, напиши.|Дорога Яно, зв’яжися зі мною.|Dear Jana, get in touch.|Jana/Jany
+
+advanced|frequency|Příslovce četnosti|Наречия частоты|Прислівники частотності|Adverbs of frequency
+Vždy, obvykle, často, někdy, málokdy, nikdy tvoří stupnici četnosti. Nikdy se pojí se záporným slovesem. Podobně nikde a nikdo vyžadují zápor.|Vždy, obvykle, často, někdy, málokdy, nikdy — шкала частоты. Nikdy требует отрицательного глагола.|Vždy, obvykle, často, někdy, málokdy, nikdy — шкала частотності. Nikdy вимагає заперечного дієслова.|Vždy, obvykle, často, někdy, málokdy, nikdy mark frequency. Nikdy, nikde, nikdo require verbal negation.
+Nikdy [nechodím] pozdě.|Я никогда не опаздываю.|Я ніколи не запізнююся.|I am never late.|chodím/chodí
+Nikdo [neví] odpověď.|Никто не знает ответа.|Ніхто не знає відповіді.|Nobody knows the answer.|ví/vím
+Nikde jsem ho [neviděl].|Я его нигде не видел.|Я його ніде не бачив.|I did not see him anywhere.|viděl/vidím
+[Obvykle] snídám v sedm, ale někdy později.|Обычно завтракаю в семь, но иногда позже.|Зазвичай снідаю о сьомій, але іноді пізніше.|I usually have breakfast at seven, but sometimes later.|Nikdy/Nikde
+[Málokdy] cestuji, protože nemám čas.|Редко путешествую, потому что нет времени.|Рідко подорожую, бо не маю часу.|I rarely travel because I lack time.|Nikdy/Nikdo
+
+profi|register|Formální a neformální čeština|Формальный и разговорный чешский|Формальна й розмовна чеська|Formal and informal register
+Ve formálním projevu volíme spisovné tvary: bychom místo bysme, lidé místo lidi (v 1. pádě). Hovorové výrazy mohou být přirozené mezi přáteli, ne však v úředním dopise.|В формальной речи выбираем литературные формы: bychom вместо bysme, lidé вместо lidi в именительном. Разговорные формы уместны среди друзей.|У формальному мовленні обираємо літературні форми: bychom замість bysme, lidé замість lidi в називному. Розмовні форми доречні серед друзів.|Formal language uses standard forms: bychom rather than bysme, lidé rather than lidi in nominative. Colloquial forms suit friends.
+Rádi [bychom] Vás požádali o informace.|Мы хотели бы попросить Вас об информации.|Ми хотіли б попросити Вас про інформацію.|We would like to request information.|bysme/by jsme
+Vážení [zákazníci], děkujeme.|Уважаемые клиенты, спасибо.|Шановні клієнти, дякуємо.|Dear customers, thank you.|zákazníkama/zákazníků
+Mnozí [lidé] požádali o pomoc.|Многие люди попросили помощи.|Багато людей попросили допомоги.|Many people asked for help.|lidma/lidí
+S [těmito] podklady souhlasíme.|Мы согласны с этими материалами.|Ми погоджуємося з цими матеріалами.|We agree with these documents.|těmahle/těmihle
+S oběma [návrhy] jsme spokojeni.|Мы довольны обоими предложениями.|Ми задоволені обома пропозиціями.|We are satisfied with both proposals.|návrhama/návrhů
+
+profi|concession|Přípustka a kontrast|Уступка и противопоставление|Допустовість і протиставлення|Concession and contrast
+Ačkoli, přestože a třebaže uvádějí okolnost, která nebrání výsledku. Přesto a nicméně spojují samostatné věty. Významový vztah není totéž co příčina.|Ačkoli, přestože, třebaže вводят уступку. Přesto и nicméně связывают самостоятельные предложения. Уступка не равна причине.|Ačkoli, přestože, třebaže вводять допустову умову. Přesto й nicméně поєднують самостійні речення. Допуст не дорівнює причині.|Ačkoli, přestože, třebaže express concession. Přesto and nicméně link independent sentences. Concession differs from cause.
+[Ačkoli] pršelo, výlet se konal.|Хотя шёл дождь, экскурсия состоялась.|Хоча йшов дощ, екскурсія відбулася.|Although it rained, the trip took place.|Protože/Aby
+[Přestože] neměl zkušenosti, uspěl.|Несмотря на отсутствие опыта, он преуспел.|Попри брак досвіду, він досяг успіху.|Although he lacked experience, he succeeded.|Poněvadž/Aby
+Bylo pozdě, [přesto] pokračovali.|Было поздно, всё же они продолжили.|Було пізно, однак вони продовжили.|It was late; nevertheless they continued.|protože/aby
+Návrh je zajímavý, [nicméně] drahý.|Предложение интересно, однако дорого.|Пропозиція цікава, однак дорога.|The proposal is interesting but expensive.|aby/jelikož
+[Třebaže] byla unavená, dorazila.|Хотя она устала, она пришла.|Хоча вона втомилася, вона прийшла.|Although tired, she arrived.|Aby/Protože
+
+profi|argument|Argumentační struktura|Структура аргумента|Структура аргументу|Structuring an argument
+Tvrzení podpoř důvodem a konkrétním příkladem. Na jedné straně uvádí výhodu, na druhé straně protiklad; tudíž či proto uvádí závěr.|Подкрепи тезис причиной и примером. Na jedné straně — один довод, na druhé straně — противоположный; tudíž/proto — вывод.|Підкріпи тезу причиною та прикладом. Na jedné straně — один аргумент, na druhé straně — протилежний; tudíž/proto — висновок.|Support claims with reasons and examples. Na jedné straně introduces one side, na druhé straně contrast; tudíž/proto marks a conclusion.
+[Na jedné straně] je řešení levné, na druhé straně pomalé.|С одной стороны решение дешёвое, с другой — медленное.|З одного боку рішення дешеве, з іншого — повільне.|On one hand the solution is cheap, on the other slow.|Aby/Protože
+Výhodou je cena, [nevýhodou] je čas.|Преимущество — цена, недостаток — время.|Перевага — ціна, недолік — час.|The advantage is cost, the drawback is time.|důkazem/zejména
+Data chybějí; [tudíž] nelze rozhodnout.|Данных нет, следовательно, нельзя решить.|Даних немає, отже, вирішити неможливо.|Data are missing; therefore no decision is possible.|aby/ačkoli
+Tvrdím to, [protože] máme nové údaje.|Утверждаю это, потому что есть новые данные.|Стверджую це, бо маємо нові дані.|I claim this because we have new data.|aby/ačkoli
+Z uvedeného [vyplývá], že změna je nutná.|Из сказанного следует, что изменение необходимо.|З наведеного випливає, що зміна необхідна.|It follows that change is necessary.|vyplývají/vyplývám
+
+profi|hedging|Míra jistoty|Степень уверенности|Ступінь упевненості|Hedging and certainty
+Rozlišuj fakt a odhad. Patrně, zřejmě, pravděpodobně vyjadřují odhad; nelze vyloučit možnost. Vyhni se kategorickému určitě, pokud chybí důkaz.|Различай факт и предположение. Patrně, zřejmě, pravděpodobně — оценка вероятности; nelze vyloučit — возможность.|Розрізняй факт і припущення. Patrně, zřejmě, pravděpodobně — оцінка ймовірності; nelze vyloučit — можливість.|Distinguish fact from inference. Patrně, zřejmě, pravděpodobně express likelihood; nelze vyloučit signals possibility.
+Výsledek je [pravděpodobně] správný, ale ověříme ho.|Результат вероятно верен, но проверим.|Результат імовірно правильний, але перевіримо.|The result is probably correct, but we will verify it.|určitě/nikdy
+Nelze [vyloučit] další změnu.|Нельзя исключить ещё одно изменение.|Не можна виключити ще одну зміну.|A further change cannot be ruled out.|vyloučím/vyloučen
+[Předpokládáme], že termín dodržíme.|Предполагаем, что соблюдём срок.|Припускаємо, що дотримаємося терміну.|We assume we will meet the deadline.|Předpokládat/Předpokladu
+Podle dostupných údajů se [zdá], že situace se zlepšuje.|По данным кажется, что ситуация улучшается.|За даними здається, що ситуація поліпшується.|Available data suggest the situation is improving.|zdají/zdám
+Je [možné], že se odhad změní.|Возможно, что оценка изменится.|Можливо, що оцінка зміниться.|It is possible the estimate will change.|možnáho/možný
+
+profi|nominal|Nominalizace a styl|Номинализация и стиль|Номіналізація і стиль|Nominalisation
+Nominalizace mění děj ve jméno: vyhodnotit → vyhodnocení. V odborném textu umožňuje spojit informace; příliš mnoho nominalizací zhoršuje čitelnost.|Номинализация превращает действие в существительное: vyhodnotit → vyhodnocení. Помогает в научном стиле, но избыток ухудшает читаемость.|Номіналізація перетворює дію на іменник: vyhodnotit → vyhodnocení. Допомагає в науковому стилі, але надмір ускладнює читання.|Nominalisation turns an action into a noun: vyhodnotit → vyhodnocení. It condenses technical prose but overuse harms readability.
+Po [vyhodnocení] údajů rozhodneme.|После оценки данных решим.|Після оцінювання даних вирішимо.|We will decide after evaluating the data.|vyhodnotit/vyhodnotíme
+Cílem je [zlepšení] dostupnosti.|Цель — улучшение доступности.|Мета — поліпшення доступності.|The aim is improved accessibility.|zlepšit/zlepšíme
+Důvodem [odkladu] je nedostatek času.|Причина отсрочки — нехватка времени.|Причина відтермінування — брак часу.|The reason for postponement is lack of time.|odklad/odkladem
+Před [zahájením] jednání se představíme.|Перед началом встречи представимся.|Перед початком зустрічі представимося.|We will introduce ourselves before the meeting.|zahájení/zahájit
+Výsledkem bylo [snížení] nákladů.|Результатом было снижение расходов.|Результатом було зниження витрат.|The result was reduced costs.|snížit/sníží
+
+profi|participles|Příčestí a přídavná jména|Причастия и прилагательные|Дієприкметники й прикметники|Participles and adjectives
+Trpné příčestí krátké vyjadřuje děj či výsledek: zpráva byla připravena. Dlouhý tvar má funkci přídavného jména: připravená zpráva.|Краткое страдательное причастие выражает действие/результат: zpráva byla připravena. Длинная форма — определение: připravená zpráva.|Короткий пасивний дієприкметник виражає дію/результат: zpráva byla připravena. Довга форма — означення: připravená zpráva.|Short passive participles express action/result; long forms work attributively as adjectives.
+Zpráva byla [připravena] včas.|Отчёт был подготовлен вовремя.|Звіт було підготовлено вчасно.|The report was prepared on time.|připraven/připraveno
+[Připravená] zpráva leží na stole.|Подготовленный отчёт лежит на столе.|Підготовлений звіт лежить на столі.|The prepared report is on the table.|Připraven/Připraveno
+Údaje byly [ověřeny].|Данные были проверены.|Дані було перевірено.|The data were verified.|ověřen/ověřeno
+Ověřené [údaje] zveřejníme.|Проверенные данные опубликуем.|Перевірені дані оприлюднимо.|We will publish verified data.|údajů/údajům
+Dokument byl [podepsán].|Документ был подписан.|Документ було підписано.|The document was signed.|podepsána/podepsáno
+
+profi|transgressive|Přechodníky: rozpoznávání|Деепричастия: распознавание|Дієприслівники: розпізнавання|Transgressives: recognition
+Přechodníky jsou dnes knižní. Mají stejný podmět jako hlavní věta a rozlišují rod a číslo. Běžně je nahradíme vedlejší větou s když nebo zatímco.|Чешские переходники сегодня книжные, имеют общий субъект с главным предложением и различают род и число. Обычно заменяем придаточным.|Чеські перехідники нині книжні, мають спільний підмет із головним реченням і розрізняють рід та число. Зазвичай замінюємо підрядним.|Czech transgressives are literary, share the main clause subject and distinguish gender/number. Usually replace them with a while/when clause.
+Muž, [sedě] u okna, četl.|Мужчина, сидя у окна, читал.|Чоловік, сидячи біля вікна, читав.|The man read while sitting by the window.|sedíc/sedíce
+Žena, [sedíc] u okna, četla.|Женщина, сидя у окна, читала.|Жінка, сидячи біля вікна, читала.|The woman read while sitting by the window.|sedě/sedíce
+Děti, [sedíce] u okna, četly.|Дети, сидя у окна, читали.|Діти, сидячи біля вікна, читали.|The children read while sitting by the window.|sedě/sedíc
+[Když] seděl u okna, četl.|Когда он сидел у окна, читал.|Коли він сидів біля вікна, читав.|When he sat by the window, he read.|Aby/Proto
+[Zatímco] čekala, četla.|Пока она ждала, читала.|Поки вона чекала, читала.|While waiting, she read.|Aby/Tudíž
+
+profi|punctuation|Čárky v souvětí|Запятые в сложном предложении|Коми в складному реченні|Clause punctuation
+Vedlejší větu oddělujeme čárkou. Před a ve slučovacím poměru čárka zpravidla není; před ale je. Vložená věta se odděluje z obou stran.|Придаточное отделяем запятой. Перед соединительным a запятая обычно не нужна, перед ale нужна. Вставное придаточное выделяем с двух сторон.|Підрядне відокремлюємо комою. Перед єднальним a кома зазвичай не потрібна, перед ale потрібна. Вставлене підрядне виділяємо з обох боків.|Separate subordinate clauses with commas. Normally no comma before additive a; use one before ale. Embedded clauses need both commas.
+Vím[,] že přijde.|Знаю, что он придёт.|Знаю, що він прийде.|I know he will come.|;/:
+Chtěl přijít[,] ale nemohl.|Он хотел прийти, но не мог.|Він хотів прийти, але не міг.|He wanted to come but could not.|;/.
+Když prší[,] zůstávám doma.|Когда идёт дождь, остаюсь дома.|Коли йде дощ, залишаюся вдома.|When it rains, I stay home.|;/:
+Člověk, který přijde pozdě[,] musí čekat.|Тот, кто опоздает, должен ждать.|Той, хто запізниться, мусить чекати.|A person who arrives late must wait.|;/:
+Řekla[,] že zavolá.|Сказала, что позвонит.|Сказала, що зателефонує.|She said she would call.|;/:
+
+profi|agreement|Shoda přísudku|Согласование сказуемого|Узгодження присудка|Past-participle agreement
+V množném čísle minulého času mužský životný rod má -i, mužský neživotný a ženský -y, střední -a. U smíšeného podmětu s životným mužským jménem před přísudkem používáme -i.|Во мн. числе прошедшего времени: муж. одуш. -i, муж. неодуш. и жен. -y, средний -a. Смешанное подлежащее с муж. одуш. перед сказуемым — -i.|У множині минулого часу: чоловічі істоти -i, неістоти й жіночий -y, середній -a. Змішаний підмет з чоловічою істотою перед присудком — -i.|Plural past participles use -i for masculine animate, -y for masculine inanimate/feminine, -a for neuter. Mixed subjects before the verb with masculine animate take -i.
+Studenti [přišli].|Студенты пришли.|Студенти прийшли.|The students arrived.|přišly/přišla
+Ženy [přišly].|Женщины пришли.|Жінки прийшли.|The women arrived.|přišli/přišla
+Auta [přijela].|Машины приехали.|Автівки приїхали.|The cars arrived.|přijely/přijeli
+Stromy [spadly].|Деревья упали.|Дерева впали.|The trees fell.|spadli/spadla
+Petr a Eva [odešli].|Пётр и Ева ушли.|Петро і Єва пішли.|Petr and Eva left.|odešly/odešla
+
+profi|relativecase|Vztažné který v pádech|Склонение který|Відмінювання který|Relative pronoun cases
+Rod a číslo který přebírá od předchůdce, pád určuje funkce uvnitř vedlejší věty: člověk, kterému pomáhám; člověk, kterého znám.|Род и число který зависят от определяемого слова, падеж — от функции в придаточном: kterému pomáhám, kterého znám.|Рід і число který залежать від означуваного слова, відмінок — від функції у підрядному: kterému pomáhám, kterého znám.|Relative který agrees in gender and number with its antecedent; its case depends on its role within the relative clause.
+Muž, [kterého] znám, přišel.|Мужчина, которого знаю, пришёл.|Чоловік, якого я знаю, прийшов.|The man I know came.|který/kterému
+Žena, [které] pomáhám, je sousedka.|Женщина, которой помогаю, соседка.|Жінка, якій допомагаю, сусідка.|The woman I help is a neighbour.|kterou/která
+Dům, ve [kterém] bydlím, je starý.|Дом, в котором живу, старый.|Будинок, у якому живу, старий.|The house I live in is old.|který/kterému
+Kniha, [kterou] čtu, je dlouhá.|Книга, которую читаю, длинная.|Книжка, яку читаю, довга.|The book I read is long.|která/které
+Lidé, se [kterými] pracuji, jsou milí.|Люди, с которыми работаю, приятные.|Люди, з якими працюю, приємні.|The people I work with are nice.|které/kteří
+
+profi|collocations|Ustálená slovní spojení|Устойчивые сочетания|Сталі словосполучення|Collocations
+Slova se pojí v typických kombinacích: podat žádost, přijmout opatření, vzít v úvahu. Doslovný překlad nemusí být přirozený.|Слова образуют типичные сочетания: podat žádost, přijmout opatření, vzít v úvahu. Буквальный перевод не всегда естественен.|Слова утворюють типові сполучення: podat žádost, přijmout opatření, vzít v úvahu. Буквальний переклад не завжди природний.|Words form conventional combinations: podat žádost, přijmout opatření, vzít v úvahu. Literal translation may sound unnatural.
+Musíme [podat] žádost.|Нужно подать заявление.|Треба подати заяву.|We must submit an application.|položit/pověsit
+Je třeba [přijmout] opatření.|Необходимо принять меры.|Потрібно вжити заходів.|Measures must be taken.|položit/číst
+Vezměte to v [úvahu].|Примите это во внимание.|Візьміть це до уваги.|Take it into account.|pozornost/oko
+[Klást] důraz na kvalitu.|Делать акцент на качестве.|Наголошувати на якості.|Emphasise quality.|Číst/Pít
+[Vyvodit] závěr z dat.|Сделать вывод из данных.|Зробити висновок із даних.|Draw a conclusion from data.|Vypít/Položit
+
+profi|idioms|Obrazná vyjádření|Образные выражения|Образні вислови|Figurative expressions
+Idiomy mají ustálený přenesený význam: mít něco na jazyku = téměř si vzpomenout; hodit flintu do žita = vzdát se. Nehodí se do všech formálních textů.|Идиомы имеют переносное значение: mít něco na jazyku — почти вспомнить; hodit flintu do žita — сдаться. Не всегда подходят официальному стилю.|Ідіоми мають переносне значення: mít něco na jazyku — майже згадати; hodit flintu do žita — здатися. Не завжди доречні офіційно.|Idioms have conventional figurative meanings: mít něco na jazyku means nearly remembering; hodit flintu do žita means giving up. Avoid them in some formal contexts.
+Mám to na [jazyku], ale nemohu si vzpomenout.|Вертится на языке, но не могу вспомнить.|Крутиться на язиці, але не можу згадати.|It's on the tip of my tongue.|nose/rukách
+Neházej flintu do [žita].|Не сдавайся.|Не здавайся.|Do not give up.|vody/vzduchu
+Držím ti [palce].|Держу за тебя кулаки.|Тримаю за тебе кулаки.|I'm keeping my fingers crossed for you.|uši/oči
+To mi vrtá [hlavou].|Это не выходит у меня из головы.|Це не виходить мені з голови.|I keep wondering about it.|nohou/duší
+Má srdce na [dlani].|Он открытый и добрый.|Він щирий і добрий.|He is open-hearted.|rameni/zádech
+
+profi|precision|Přesná slovesa a význam|Точные глаголы и значения|Точні дієслова й значення|Lexical precision
+Rozlišuj navrhnout (předložit nápad), doporučit (poradit), požadovat (trvat na něčem), oznámit (sdělit), zdůvodnit (uvést důvody).|Различай navrhnout — предложить, doporučit — рекомендовать, požadovat — требовать, oznámit — сообщить, zdůvodnit — обосновать.|Розрізняй navrhnout — запропонувати, doporučit — рекомендувати, požadovat — вимагати, oznámit — повідомити, zdůvodnit — обґрунтувати.|Distinguish propose, recommend, demand, announce and justify; choose the verb that expresses your intent.
+Rád bych [navrhl] nové řešení.|Я хотел бы предложить новое решение.|Я хотів би запропонувати нове рішення.|I would like to propose a new solution.|oznámil/zdůvodnil
+Lékař mi [doporučil] odpočinek.|Врач рекомендовал отдых.|Лікар рекомендував відпочинок.|The doctor recommended rest.|oznámil/zdůvodnil
+Úřad [požaduje] doplnění údajů.|Ведомство требует дополнить данные.|Установа вимагає доповнення даних.|The office requires additional data.|vypráví/poslouchá
+Škola [oznámila] změnu termínu.|Школа сообщила об изменении срока.|Школа повідомила про зміну терміну.|The school announced a date change.|poslechla/četla
+Musíte své rozhodnutí [zdůvodnit].|Вам нужно обосновать решение.|Вам потрібно обґрунтувати рішення.|You must justify your decision.|poslouchat/vyprávět
+
+profi|textcohesion|Návaznost a odkazování|Связность текста|Зв’язність тексту|Text cohesion
+Tento a uvedený navazují na již představenou informaci. Proto a následně vyjadřují výsledek či pořadí. Každý odkaz musí mít jasný předchůdce.|Tento и uvedený отсылают к уже названному. Proto и následně обозначают результат или последовательность. Ссылка должна быть однозначной.|Tento й uvedený відсилають до вже названого. Proto й následně позначають результат або послідовність. Посилання має бути однозначним.|Tento and uvedený refer back to previously introduced information. Proto and následně mark result or sequence. Each reference needs a clear antecedent.
+Představili jsme nový návrh. [Tento] návrh posoudíme.|Мы представили новый проект. Этот проект рассмотрим.|Ми представили нову пропозицію. Цю пропозицію розглянемо.|We presented a new proposal. We will assess this proposal.|Tato/Toto
+Popsali jsme tři rizika. [Uvedená] rizika omezíme.|Мы описали три риска. Указанные риски ограничим.|Ми описали три ризики. Зазначені ризики обмежимо.|We described three risks. We will mitigate those risks.|Uvedený/Uvedené
+Nejsou data. [Proto] rozhodnutí odložíme.|Нет данных. Поэтому отложим решение.|Немає даних. Тому відкладемо рішення.|There is no data. Therefore we will defer the decision.|Aby/Ačkoli
+Nejdřív se poradíme, [následně] rozhodneme.|Сначала посоветуемся, затем решим.|Спочатку порадимося, потім вирішимо.|First we consult, then decide.|nikde/aby
+Zmíněné kroky [souvisí] s cílem.|Упомянутые шаги связаны с целью.|Згадані кроки пов’язані з метою.|The mentioned steps relate to the aim.|souvisím/souvisíš
+
+profi|summary|Shrnutí odborného textu|Резюме текста|Підсумок тексту|Summarising a text
+Shrnutí zkracuje text a zachovává hlavní myšlenku. Nepřidávej vlastní názor. Obraty autor uvádí, z textu vyplývá a hlavním tématem je signalizují atribuci.|Резюме сокращает текст, сохраняя главную мысль. Не добавляй своё мнение. Autor uvádí, z textu vyplývá показывают источник.|Підсумок скорочує текст, зберігаючи головну думку. Не додавай власної оцінки. Autor uvádí, z textu vyplývá показують джерело.|A summary condenses the source without adding opinions. Phrases such as autor uvádí and z textu vyplývá attribute claims.
+Autor [uvádí], že výsledky jsou předběžné.|Автор сообщает, что результаты предварительные.|Автор зазначає, що результати попередні.|The author states that results are preliminary.|uvádím/uvádějí
+Hlavním [tématem] je doprava.|Главная тема — транспорт.|Головна тема — транспорт.|The main topic is transport.|téma/tématu
+Z textu [vyplývá], že se situace mění.|Из текста следует, что ситуация меняется.|З тексту випливає, що ситуація змінюється.|The text suggests the situation is changing.|vyplývají/vyplývám
+Autor se [zaměřuje] na příčiny.|Автор сосредоточен на причинах.|Автор зосереджується на причинах.|The author focuses on causes.|zaměřuji/zaměřují
+Závěrem [shrnuje] hlavní zjištění.|В заключение он резюмирует основные выводы.|На завершення він підсумовує головні висновки.|In conclusion the author summarises the key findings.|shrnuji/shrnují
+
+profi|quotation|Parafráze a citace|Пересказ и цитирование|Парафраз і цитування|Paraphrasing and attribution
+Parafráze sděluje cizí myšlenku vlastními slovy a stále uvádí zdroj. Přímá citace zachovává přesné znění a uvozovky. Podle označuje zdroj informace.|Перефразирование передаёт чужую мысль своими словами и указывает источник. Цитата сохраняет точные слова в кавычках.|Парафраз передає чужу думку власними словами й зазначає джерело. Цитата зберігає точні слова в лапках.|Paraphrase uses your own words but credits the source. Direct quotes reproduce exact wording in quotation marks. Podle introduces a source.
+[Podle] autora je změna dlouhodobá.|По мнению автора, изменение долгосрочное.|На думку автора, зміна довгострокова.|According to the author, the change is long-term.|Kvůli/Bez
+Autorka [tvrdí], že údaje nejsou úplné.|Автор утверждает, что данные неполные.|Авторка стверджує, що дані неповні.|The author claims the data are incomplete.|tvrdím/tvrdíte
+Ve své studii se [zabývá] dopravou.|В исследовании она занимается транспортом.|У дослідженні вона займається транспортом.|In her study she deals with transport.|zabývám/zabývají
+Citaci uvedeme v [uvozovkách].|Цитату приведём в кавычках.|Цитату наведемо в лапках.|We put the quotation in quotation marks.|uvozovky/uvozovkami
+Je nutné [uvést] zdroj.|Необходимо указать источник.|Необхідно вказати джерело.|It is necessary to cite the source.|uvedu/uveden
+
+profi|meeting|Jednání a nesouhlas|Переговоры и несогласие|Переговори й незгода|Negotiation and disagreement
+Při slušném nesouhlasu nejprve uznej argument a pak uveď vlastní stanovisko. Rozumím, nicméně… či Obávám se, že… zmírňují tón.|При вежливом несогласии признай аргумент и затем изложи свою позицию. Rozumím, nicméně и Obávám se, že смягчают тон.|За ввічливої незгоди визнай аргумент, тоді виклади позицію. Rozumím, nicméně й Obávám se, že пом’якшують тон.|Polite disagreement acknowledges the argument before stating your view. Rozumím, nicméně and Obávám se, že soften tone.
+Rozumím, [nicméně] mám jiné stanovisko.|Понимаю, однако у меня другая позиция.|Розумію, однак маю іншу позицію.|I understand, nevertheless I have a different view.|aby/jestli
+[Obávám] se, že termín nestihneme.|Боюсь, что не уложимся в срок.|Боюся, що не встигнемо вчасно.|I am afraid we will miss the deadline.|Obává/Obávat
+Navrhuji, [abychom] hledali kompromis.|Предлагаю искать компромисс.|Пропоную шукати компроміс.|I suggest that we find a compromise.|abych/abyste
+Mohli [bychom] zvážit druhou variantu?|Могли бы мы рассмотреть второй вариант?|Чи могли б ми розглянути другий варіант?|Could we consider the second option?|bys/byste
+V tomto bodě se [shodneme].|В этом пункте мы согласны.|У цьому пункті ми згодні.|We agree on this point.|shodnu/shodnete
+
+profi|complaint|Formální reklamace|Официальная претензия|Офіційна скарга|Formal complaint
+Věcný e-mail popisuje problém, doloží skutečnosti a žádá konkrétní řešení. Používej neutrální slovesa: obdržel jsem, zjistil jsem, žádám o.|Деловое письмо описывает проблему, факты и просьбу о конкретном решении. Используй нейтральные выражения: obdržel jsem, zjistil jsem, žádám o.|Діловий лист описує проблему, факти й прохання про конкретне рішення. Використовуй нейтральні вислови: obdržel jsem, zjistil jsem, žádám o.|A factual email describes the problem, evidence and requested resolution. Use neutral expressions: obdržel jsem, zjistil jsem, žádám o.
+Dne 12. května jsem [obdržel] zásilku.|12 мая я получил посылку.|12 травня я отримав посилку.|On 12 May I received the parcel.|obdržím/obdržet
+Zjistil jsem, [že] výrobek nefunguje.|Я обнаружил, что товар не работает.|Я виявив, що виріб не працює.|I discovered the product does not work.|aby/kdyby
+Žádám o [výměnu] výrobku.|Прошу заменить товар.|Прошу замінити виріб.|I request a replacement.|výměna/výměně
+V příloze [zasílám] doklad.|В приложении отправляю документ.|У додатку надсилаю документ.|I attach the receipt.|zasílá/zasílají
+Děkuji za [vyřízení] požadavku.|Спасибо за рассмотрение запроса.|Дякую за опрацювання запиту.|Thank you for handling the request.|vyřídit/vyřídím
+
+profi|prefixes|Předpony a odstíny děje|Приставки и оттенки действия|Префікси й відтінки дії|Verbal prefixes
+Předpony mění význam: přepsat text = napsat znovu, dopsat = dokončit psaní, odepsat = odpovědět písemně, zapsat = zaznamenat. Uč se celé spojení.|Приставки меняют смысл: přepsat — переписать, dopsat — дописать, odepsat — ответить письменно, zapsat — записать.|Префікси змінюють зміст: přepsat — переписати, dopsat — дописати, odepsat — письмово відповісти, zapsat — записати.|Prefixes change meaning: přepsat rewrite, dopsat finish writing, odepsat reply in writing, zapsat record.
+Musím [dopsat] poslední odstavec.|Мне нужно дописать последний абзац.|Мені треба дописати останній абзац.|I must finish writing the last paragraph.|přepsal/odepíšu
+Prosím [odepiš] na e-mail.|Пожалуйста, ответь на письмо.|Будь ласка, відповідай на лист.|Please reply to the email.|dopsat/zapsal
+[Zapište] si datum do kalendáře.|Запишите дату в календарь.|Запишіть дату в календар.|Note the date in your calendar.|Odepsat/Přepsal
+Text je špatný, musím ho [přepsat].|Текст плохой, нужно переписать.|Текст поганий, треба переписати.|The text is poor; I must rewrite it.|zapsal/odepíšu
+Před odesláním dopis [podepište].|Перед отправкой подпишите письмо.|Перед надсиланням підпишіть лист.|Sign the letter before sending it.|podepsal/podepsat
+
+profi|stylistics|Úprava redundantních vět|Редактирование избыточных фраз|Редагування надлишкових фраз|Editing redundant prose
+Při redakci vypouštěj nadbytečná slova, ale neměň význam. V současné době → nyní, na základě skutečnosti, že → protože, za účelem → pro nebo aby podle věty.|При редактуре убирай лишнее, сохраняя смысл. V současné době → nyní, na základě skutečnosti, že → protože.|Під час редагування прибирай зайве, зберігаючи зміст. V současné době → nyní, na základě skutečnosti, že → protože.|Edit redundant words without changing meaning: v současné době → nyní; na základě skutečnosti, že → protože.
+[Nyní] probíhá kontrola.|Сейчас идёт проверка.|Зараз триває перевірка.|An inspection is underway now.|Včera/Zítra
+Čekáme, [protože] chybí doklady.|Мы ждём, потому что нет документов.|Ми чекаємо, бо бракує документів.|We are waiting because documents are missing.|aby/ačkoli
+Přišli jsme, [abychom] pomohli.|Пришли, чтобы помочь.|Прийшли, щоб допомогти.|We came to help.|abych/abyste
+Informace [získáme] z průzkumu.|Информацию получим из опроса.|Інформацію отримаємо з опитування.|We will obtain information from a survey.|získat/získají
+Prosím o [odpověď] do pátku.|Прошу ответить до пятницы.|Прошу відповісти до п’ятниці.|Please reply by Friday.|odpovědi/odpovědí

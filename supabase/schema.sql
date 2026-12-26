@@ -11,7 +11,8 @@ create table public.czechly_roles (
 create table public.czechly_lessons (
   id text primary key check (id ~ '^[a-zA-Z0-9_-]{1,100}$'),
   payload jsonb not null check (jsonb_typeof(payload)='object' and payload->>'id'=id),
-  published boolean not null default false
+  published boolean not null default false,
+  publish_at timestamptz
 );
 create table public.czechly_progress (
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -43,7 +44,7 @@ create policy roles_self on public.czechly_roles for select to authenticated usi
 create policy profiles_self_read on public.czechly_profiles for select to authenticated using(user_id=(select auth.uid()) or exists(select 1 from public.czechly_roles where user_id=(select auth.uid()) and role='admin'));
 create policy profiles_self_insert on public.czechly_profiles for insert to authenticated with check(user_id=(select auth.uid()) and age_confirmed);
 create policy profiles_self_update on public.czechly_profiles for update to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()) and age_confirmed);
-create policy lessons_public on public.czechly_lessons for select to anon,authenticated using(published);
+create policy lessons_public on public.czechly_lessons for select to anon,authenticated using(published and (publish_at is null or publish_at<=now()));
 create policy lessons_admin_read on public.czechly_lessons for select to authenticated using(exists(select 1 from public.czechly_roles where user_id=(select auth.uid())));
 create policy lessons_admin_write on public.czechly_lessons for all to authenticated using(exists(select 1 from public.czechly_roles where user_id=(select auth.uid()))) with check(exists(select 1 from public.czechly_roles where user_id=(select auth.uid())));
 create policy progress_owner_read on public.czechly_progress for select to authenticated using(user_id=(select auth.uid()) or exists(select 1 from public.czechly_roles where user_id=(select auth.uid()) and role='admin'));

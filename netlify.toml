@@ -1,0 +1,9 @@
+# Optional alternate hosting. Not activated; requires verified domain, provider permission and explicit Auth callback.
+[build]
+  publish = "apps/web/public"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

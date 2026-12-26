@@ -1,0 +1,2 @@
+ALTER TYPE "Level" ADD VALUE IF NOT EXISTS 'profi';
+ALTER TABLE "Lesson" ADD COLUMN "publishAt" TIMESTAMP(3);

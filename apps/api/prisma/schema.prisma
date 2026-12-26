@@ -23,6 +23,7 @@ enum Lang {
 enum Level {
   beginner
   advanced
+  profi
 }
 model User {
   id           String    @id @default(uuid())
@@ -65,6 +66,7 @@ model Lesson {
   examples Json
   questions Json
   published Boolean @default(false)
+  publishAt DateTime?
   updatedAt DateTime @updatedAt
   createdAt DateTime @default(now())
   progress Progress[]

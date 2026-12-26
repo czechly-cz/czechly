@@ -70,11 +70,11 @@ globalThis.CzechlyCloud=(()=>{
   if(path==='auth/login'){let s=await request('/auth/v1/token?grant_type=password','POST',{email:data.email,password:data.password},{},false);setSession(s);return user()}
   if(path==='auth/register'){if(!registration)throw Error('Registration not yet open');if(!data.age15)throw Error('15+');if(data.password.length<8)throw Error('Password must have at least 8 characters');let s=await request('/auth/v1/signup?redirect_to='+enc(redirect),'POST',{email:data.email,password:data.password,data:{age15:true}},{},false);if(s.access_token){persist(null);throw Error('Email verification must be enabled in Supabase')}return {pending:true}}
   if(path==='auth/logout'){try{await request('/auth/v1/logout','POST')}finally{persist(null)}return {}}
-  if(path==='lessons'||path==='admin/lessons'&&method==='GET'){let arr=await rows('lessons','select=id,payload,published&order=id');return arr.map(r=>({...r.payload,id:r.id,published:r.published})).filter(l=>path!=='lessons'||l.published)}
+  if(path==='lessons'||path==='admin/lessons'&&method==='GET'){let arr=await rows('lessons','select=id,payload,published,publish_at&order=id'+(path==='lessons'?'&published=eq.true&or=(publish_at.is.null,publish_at.lte.'+enc(new Date().toISOString())+')':''));return arr.map(r=>({...r.payload,id:r.id,published:r.published,publishAt:r.publish_at}))}
   if(path==='progress'){const u=await user();if(!u)return [];let arr=await rows('progress','select=*&user_id=eq.'+u.id);return arr.map(p=>({lessonId:p.lesson_id,score:p.score,maxScore:p.max_score,updatedAt:p.updated_at}))}
   if(path==='materials'){let arr=await rows('materials','select=*&order=created_at.desc');return arr.map(m=>({...m,href:url+'/storage/v1/object/public/czechly-pdf/'+encodeURIComponent(m.path)}))}
   if(path.startsWith('lessons/')&&(path.endsWith('/check')||path.endsWith('/complete'))){
-   let id=path.split('/')[1];let a=await rows('lessons','select=payload&id=eq.'+encodeURIComponent(id)+'&published=eq.true');let l=a[0]?.payload;if(!l)throw Error('Lesson not found');
+   let id=path.split('/')[1];let a=await rows('lessons','select=payload&id=eq.'+encodeURIComponent(id)+'&published=eq.true&or=(publish_at.is.null,publish_at.lte.'+enc(new Date().toISOString())+')');let l=a[0]?.payload;if(!l)throw Error('Lesson not found');
    const norm=x=>String(x).trim().replace(/[.!?]$/,'').replace(/\s+/g,' ').toLocaleLowerCase('cs');
    const check=(q,v)=>q.answers.some(a=>norm(a)===norm(v));
    if(path.endsWith('/check')){let q=l.questions[data.index];return {...q,correct:check(q,data.answer)}}
@@ -96,7 +96,7 @@ globalThis.CzechlyCloud=(()=>{
   if(path.startsWith('admin/lessons')){
    let id=path.split('/')[2]||crypto.randomUUID();
    if(method==='DELETE')return request('/rest/v1/czechly_lessons?id=eq.'+encodeURIComponent(id),'DELETE');
-   let payload={...data,id};return request('/rest/v1/czechly_lessons?on_conflict=id','POST',{id,payload,published:!!data.published},{Prefer:'resolution=merge-duplicates'});
+   let payload={...data,id};return request('/rest/v1/czechly_lessons?on_conflict=id','POST',{id,payload,published:!!data.published,publish_at:data.publishAt||null},{Prefer:'resolution=merge-duplicates'});
   }
   if(path==='admin/materials'&&method==='POST'){
    let u=await user();if(!['admin','editor'].includes(u?.role))throw Error('Forbidden');
