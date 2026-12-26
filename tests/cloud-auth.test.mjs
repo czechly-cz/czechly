@@ -2,16 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
+import {webcrypto} from 'node:crypto';
 const code=fs.readFileSync('apps/web/public/cloud.js','utf8');
-function boot(settings={disable_signup:false,external:{email:true,google:false}}){
- const calls=[],store=new Map();
- const ctx={URLSearchParams,encodeURIComponent,Date,JSON,console,location:{hash:'',search:'',pathname:'/czechly/'},history:{replaceState(){}},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},fetch:async(url,options)=>{
+function boot(settings={disable_signup:false,external:{email:true,google:false}},opts={}){
+ const calls=[],store=new Map(),sessionStore=new Map(Object.entries(opts.session||{})),locations=[];
+ const ctx={URLSearchParams,encodeURIComponent,Date,JSON,console,crypto:webcrypto,TextEncoder,Uint8Array,btoa,location:{hash:'',search:opts.search||'',pathname:'/czechly/',assign:v=>locations.push(v)},history:{replaceState:(_,__,v)=>locations.push(v)},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},sessionStorage:{getItem:k=>sessionStore.get(k),setItem:(k,v)=>sessionStore.set(k,v),removeItem:k=>sessionStore.delete(k)},fetch:async(url,options)=>{
   calls.push({url,options});
-  let value=url.endsWith('/settings')?settings:url.includes('/lessons?')?[]:url.includes('grant_type=password')||url.includes('username-login')?{access_token:'test',refresh_token:'refresh',expires_in:3600}:url.endsWith('/user')?{id:'00000000-0000-0000-0000-000000000001'}:url.includes('/roles?')||url.includes('/profiles?')?[]:{user:{id:'test'}};
-  return {ok:true,status:200,json:async()=>value};
+  let value=url.endsWith('/settings')?settings:url.includes('/lessons?')?[]:url.includes('grant_type=password')||url.includes('grant_type=pkce')||url.includes('username-login')?{access_token:'test',refresh_token:'refresh',expires_in:3600}:url.endsWith('/user')?{id:'00000000-0000-0000-0000-000000000001'}:url.includes('/roles?')||url.includes('/profiles?')?[]:{user:{id:'test'}};
+  return {ok:true,status:options.method==='POST'&&url.includes('/rest/v1/czechly_profiles?')?201:200,json:async()=>value,text:async()=>options.method==='POST'&&url.includes('/rest/v1/czechly_profiles?')?'':JSON.stringify(value)};
  }};
  vm.createContext(ctx);vm.runInContext(code,ctx);
- return {c:ctx.CzechlyCloud,calls,store};
+ return {c:ctx.CzechlyCloud,calls,store,sessionStore,locations};
 }
 test('provider discovery, registration requires age confirmation and waits for email',async()=>{
  const {c,calls}=boot();await c.api('health');assert.equal(c.registration,true);assert.equal(c.google,false);assert.equal(c.sms,false);
@@ -29,4 +30,33 @@ test('disabled provider refuses signups and SMS',async()=>{
  const {c}=boot({disable_signup:true,external:{email:true,google:false,phone:true}});await c.api('health');
  await assert.rejects(c.api('auth/register','POST',{email:'test@example.invalid',password:'example-password',age15:true}));
  await assert.rejects(c.api('auth/sms','POST',{phone:'+420123456789',age15:true}));
+});
+
+test('enabled Google uses PKCE and requires age confirmation',async()=>{
+ const {c,sessionStore,locations}=boot({disable_signup:false,external:{email:true,google:true}});await c.api('health');
+ assert.equal(c.google,true);await assert.rejects(c.api('auth/google','POST',{age15:false}));
+ await c.api('auth/google','POST',{age15:true});
+ const u=new URL(locations.at(-1)),v=sessionStore.get('czechly:pkce');
+ assert.equal(u.searchParams.get('provider'),'google');assert.equal(u.searchParams.get('code_challenge_method'),'s256');
+ assert.equal(u.searchParams.get('redirect_to'),'https://czechly-cz.github.io/czechly/');
+ assert.equal(u.searchParams.get('code_challenge'),Buffer.from(await webcrypto.subtle.digest('SHA-256',new TextEncoder().encode(v))).toString('base64url'));
+});
+test('OAuth callback exchanges code only once and clears verifier',async()=>{
+ const {c,calls,sessionStore,locations,store}=boot(undefined,{search:'?code=example',session:{'czechly:pkce':'example-verifier'}});
+ await c.api('health');await c.api('health');
+ const exchange=calls.filter(x=>x.url.includes('grant_type=pkce'));assert.equal(exchange.length,1);
+ assert.deepEqual(JSON.parse(exchange[0].options.body),{auth_code:'example',code_verifier:'example-verifier'});
+ assert.equal(sessionStore.has('czechly:pkce'),false);assert.equal(locations.at(-1),'/czechly/#profile');
+ assert.equal(JSON.parse(store.get('czechly:cloud-session')).access_token,'test');
+});
+test('cancelled or expired Google callback returns to login without exchange',async()=>{
+ for(const [search,expected] of [['?error=access_denied','callback_error'],['?code=expired','oauth_expired']]){
+ const {c,calls,locations}=boot(undefined,{search});await c.api('health');assert.equal(c.callbackMessage,expected);
+ assert.equal(locations.at(-1),'/czechly/#login');assert.equal(calls.some(x=>x.url.includes('grant_type=pkce')),false);
+ }
+});
+test('empty PostgREST response does not break profile save',async()=>{
+ const {c,calls}=boot();await c.api('auth/login','POST',{email:'test@example.invalid',password:'example-password'});
+ await c.api('profile/setup','POST',{username:'test_user',age15:true});
+ assert.ok(calls.some(x=>x.url.includes('/rest/v1/czechly_profiles?on_conflict=')&&x.options.method==='POST'));
 });

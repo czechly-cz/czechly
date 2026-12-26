@@ -17,16 +17,18 @@ globalThis.CzechlyCloud=(()=>{
   if(auth&&session?.access_token)headers.Authorization='Bearer '+session.access_token;
   const r=await fetch(url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body)});
   if(!r.ok){let e=await r.json().catch(()=>({}));throw Error(e.msg||e.message||e.error_description||('HTTP '+r.status))}
-  if(r.status===204)return null;return r.json();
+  if(r.status===204)return null;const payload=await r.text();return payload.trim()?JSON.parse(payload):null;
  }
  function setSession(s){if(s?.access_token)persist({...s,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600)});}
  let onboarding=false,callbackMessage='';
  const callback=new URLSearchParams(location.hash.slice(1));
+ const callbackQuery=new URLSearchParams(location.search);
+ const callbackError=callback.get('error')||callbackQuery.get('error')||callback.get('error_code')||callbackQuery.get('error_code');
  if(callback.get('access_token')&&['invite','recovery','signup','magiclink'].includes(callback.get('type'))){
   setSession({access_token:callback.get('access_token'),refresh_token:callback.get('refresh_token'),expires_in:Number(callback.get('expires_in')||3600)});
   onboarding=['invite','recovery'].includes(callback.get('type'));history.replaceState(null,'',location.pathname+location.search+(onboarding?'#login':'#profile'));
  }
- if(callback.get('error')){callbackMessage='Confirmation failed or expired.';history.replaceState(null,'',location.pathname+'#login')}
+ if(callbackError){callbackMessage='callback_error';try{sessionStorage.removeItem('czechly:pkce')}catch{}history.replaceState(null,'',location.pathname+'#login')}
  async function authSettings(){
   try{const a=await request('/auth/v1/settings','GET',undefined,{},false);
   registration=a.disable_signup===false&&a.external?.email===true;
@@ -35,16 +37,18 @@ globalThis.CzechlyCloud=(()=>{
   sms=false;
   }catch{}
  }
- const callbackCode=new URLSearchParams(location.search).get('code');
+ let callbackCode=callbackError?null:callbackQuery.get('code');
  async function finishOAuth(){
   if(!callbackCode)return;
-  const verifier=sessionStorage.getItem('czechly:pkce');sessionStorage.removeItem('czechly:pkce');
+  const code=callbackCode;callbackCode=null;
+  let verifier;try{verifier=sessionStorage.getItem('czechly:pkce');sessionStorage.removeItem('czechly:pkce')}catch{}
   history.replaceState(null,'',location.pathname+'#login');
-  if(!verifier){callbackMessage='Google session expired. Try again.';return}
-  try{setSession(await request('/auth/v1/token?grant_type=pkce','POST',{auth_code:callbackCode,code_verifier:verifier},{},false));history.replaceState(null,'',location.pathname+'#profile')}
-  catch{callbackMessage='Google login failed. Try again.'}
+  if(!verifier){callbackMessage='oauth_expired';return}
+  try{const result=await request('/auth/v1/token?grant_type=pkce','POST',{auth_code:code,code_verifier:verifier},{},false);if(!result?.access_token||!result?.refresh_token)throw Error('Missing session');setSession(result);history.replaceState(null,'',location.pathname+'#profile')}
+  catch{callbackMessage='oauth_failed'}
  }
  async function startGoogle(){
+  callbackMessage='';
   if(!google)throw Error('Google provider not configured');
   const bytes=crypto.getRandomValues(new Uint8Array(32));const verifier=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
   const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
@@ -53,7 +57,7 @@ globalThis.CzechlyCloud=(()=>{
   location.assign(url+'/auth/v1/authorize?provider=google&redirect_to='+enc(redirect)+'&code_challenge='+enc(challenge)+'&code_challenge_method=s256');
  }
  function rows(table,query=''){return request('/rest/v1/czechly_'+table+'?'+query)}
- async function user(){if(!session)return null;let u=await request('/auth/v1/user');let roles=await rows('roles','select=role&user_id=eq.'+u.id);let p=await rows('profiles','select=*&user_id=eq.'+u.id);return {id:u.id,role:roles[0]?.role||'student',username:p[0]?.username||'',ageConfirmed:!!p[0]}}
+ async function user(){if(!session)return null;let u=await request('/auth/v1/user');let roles=await rows('roles','select=role&user_id=eq.'+u.id);let p=await rows('profiles','select=*&user_id=eq.'+u.id);return {id:u.id,role:roles[0]?.role||'student',username:p[0]?.username||'',ageConfirmed:p[0]?.age_confirmed===true}}
  async function api(path,method='GET',data){
   if(path==='health'){await authSettings();await finishOAuth();await rows('lessons','select=id&limit=1');return {ok:true,aiEnabled:false}}
   if(path==='me'){let u=await user();if(!u)throw Error('Not signed in');return u}

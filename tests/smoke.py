@@ -16,7 +16,7 @@ with sync_playwright() as p:
     for word in ['Dnes','pracuji','doma']:
         page.locator('.options button').filter(has_text=word).last.click()
     page.locator('[data-act=check]').click();page.get_by_text('Správně!',exact=True).wait_for()
-    page.locator('[data-act=next]').click();page.locator('#fill').fill('studuji');page.locator('[data-act=check]').click();page.get_by_text('Správně!',exact=True).wait_for()
+    page.locator('[data-act=next]').click();assert page.locator('#questionCounter').inner_text()=='2 / 10';assert 'studuji' not in page.locator('#questionPrompt').inner_text();page.locator('#fill').fill('studuji');page.locator('[data-act=check]').click();page.get_by_text('Správně!',exact=True).wait_for()
     page.locator('[data-act=next]').click()
     for answer in ['bydlím','čte','mluvíme','pracuje','chodí','vaříte','vidíš','poslouchám']:
         page.locator('#fill').fill(answer);page.locator('[data-act=check]').click();page.get_by_text('Správně!',exact=True).wait_for();page.locator('[data-act=next]').click()

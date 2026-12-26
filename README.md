@@ -70,3 +70,9 @@ Testy: databázové čtení jako anon (18 lekcí), počet 180 úloh, Supabase se
 - SQL změny v supabase/auth-22.sql: unikátní canonical username, uzamčené tabulky pokusů, aktivace prvního prověřeného **pozvaného** vlastníka. Obyčejná registrace roli admin nepřiděluje. Po registraci vlastníka bez pozvánky musí oprávněný správce ručně ověřit email a přidělit roli.
 - V Dashboardu je nutné nastavit Site URL a Redirect URLs na https://czechly-cz.github.io/czechly/; ponechat potvrzení e-mailu, nastavit SMTP pro zprávy mimo tým, ověřit reset hesla, CAPTCHA/rate limits. Google vyžaduje OAuth Client ID/Secret a callback podle dashboardu. SMS vyžaduje poskytovatele; nic placeného zatím nepovoleno. Před veřejným oznámením registrace ověř funkčnost doručování a doplň plné zásady/retenci, smazání účtu a MFA pro admina.
 - Testy cloud auth: node --test tests/cloud-auth.test.mjs (mock HTTP; není to end-to-end ověření skutečného přihlášení).
+
+## Czechly 2.3 – OAuth a spolehlivost výuky
+- Google je aktivní podle veřejného nastavení Auth (ověřeno 26. 12. 2026); iniciační požadavek s PKCE vrací přesměrování na Google s callbackem Supabase. Úplné přihlášení je třeba ověřit autorizovaným testovacím účtem, ne sdílením hesla ani klíče.
+- Zpracování zrušeného, vypršeného i úspěšného OAuth návratu; jednorázová výměna kódu a lokalizované chybové hlášky. Po návratu lze dokončit profil.
+- Oprava prázdných úspěšných odpovědí PostgREST při uložení profilu, administraci lekcí a dalších zápisech; aktualizace čísla a zadání otázky při postupu testem.
+- Veřejné Google přihlášení závisí na publikaci aplikace Google; testovací režim vyžaduje povolené testovací účty. SMS zůstává deaktivováno. SMTP pro běžné e-maily je stále potřeba ověřit/konfigurovat.
