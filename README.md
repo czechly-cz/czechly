@@ -72,14 +72,14 @@ Pracovní list a slovník se zobrazují podle dostupných publikovaných lekcí.
 | E-mail a heslo | Podporováno v Supabase Auth |
 | Uživatelské jméno | Přihlášení přes Edge Function `czechly-username-login` |
 | SMS / Apple | Není aktivní |
-| Vercel | **Připravená konfigurace, účet dosud nezaložen** |
+| Vercel | **Účet Hobby založen, nasazení zatím neověřeno** |
 | Generativní AI | Není připojena; existuje pomocník z výukového obsahu |
 
 Přihlášení, registrace a obnova hesla závisejí na skutečném nastavení Supabase Auth, ověření e-mailu a doručování zpráv. Před veřejným oznámením těchto funkcí je nutné ověřit kompletní uživatelský tok. Správce má přístup k editorské administraci podle přidělené role; nová registrace roli správce automaticky nezískává.
 
 ### Vercel – plánovaný hosting
 
-Soubor [vercel.json](vercel.json) připravuje statické nasazení z `apps/web/public`. **Účet Vercel ještě nebyl založen, projekt nebyl vytvořen a automatické Git nasazování je vypnuté.** Nebyla objednána žádná doména ani placená služba.
+Soubor [vercel.json](vercel.json) připravuje statické nasazení z `apps/web/public`. **Účet Vercel Hobby je založený. Vytvoření projektu ani nasazení zatím nebylo ověřeno; automatické Git nasazování zůstává vypnuté.** Nebyla objednána žádná doména ani placená služba.
 
 Případná adresa `czechly.vercel.app` je pouze návrh; její dostupnost nebyla potvrzena. Před aktivací je nutné ověřit podmínky bezplatného tarifu, oprávnění k účtu a repozitáři, vlastnictví konkrétní adresy a bezpečnostní nastavení. Na novém hostingu zatím není aktivní cloudový přihlašovací režim. Ještě bude nutné upravit důvěryhodný origin, OAuth návratové URL a zásady ochrany soukromí. Do té doby zůstává jediným hlavním webem GitHub Pages.
 
