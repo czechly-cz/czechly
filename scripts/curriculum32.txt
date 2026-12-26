@@ -1,0 +1,209 @@
+Práce|Работа|Робота|Work
+pracovat z domova|работать из дома|працювати з дому|work from home
+poslat zprávu|отправить сообщение|надіслати повідомлення|send a message
+přijít včas|прийти вовремя|прийти вчасно|arrive on time
+dokončit úkol|закончить задание|закінчити завдання|finish the task
+domluvit schůzku|договориться о встрече|домовитися про зустріч|arrange a meeting
+
+Nakupování|Покупки|Покупки|Shopping
+vybrat si zboží|выбрать товар|вибрати товар|choose an item
+porovnat ceny|сравнить цены|порівняти ціни|compare prices
+zaplatit kartou|заплатить картой|заплатити карткою|pay by card
+vrátit zboží|вернуть товар|повернути товар|return an item
+požádat o účtenku|попросить чек|попросити чек|ask for a receipt
+
+Doprava|Транспорт|Транспорт|Transport
+najít zastávku|найти остановку|знайти зупинку|find the stop
+koupit jízdenku|купить билет|купити квиток|buy a ticket
+přestoupit na tramvaj|пересесть на трамвай|пересісти на трамвай|change to a tram
+ověřit spojení|проверить маршрут|перевірити сполучення|check the connection
+počkat na autobus|подождать автобус|почекати на автобус|wait for the bus
+
+Bydlení|Жильё|Житло|Housing
+prohlédnout si byt|осмотреть квартиру|оглянути квартиру|view a flat
+zeptat se na nájem|спросить об аренде|запитати про оренду|ask about the rent
+nahlásit závadu|сообщить о поломке|повідомити про несправність|report a fault
+uklidit pokoj|убрать комнату|прибрати кімнату|tidy the room
+vyvětrat místnost|проветрить помещение|провітрити кімнату|air the room
+
+Škola|Школа|Школа|School
+zapsat si poznámky|записать заметки|записати нотатки|take notes
+vypracovat cvičení|выполнить упражнение|виконати вправу|complete the exercise
+přečíst zadání|прочитать задание|прочитати завдання|read the instructions
+připravit referát|подготовить доклад|підготувати доповідь|prepare a presentation
+zeptat se učitele|спросить учителя|запитати вчителя|ask the teacher
+
+Jídlo a vaření|Еда и готовка|Їжа та готування|Food and cooking
+uvařit polévku|сварить суп|зварити суп|cook soup
+nakrájet zeleninu|нарезать овощи|нарізати овочі|chop vegetables
+připravit snídani|приготовить завтрак|приготувати сніданок|prepare breakfast
+objednat si čaj|заказать чай|замовити чай|order tea
+ochutnat omáčku|попробовать соус|скуштувати соус|taste the sauce
+
+Volný čas|Свободное время|Вільний час|Free time
+číst knihu|читать книгу|читати книжку|read a book
+hrát šachy|играть в шахматы|грати в шахи|play chess
+poslouchat hudbu|слушать музыку|слухати музику|listen to music
+navštívit výstavu|посетить выставку|відвідати виставку|visit an exhibition
+vyrazit na procházku|пойти на прогулку|піти на прогулянку|go for a walk
+
+Telefon a internet|Телефон и интернет|Телефон та інтернет|Phone and internet
+nabít telefon|зарядить телефон|зарядити телефон|charge a phone
+otevřít odkaz|открыть ссылку|відкрити посилання|open a link
+připojit se k internetu|подключиться к интернету|під'єднатися до інтернету|connect to the internet
+uložit soubor|сохранить файл|зберегти файл|save a file
+odeslat přílohu|отправить вложение|надіслати вкладення|send an attachment
+
+Knihovna|Библиотека|Бібліотека|Library
+půjčit si knihu|взять книгу|позичити книжку|borrow a book
+prodloužit výpůjčku|продлить срок выдачи|продовжити термін позики|renew a loan
+najít autora|найти автора|знайти автора|find an author
+vrátit knihu|вернуть книгу|повернути книжку|return a book
+rezervovat si místo|забронировать место|забронювати місце|reserve a seat
+
+U lékaře – komunikace|У врача — общение|У лікаря — спілкування|At the doctor’s — communication
+objednat se na návštěvu|записаться на приём|записатися на прийом|book an appointment
+popsat potíže|описать жалобы|описати скарги|describe a problem
+přinést kartičku pojištěnce|принести страховую карточку|принести страхову картку|bring an insurance card
+požádat o vysvětlení|попросить объяснения|попросити пояснення|ask for an explanation
+potvrdit termín|подтвердить дату|підтвердити дату|confirm an appointment
+
+Cestování|Путешествия|Подорожі|Travel
+naplánovat cestu|спланировать поездку|спланувати подорож|plan a trip
+zabalit zavazadlo|собрать багаж|спакувати багаж|pack a bag
+najít ubytování|найти жильё|знайти житло|find accommodation
+přečíst mapu|прочитать карту|прочитати мапу|read a map
+zjistit čas odjezdu|узнать время отправления|дізнатися час відправлення|find out the departure time
+
+Kultura|Культура|Культура|Culture
+koupit vstupenku|купить билет|купити квиток|buy an admission ticket
+navštívit muzeum|посетить музей|відвідати музей|visit a museum
+přečíst program|прочитать программу|прочитати програму|read the programme
+vybrat představení|выбрать спектакль|вибрати виставу|choose a performance
+popsat obraz|описать картину|описати картину|describe a painting
+
+Počasí|Погода|Погода|Weather
+sledovat předpověď|смотреть прогноз|стежити за прогнозом|check the forecast
+vzít si deštník|взять зонт|взяти парасольку|take an umbrella
+změnit plán|изменить план|змінити план|change the plan
+popsat počasí|описать погоду|описати погоду|describe the weather
+naplánovat výlet|спланировать прогулку|спланувати мандрівку|plan an outing
+
+Sousedé|Соседи|Сусіди|Neighbours
+pozdravit souseda|поздороваться с соседом|привітатися із сусідом|greet a neighbour
+domluvit se|договориться|домовитися|reach an agreement
+půjčit si nářadí|одолжить инструмент|позичити інструмент|borrow a tool
+poděkovat za pomoc|поблагодарить за помощь|подякувати за допомогу|thank someone for help
+omluvit se za hluk|извиниться за шум|вибачитися за шум|apologise for the noise
+
+Služby|Услуги|Послуги|Services
+objednat opravu|заказать ремонт|замовити ремонт|arrange a repair
+vyplnit formulář|заполнить форму|заповнити форму|fill in a form
+vyzvednout zásilku|забрать посылку|забрати посилку|collect a parcel
+zjistit cenu služby|узнать цену услуги|дізнатися вартість послуги|find out the service price
+potvrdit objednávku|подтвердить заказ|підтвердити замовлення|confirm an order
+
+Administrativa|Документы и учреждения|Документи й установи|Administration
+předložit doklad|предъявить документ|пред'явити документ|present a document
+doplnit údaje|дополнить сведения|доповнити дані|complete the details
+podepsat formulář|подписать форму|підписати форму|sign a form
+požádat o informaci|запросить информацию|попросити інформацію|request information
+uschovat potvrzení|сохранить подтверждение|зберегти підтвердження|keep the confirmation
+
+Zahrada a příroda|Сад и природа|Сад і природа|Garden and nature
+zalít květiny|полить цветы|полити квіти|water the flowers
+zasadit strom|посадить дерево|посадити дерево|plant a tree
+pozorovat ptáky|наблюдать за птицами|спостерігати за птахами|watch birds
+uklidit zahradu|убрать сад|прибрати сад|tidy the garden
+rozpoznat rostlinu|определить растение|розпізнати рослину|identify a plant
+
+Město|Город|Місто|City
+najít náměstí|найти площадь|знайти площу|find the square
+popsat budovu|описать здание|описати будівлю|describe a building
+zeptat se na cestu|спросить дорогу|запитати дорогу|ask for directions
+navštívit park|посетить парк|відвідати парк|visit a park
+přejít ulici|перейти улицу|перейти вулицю|cross the street
+
+Rozhovor|Разговор|Розмова|Conversation
+představit se|представиться|представитися|introduce oneself
+požádat o zopakování|попросить повторить|попросити повторити|ask for repetition
+vyjádřit názor|выразить мнение|висловити думку|express an opinion
+položit otázku|задать вопрос|поставити запитання|ask a question
+shrnout rozhovor|подвести итог разговора|підсумувати розмову|summarise a conversation
+
+Plánování času|Планирование времени|Планування часу|Time management
+zapsat si termín|записать дату|записати дату|note a date
+rozdělit práci|разделить работу|розподілити роботу|divide the work
+naplánovat přestávku|запланировать перерыв|запланувати перерву|plan a break
+posunout schůzku|перенести встречу|перенести зустріч|reschedule a meeting
+ověřit kalendář|проверить календарь|перевірити календар|check the calendar
+
+Domácnost|Домашнее хозяйство|Домашнє господарство|Household
+umýt nádobí|помыть посуду|помити посуд|wash the dishes
+vyprat prádlo|постирать бельё|випрати білизну|do the laundry
+uklidit stůl|убрать стол|прибрати стіл|clear the table
+vynést odpadky|вынести мусор|винести сміття|take out the rubbish
+vyměnit žárovku|заменить лампочку|замінити лампочку|replace a light bulb
+
+Sport a odpočinek|Спорт и отдых|Спорт і відпочинок|Sport and rest
+projít se v parku|прогуляться в парке|прогулятися в парку|take a walk in the park
+hrát volejbal|играть в волейбол|грати у волейбол|play volleyball
+odpočinout si|отдохнуть|відпочити|take a rest
+sledovat zápas|смотреть матч|дивитися матч|watch a match
+naplánovat společnou hru|запланировать общую игру|запланувати спільну гру|plan a group game
+
+Psaní e-mailů|Электронные письма|Електронні листи|Email writing
+napsat předmět|написать тему|написати тему|write a subject line
+pozdravit příjemce|поприветствовать получателя|привітати одержувача|greet the recipient
+upřesnit požadavek|уточнить запрос|уточнити запит|clarify a request
+připojit soubor|прикрепить файл|прикріпити файл|attach a file
+zkontrolovat text|проверить текст|перевірити текст|check the text
+
+Týmová spolupráce|Командная работа|Командна робота|Teamwork
+rozdělit úkoly|распределить задания|розподілити завдання|allocate tasks
+vyslechnout kolegu|выслушать коллегу|вислухати колегу|listen to a colleague
+navrhnout řešení|предложить решение|запропонувати рішення|propose a solution
+domluvit postup|согласовать порядок действий|узгодити порядок дій|agree on a procedure
+vyhodnotit výsledek|оценить результат|оцінити результат|evaluate the result
+
+Zprávy a informace|Новости и информация|Новини та інформація|News and information
+ověřit zdroj|проверить источник|перевірити джерело|verify a source
+přečíst článek|прочитать статью|прочитати статтю|read an article
+porovnat údaje|сравнить данные|порівняти дані|compare information
+rozlišit fakta a názory|отличить факты от мнений|відрізнити факти від думок|distinguish facts from opinions
+shrnout hlavní myšlenku|обобщить главную мысль|підсумувати головну думку|summarise the main idea
+
+Životní prostředí|Окружающая среда|Довкілля|Environment
+třídit odpad|сортировать отходы|сортувати відходи|sort waste
+šetřit vodou|экономить воду|заощаджувати воду|save water
+použít vlastní tašku|использовать свою сумку|використати власну сумку|use one's own bag
+opravit věc|починить вещь|полагодити річ|repair an item
+popsat změnu|описать изменение|описати зміну|describe a change
+
+Prezentace|Презентации|Презентації|Presentations
+představit téma|представить тему|представити тему|introduce a topic
+vysvětlit příklad|объяснить пример|пояснити приклад|explain an example
+ukázat výsledek|показать результат|показати результат|show a result
+odpovědět na otázku|ответить на вопрос|відповісти на запитання|answer a question
+shrnout závěr|подвести итог|підсумувати висновок|summarise the conclusion
+
+Názory a argumentace|Мнения и аргументы|Думки й аргументи|Opinions and arguments
+uvést důvod|указать причину|назвати причину|give a reason
+doplnit příklad|добавить пример|додати приклад|add an example
+zvážit druhý názor|рассмотреть другое мнение|розглянути іншу думку|consider another view
+přiznat nejistotu|признать неуверенность|визнати невпевненість|acknowledge uncertainty
+formulovat závěr|сформулировать вывод|сформулювати висновок|formulate a conclusion
+
+Řešení problémů|Решение проблем|Розв'язання проблем|Problem solving
+popsat situaci|описать ситуацию|описати ситуацію|describe the situation
+najít příčinu|найти причину|знайти причину|find the cause
+navrhnout alternativu|предложить альтернативу|запропонувати альтернативу|propose an alternative
+ověřit postup|проверить порядок действий|перевірити порядок дій|verify the procedure
+zaznamenat výsledek|записать результат|записати результат|record the result
+
+Cíle a budoucnost|Цели и будущее|Цілі й майбутнє|Goals and the future
+stanovit cíl|поставить цель|поставити мету|set a goal
+naplánovat další krok|запланировать следующий шаг|запланувати наступний крок|plan the next step
+sledovat pokrok|следить за прогрессом|стежити за прогресом|track progress
+upravit plán|скорректировать план|скоригувати план|adjust the plan
+zhodnotit zkušenost|оценить опыт|оцінити досвід|reflect on the experience

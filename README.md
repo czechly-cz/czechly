@@ -1,7 +1,7 @@
 <div align="center">
   <img src="apps/web/public/logo.webp" alt="Czechly – Čeština každý den" width="160">
 
-  # Czechly 3.1
+  # Czechly 3.2
 
   **Čeština každý den · Чеська мова щодня · Чешский каждый день · Czech every day**
 
@@ -20,15 +20,15 @@
 
 Czechly pomáhá studentům osvojit si praktickou češtinu: porozumět gramatice, tvořit vlastní věty, procvičit běžné situace a učit se vlastním tempem. Vedle každodenní výuky nabízí překladové úlohy, slovník, pracovní listy a správu studijního pokroku.
 
-| Obsah verze 3.1 | Rozsah |
+| Obsah verze 3.2 | Rozsah |
 |---|---:|
-| Lekce celkem | 60 |
-| Testové úlohy | 600 |
+| Lekce celkem | 150 |
+| Testové úlohy | 1 500 (včetně doplňování a výběru) |
 | Úrovně | 3 (A1–C2) |
 | Jazyky rozhraní | 4 (CZ, UK, RU, EN) |
 | PDF soubory v knihovně | 12 |
 | Lekce dostupné při vydání | 25 |
-| Lekce naplánované při vydání | 35 |
+| Lekce naplánované při vydání | 125 |
 
 Úrovně jsou orientační; nejde o akreditovanou výuku ani oficiální jazykovou certifikaci.
 
@@ -36,9 +36,9 @@ Czechly pomáhá studentům osvojit si praktickou češtinu: porozumět gramatic
 
 | Úroveň | Lekce | Zaměření |
 |---|---:|---|
-| [Začátečníci – A1–A2](https://czechly-cz.github.io/czechly/#beginner) | 20 | Základní slovní zásoba, slovesa, skloňování a každodenní situace. |
-| [Pokročilí – B1–B2](https://czechly-cz.github.io/czechly/#advanced) | 20 | Souvětí, slovesný vid, pády a přirozená komunikace. |
-| [Profi – C1–C2](https://czechly-cz.github.io/czechly/#profi) | 20 | Stylistika, argumentace, odborné a formální vyjadřování. |
+| [Začátečníci – A1–A2](https://czechly-cz.github.io/czechly/#beginner) | 50 | Základní slovní zásoba, slovesa, skloňování a každodenní situace. |
+| [Pokročilí – B1–B2](https://czechly-cz.github.io/czechly/#advanced) | 50 | Souvětí, slovesný vid, pády a přirozená komunikace. |
+| [Profi – C1–C2](https://czechly-cz.github.io/czechly/#profi) | 50 | Stylistika, argumentace, odborné a formální vyjadřování. |
 
 Lekce obsahují pravidla, příklady, překlady a úlohy s okamžitou zpětnou vazbou. Nové lekce kombinují pět doplňovacích úloh a pět úloh na rozpoznání správné formy.
 
@@ -50,16 +50,18 @@ Lekce obsahují pravidla, příklady, překlady a úlohy s okamžitou zpětnou v
 - Pracovní listy propojené s lekcemi a knihovnu PDF materiálů; pracovní list lze vytisknout nebo uložit do PDF.
 - Studijní profil, přehled výsledků a pokroku po přihlášení.
 
-## Co přináší Czechly 3.1
+## Co přináší Czechly 3.2
 
-Verze 3.1 rozšiřuje automatické publikování zavedené ve verzi 3.0. Každý den v **06:00, Europe/Prague** se zveřejní jedna připravená lekce z každé dostupné úrovně. Publikaci určuje čas v databázi, nikoliv zařízení návštěvníka.
+Verze 3.2 přidává 90 tematických lekcí (30 na každou úroveň), 900 testových pozic a pracovní listy propojené s jejich publikací. Každý den v **06:00, Europe/Prague** se zveřejní jedna připravená lekce z každé dostupné úrovně. Publikaci určuje čas v databázi, nikoliv zařízení návštěvníka.
 
 | Termín | A1–A2 | B1–B2 | C1–C2 |
 |---|---:|---:|---:|
 | 27. 12. 2026 až 3. 1. 2027 | 1 denně | 1 denně | 1 denně |
-| 4. 1. až 14. 1. 2027 | zásoba vyčerpána | zásoba vyčerpána | 1 denně |
+| 4. 1. až 14. 1. 2027 | 1 denně (3.2) | 1 denně (3.2) | 1 denně (3.1) |
+| 15. 1. až 2. 2. 2027 | 1 denně | 1 denně | 1 denně (3.2) |
+| 3. 2. až 13. 2. 2027 | zásoba vyčerpána | zásoba vyčerpána | 1 denně |
 
-Celkem je předem naplánováno **35 lekcí**: 8 začátečnických, 8 pokročilých a 19 Profi. Po vyčerpání zásoby systém sám nevytváří další obsah. Správce může přidat novou lekci, změnit termín, publikovat ihned nebo uložit koncept.
+Celkem je předem naplánováno **125 lekcí** při vydání: 38 začátečnických, 38 pokročilých a 49 Profi. Po vyčerpání zásoby systém sám nevytváří další obsah. Správce může přidat novou lekci, změnit termín, publikovat ihned nebo uložit koncept.
 
 Pracovní list a slovník se zobrazují podle dostupných publikovaných lekcí. Databázové RLS zamezuje veřejnému čtení budoucích lekcí před termínem. Obsah ve veřejném GitHub repozitáři a statických zdrojových souborech však není utajený.
 
@@ -139,7 +141,7 @@ npm run build -w apps/api
 npm run build -w apps/web
 node --check apps/web/public/app.js
 node --check apps/web/public/cloud.js
-node --test tests/cloud-auth.test.mjs tests/english.test.mjs
+node --test tests/cloud-auth.test.mjs tests/english.test.mjs tests/features32.test.mjs
 ```
 
 GitHub Actions navíc ověřuje migrace a seed v PostgreSQL, API, oprávnění, administraci a základní výuku v Chromium. Mock testy Auth nenahrazují end-to-end ověření skutečného přihlášení.
@@ -154,9 +156,21 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 - Zásady ochrany osobních údajů a podmínky na webu jsou transparentní pracovní návrhy; před definitivním zveřejněním je nutné prověřit identitu provozovatele, retenci, poskytovatele, export a smazání účtu a správu přístupů.
 - Pomocník vyhledává v připravených lekcích a dialogových scénářích; neodesílá studentův dotaz externímu generativnímu AI poskytovateli. Případná generativní AI vyžaduje samostatné bezpečnostní a věkové posouzení.
 
+## Czechly 3.2 – nové funkce
+
+- 90 tematických lekcí: každá pět příkladů a deset testových pozic (doplňování a výběr). Každá obsahuje čtyři jazykové verze výkladu a vysvětlení.
+- Rozřazovací test: 18 gramatických otázek. Výsledek je orientační doporučení, nikoliv certifikát CEFR ani úplné posouzení dovedností.
+- Poslech: místní česká syntéza řeči, pokud ji prohlížeč a zařízení nabízejí. Nejde o nahrávky rodilého mluvčího; zvuk ani mikrofon se neodesílá externě.
+- Slovník: 150 tematických frází, postupně dostupných společně s lekcemi. Pracovní listy lze tisknout nebo uložit jako PDF; původních 12 PDF zůstává.
+- Administrace: filtry podle úrovně a stavu, vyhledávání a kalendář budoucích publikací. Stávající databázová oprávnění zůstávají.
+- Mobilní web: přístup k nástrojům a manifest pro přidání na plochu podporovaného zařízení; nejde o aplikaci z obchodu ani offline režim.
+- Online generativní AI je záměrně neaktivní. Vercel Gateway nabízí kredity zdarma, ale jejich aktivace vyžaduje platnou platební metodu; žádná nebyla přidána. Dosavadní pomocník používá obsah lekcí.
+
 ## Další vývoj
 
-- [x] 60 lekcí a 600 testových položek
+- [x] 150 lekcí a 1 500 testových položek
+- [x] Orientační rozřazovací test, poslech přes místní český hlas, kalendář správce a mobilní navigace
+- [ ] Generativní online AI (posouzení poskytovatele, bez platební metody nebo placené služby)
 - [x] Tři výukové úrovně, čtyři jazykové verze
 - [x] Slovník, knihovna materiálů a pracovní listy
 - [x] Automatické a ruční publikování lekcí
@@ -171,7 +185,8 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 ## Dokumentace a kontakt
 
 - [Czechly 3.0 – obsah a původní publikování](docs/CZECHLY-3.0.md)
-- [Czechly 3.1 – aktuální denní publikování a Vercel](docs/CZECHLY-3.1.md)
+- [Czechly 3.2 – rozšíření výuky](docs/CZECHLY-3.2.md)
+- [Czechly 3.1 – denní publikování a Vercel](docs/CZECHLY-3.1.md)
 - [Poznámky k migraci domény](docs/domain.md)
 - [GitHub Actions – kontroly](https://github.com/czechly-cz/czechly/actions)
 
