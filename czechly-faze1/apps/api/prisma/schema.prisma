@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  student
+  editor
+  admin
+}
+enum Status {
+  active
+  blocked
+}
+enum Lang {
+  ru
+  uk
+}
+enum Level {
+  beginner
+  advanced
+}
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(student)
+  status       Status    @default(active)
+  uiLang       Lang      @default(uk)
+  level        Level     @default(beginner)
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+  consents     Consent[]
+}
+model Session {
+  tokenHash String   @id
+  userId    String
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+model Consent {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String
+  grantedAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

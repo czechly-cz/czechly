@@ -1,0 +1,1 @@
+{ "name": "czechly", "private": true, "workspaces": ["apps/*"] }
