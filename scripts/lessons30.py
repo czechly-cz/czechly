@@ -32,7 +32,7 @@ for i,block in enumerate(source):
  l=dict(id='v3-'+id,track=track,title=cs,titleRu=ru,titleUk=uk,titleEn=en,textCs=labels[0],textRu=labels[1],textUk=labels[2],textEn=labels[3],examples=examples,questions=fills+questions,published=True)
  data.append(l)
 assert len(data)==60,len(data)
-# Immediately release one new lesson in each track; then cycle the levels day by day.
+# Immediately release one new lesson in each track; then release one per remaining track each day.
 tracks=['beginner','advanced','profi']
 queues=[[l for l in data if l['id'].startswith('v3-') and l['track']==t] for t in tracks]
 for q in queues:q.pop(0)
@@ -42,6 +42,6 @@ while any(queues):
   if q:
    l=q.pop(0)
    l['publishAt']=datetime.datetime.combine(day,datetime.time(6),zoneinfo.ZoneInfo('Europe/Prague')).isoformat()
-   day+=datetime.timedelta(days=1)
+ day+=datetime.timedelta(days=1)
 assert all(sum(l['track']==t for l in data)==20 for t in tracks)
 p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')

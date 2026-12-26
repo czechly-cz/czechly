@@ -4424,7 +4424,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2026-12-30T06:00:00+01:00"
+    "publishAt": "2026-12-28T06:00:00+01:00"
   },
   {
     "id": "v3-time",
@@ -4632,7 +4632,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-02T06:00:00+01:00"
+    "publishAt": "2026-12-29T06:00:00+01:00"
   },
   {
     "id": "v3-locative",
@@ -4840,7 +4840,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-05T06:00:00+01:00"
+    "publishAt": "2026-12-30T06:00:00+01:00"
   },
   {
     "id": "v3-genitive",
@@ -5048,7 +5048,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-08T06:00:00+01:00"
+    "publishAt": "2026-12-31T06:00:00+01:00"
   },
   {
     "id": "v3-directions",
@@ -5256,7 +5256,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-11T06:00:00+01:00"
+    "publishAt": "2027-01-01T06:00:00+01:00"
   },
   {
     "id": "v3-plural",
@@ -5464,7 +5464,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-14T06:00:00+01:00"
+    "publishAt": "2027-01-02T06:00:00+01:00"
   },
   {
     "id": "v3-imperative",
@@ -5672,7 +5672,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-17T06:00:00+01:00"
+    "publishAt": "2027-01-03T06:00:00+01:00"
   },
   {
     "id": "v3-motion",
@@ -6087,7 +6087,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2026-12-28T06:00:00+01:00"
+    "publishAt": "2026-12-27T06:00:00+01:00"
   },
   {
     "id": "v3-reported",
@@ -6295,7 +6295,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2026-12-31T06:00:00+01:00"
+    "publishAt": "2026-12-28T06:00:00+01:00"
   },
   {
     "id": "v3-purpose",
@@ -6503,7 +6503,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-03T06:00:00+01:00"
+    "publishAt": "2026-12-29T06:00:00+01:00"
   },
   {
     "id": "v3-condition",
@@ -6711,7 +6711,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-06T06:00:00+01:00"
+    "publishAt": "2026-12-30T06:00:00+01:00"
   },
   {
     "id": "v3-possessive",
@@ -6919,7 +6919,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-09T06:00:00+01:00"
+    "publishAt": "2026-12-31T06:00:00+01:00"
   },
   {
     "id": "v3-wordform",
@@ -7127,7 +7127,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-12T06:00:00+01:00"
+    "publishAt": "2027-01-01T06:00:00+01:00"
   },
   {
     "id": "v3-vocative",
@@ -7335,7 +7335,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-15T06:00:00+01:00"
+    "publishAt": "2027-01-02T06:00:00+01:00"
   },
   {
     "id": "v3-frequency",
@@ -7543,7 +7543,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-18T06:00:00+01:00"
+    "publishAt": "2027-01-03T06:00:00+01:00"
   },
   {
     "id": "v3-register",
@@ -7958,7 +7958,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2026-12-29T06:00:00+01:00"
+    "publishAt": "2026-12-27T06:00:00+01:00"
   },
   {
     "id": "v3-argument",
@@ -8166,7 +8166,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-01T06:00:00+01:00"
+    "publishAt": "2026-12-28T06:00:00+01:00"
   },
   {
     "id": "v3-hedging",
@@ -8374,7 +8374,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-04T06:00:00+01:00"
+    "publishAt": "2026-12-29T06:00:00+01:00"
   },
   {
     "id": "v3-nominal",
@@ -8582,7 +8582,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-07T06:00:00+01:00"
+    "publishAt": "2026-12-30T06:00:00+01:00"
   },
   {
     "id": "v3-participles",
@@ -8790,7 +8790,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-10T06:00:00+01:00"
+    "publishAt": "2026-12-31T06:00:00+01:00"
   },
   {
     "id": "v3-transgressive",
@@ -8998,7 +8998,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-13T06:00:00+01:00"
+    "publishAt": "2027-01-01T06:00:00+01:00"
   },
   {
     "id": "v3-punctuation",
@@ -9206,7 +9206,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-16T06:00:00+01:00"
+    "publishAt": "2027-01-02T06:00:00+01:00"
   },
   {
     "id": "v3-agreement",
@@ -9414,7 +9414,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-19T06:00:00+01:00"
+    "publishAt": "2027-01-03T06:00:00+01:00"
   },
   {
     "id": "v3-relativecase",
@@ -9622,7 +9622,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-20T06:00:00+01:00"
+    "publishAt": "2027-01-04T06:00:00+01:00"
   },
   {
     "id": "v3-collocations",
@@ -9830,7 +9830,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-21T06:00:00+01:00"
+    "publishAt": "2027-01-05T06:00:00+01:00"
   },
   {
     "id": "v3-idioms",
@@ -10038,7 +10038,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-22T06:00:00+01:00"
+    "publishAt": "2027-01-06T06:00:00+01:00"
   },
   {
     "id": "v3-precision",
@@ -10246,7 +10246,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-23T06:00:00+01:00"
+    "publishAt": "2027-01-07T06:00:00+01:00"
   },
   {
     "id": "v3-textcohesion",
@@ -10454,7 +10454,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-24T06:00:00+01:00"
+    "publishAt": "2027-01-08T06:00:00+01:00"
   },
   {
     "id": "v3-summary",
@@ -10662,7 +10662,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-25T06:00:00+01:00"
+    "publishAt": "2027-01-09T06:00:00+01:00"
   },
   {
     "id": "v3-quotation",
@@ -10870,7 +10870,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-26T06:00:00+01:00"
+    "publishAt": "2027-01-10T06:00:00+01:00"
   },
   {
     "id": "v3-meeting",
@@ -11078,7 +11078,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-27T06:00:00+01:00"
+    "publishAt": "2027-01-11T06:00:00+01:00"
   },
   {
     "id": "v3-complaint",
@@ -11286,7 +11286,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-28T06:00:00+01:00"
+    "publishAt": "2027-01-12T06:00:00+01:00"
   },
   {
     "id": "v3-prefixes",
@@ -11494,7 +11494,7 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-29T06:00:00+01:00"
+    "publishAt": "2027-01-13T06:00:00+01:00"
   },
   {
     "id": "v3-stylistics",
@@ -11702,6 +11702,6 @@
       }
     ],
     "published": true,
-    "publishAt": "2027-01-30T06:00:00+01:00"
+    "publishAt": "2027-01-14T06:00:00+01:00"
   }
 ]

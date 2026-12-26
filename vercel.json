@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "apps/web/public",
+  "git": {
+    "deploymentEnabled": false
+  }
+}

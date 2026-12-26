@@ -1,0 +1,7 @@
+# Czechly 3.1 — denní souběžné publikování
+- Zachováno 60 lekcí, 20 pro každou úroveň, a 600 testových položek.
+- Od 27. prosince 2026 v 06:00 Europe/Prague se každý den zveřejní jedna nová lekce z každé dostupné úrovně. Na 27. 12.–3. 1. jsou připravené tři nové lekce denně; od 4. 1. do 14. 1. zbývá jedna Profi lekce denně. Po vyčerpání zásoby se další lekce samy nevytvářejí.
+- Publikaci vynucuje databázový čas a RLS. Již publikované lekce se nemění. Správce může termín změnit nebo lekci ponechat jako koncept.
+- Vercel: vercel.json připravuje statickou výuku; automatické Git nasazování ve Vercelu je výslovně vypnuté; žádný Vercel projekt nebyl založen ani aktivován. Při schválené aktivaci bude potřeba nasazování povolit. Hobby je zdarma, pouze pro osobní/nekomerční využití, s podmínkami způsobilosti a správného přiřazení autora commitů. Vercel účet a vlastnictví konkrétní domény musí být ověřeny před aktivací. 
+- Přihlášení z nového hostingu zatím není aktivní; cloudový režim je určen pro současný GitHub Pages web. Před nasazením na novou doménu ověřit přesnou doménu, přidat ji do explicitního seznamu důvěryhodných originů, upravit bezpečný návrat pro OAuth a povolené redirect URL v Supabase a aktualizovat zásady ochrany soukromí. Na jiné doméně se uživatel přihlásí znovu; stávající účty a uložený pokrok zůstávají v Supabase. Nepovolovat obecný wildcard pro cizí Vercel domény.
+- GitHub Pages zůstává hlavním funkčním webem. Zdroj není soukromý; statická data obsahují naplánované lekce, které jsou skryté v aplikaci, nikoliv utajené.

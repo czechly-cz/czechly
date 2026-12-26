@@ -50,7 +50,7 @@ test('assistant uses curriculum, follow-ups, no unsupported fabricated answer, l
   assert.equal(run('legalDocs[lang].terms[1].length'),7);
  }
 });
-test('3.0 has balanced tracks and consistent publication, worksheets and dictionary',()=>{
+test('3.1 has balanced tracks and consistent publication, worksheets and dictionary',()=>{
  const root={innerHTML:'',addEventListener(){}};
  const ctx=vm.createContext({document:{querySelector:()=>root,documentElement:{}},window:{addEventListener(){}},location:{hostname:'localhost',search:'?lang=en'},URLSearchParams,localStorage:{getItem(){return null},setItem(){}},data,console});
  vm.runInContext(code.slice(0,code.lastIndexOf('\n(async()=>')),ctx);
@@ -71,4 +71,24 @@ test('3.0 has balanced tracks and consistent publication, worksheets and diction
  assert.doesNotMatch(run('materialFolders()'),/v3-concession/);
  assert.match(run('current=lessons.find(l=>l.id==="v3-register");worksheetPage()'),/Answer key/);
  assert.match(run('editor(current)'),/datetime-local/);
+});
+
+test('3.1 releases every available track daily at 06:00 in Prague',()=>{
+ const groups=new Map();
+ for(const l of data.filter(l=>l.publishAt)){
+  const [day,clock]=l.publishAt.split('T');
+  assert.equal(clock,'06:00:00+01:00');
+  const current=groups.get(day)||[];
+  assert.ok(!current.includes(l.track),day+' '+l.track);
+  current.push(l.track);groups.set(day,current);
+ }
+ const days=[...groups.keys()].sort();
+ assert.equal(days.length,19);
+ assert.equal(days[0],'2026-12-27');
+ assert.equal(days.at(-1),'2027-01-14');
+ for(let i=0;i<days.length;i++){
+  const expected=new Date(Date.UTC(2026,11,27+i)).toISOString().slice(0,10);
+  assert.equal(days[i],expected);
+  assert.deepEqual(groups.get(days[i]).sort(),i<8?['advanced','beginner','profi']:['profi']);
+ }
 });
