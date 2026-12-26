@@ -6,7 +6,7 @@ import {webcrypto} from 'node:crypto';
 const code=fs.readFileSync('apps/web/public/cloud.js','utf8');
 function boot(settings={disable_signup:false,external:{email:true,google:false}},opts={}){
  const calls=[],store=new Map(),sessionStore=new Map(Object.entries(opts.session||{})),locations=[];
- const ctx={URLSearchParams,encodeURIComponent,Date,JSON,console,crypto:webcrypto,TextEncoder,Uint8Array,btoa,location:{hash:'',search:opts.search||'',pathname:'/czechly/',assign:v=>locations.push(v)},history:{replaceState:(_,__,v)=>locations.push(v)},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},sessionStorage:{getItem:k=>sessionStore.get(k),setItem:(k,v)=>sessionStore.set(k,v),removeItem:k=>sessionStore.delete(k)},fetch:async(url,options)=>{
+ const ctx={URLSearchParams,encodeURIComponent,Date,JSON,console,crypto:webcrypto,TextEncoder,Uint8Array,btoa,location:{origin:opts.origin??'https://czechly-cz.github.io',hash:'',search:opts.search||'',pathname:opts.pathname??'/czechly/',assign:v=>locations.push(v)},history:{replaceState:(_,__,v)=>locations.push(v)},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},sessionStorage:{getItem:k=>sessionStore.get(k),setItem:(k,v)=>sessionStore.set(k,v),removeItem:k=>sessionStore.delete(k)},fetch:async(url,options)=>{
   calls.push({url,options});
   let value=url.endsWith('/settings')?settings:url.includes('/czechly_lessons?')?[]:url.includes('grant_type=password')||url.includes('grant_type=pkce')||url.includes('username-login')?{access_token:'test',refresh_token:'refresh',expires_in:3600}:url.endsWith('/user')?{id:'00000000-0000-0000-0000-000000000001'}:url.includes('/czechly_roles?')?(opts.role?[{role:opts.role}]:[]):url.includes('/czechly_profiles?')?[]:{user:{id:'test'}};
   return {ok:true,status:options.method==='POST'&&url.includes('/rest/v1/czechly_profiles?')?201:200,json:async()=>value,text:async()=>options.method==='POST'&&url.includes('/rest/v1/czechly_profiles?')?'':JSON.stringify(value)};
@@ -72,4 +72,25 @@ test('admin search uses bounded pages and validated input',async()=>{
  await assert.rejects(c.api('admin/users','GET',{page:0,search:'a&role=admin'}),/Invalid search/);
  await c.api('admin/user-progress','GET',{id:'00000000-0000-0000-0000-000000000001'});
  assert.match(calls.at(-1).url,/czechly_progress\?select=lesson_id,score,max_score,updated_at&user_id=eq\./);
+});
+
+test('Vercel login, signup and recovery use the exact production callback on the same origin',async()=>{
+ const settings={disable_signup:false,external:{email:true,google:true}};
+ const {c,calls,locations}=boot(settings,{origin:'https://czechly-sigma.vercel.app',pathname:'/'});
+ assert.equal(c.trustedOrigin,true);await c.api('health');
+ await c.api('auth/google','POST',{age15:true});
+ assert.equal(new URL(locations.at(-1)).searchParams.get('redirect_to'),'https://czechly-sigma.vercel.app/');
+ await c.api('auth/register','POST',{email:'test@example.invalid',password:'example-password',age15:true});
+ assert.equal(new URL(calls.at(-1).url).searchParams.get('redirect_to'),'https://czechly-sigma.vercel.app/');
+ await c.api('auth/recover','POST',{email:'test@example.invalid'});
+ assert.equal(new URL(calls.at(-1).url).searchParams.get('redirect_to'),'https://czechly-sigma.vercel.app/');
+});
+test('unrelated Vercel deployments and GitHub Pages origins cannot initiate cloud authentication',()=>{
+ for(const origin of ['https://czechly-preview.vercel.app','https://other.github.io','http://localhost:8765','http://czechly-sigma.vercel.app']){
+  const {c,calls}=boot(undefined,{origin});assert.equal(c.trustedOrigin,false);assert.equal(c.api,undefined);assert.equal(calls.length,0);
+ }
+});
+test('Vercel PKCE callback stays at the root on the same origin',async()=>{
+ const {c,locations}=boot(undefined,{origin:'https://czechly-sigma.vercel.app',pathname:'/',search:'?code=example',session:{'czechly:pkce':'example-verifier'}});
+ await c.api('health');assert.equal(locations.at(-1),'/#profile');
 });

@@ -8,7 +8,7 @@
   Bezplatný vzdělávací projekt pro všechny, kteří se učí česky jako cizí jazyk.
 
   [Otevřít Czechly – GitHub Pages](https://czechly-cz.github.io/czechly/) ·
-  [Vercel – statický náhled](https://czechly-sigma.vercel.app/) ·
+  [Vercel](https://czechly-sigma.vercel.app/) ·
   [Lekce](https://czechly-cz.github.io/czechly/#beginner) ·
   [Slovník](https://czechly-cz.github.io/czechly/#dictionary) ·
   [Materiály](https://czechly-cz.github.io/czechly/#materials)
@@ -73,16 +73,16 @@ Pracovní list a slovník se zobrazují podle dostupných publikovaných lekcí.
 | E-mail a heslo | Podporováno v Supabase Auth |
 | Uživatelské jméno | Přihlášení přes Edge Function `czechly-username-login` |
 | SMS / Apple | Není aktivní |
-| Vercel | **Hobby – statické nasazení READY, cloudové přihlášení zatím neaktivní** |
+| Vercel | **Hobby – nasazení READY, cloudový režim pro ověřenou doménu implementován** |
 | Generativní AI | Není připojena; existuje pomocník z výukového obsahu |
 
 Přihlášení, registrace a obnova hesla závisejí na skutečném nastavení Supabase Auth, ověření e-mailu a doručování zpráv. Před veřejným oznámením těchto funkcí je nutné ověřit kompletní uživatelský tok. Správce má přístup k editorské administraci podle přidělené role; nová registrace roli správce automaticky nezískává.
 
-### Vercel – plánovaný hosting
+### Vercel – druhý hosting
 
-Soubor [vercel.json](vercel.json) připravuje statické nasazení z `apps/web/public`. **Účet Vercel Hobby a projekt Czechly jsou založeny. První produkční statické nasazení z větve `main` má stav READY. Automatické Git nasazování zůstává vypnuté.** Nebyla objednána žádná doména ani placená služba.
+Soubor [vercel.json](vercel.json) připravuje statické nasazení z `apps/web/public`. **Účet Vercel Hobby a projekt Czechly jsou založeny. První produkční statické nasazení z větve `main` má stav READY. Git nasazování je v konfiguraci povoleno pouze pro větev `main`; jiné větve se automaticky nenasazují.** Nebyla objednána žádná doména ani placená služba.
 
-Přidělená a ověřená adresa je [czechly-sigma.vercel.app](https://czechly-sigma.vercel.app/). Server vrací HTTP 200. Adresa `czechly.vercel.app` nebyla ověřena. Před aktivací je nutné ověřit podmínky bezplatného tarifu, oprávnění k účtu a repozitáři, vlastnictví konkrétní adresy a bezpečnostní nastavení. Na novém hostingu zatím není aktivní cloudový přihlašovací režim. Ještě bude nutné upravit důvěryhodný origin, OAuth návratové URL a zásady ochrany soukromí. Do té doby zůstává jediným hlavním webem GitHub Pages.
+Přidělená a ověřená adresa je [czechly-sigma.vercel.app](https://czechly-sigma.vercel.app/). Server vrací HTTP 200. Adresa `czechly.vercel.app` nebyla ověřena. Cloudový režim je vyhrazen pouze pro oba přesné HTTPS originy. OAuth návratová adresa se vybírá podle aktuálního originu; Supabase musí povolit obě přesné URL. Uživatelé mají společný účet a uložený pokrok, na každém originu se ale přihlašují zvlášť. Skutečné přihlášení a obnovu hesla musí ještě ověřit oprávněný uživatel.
 
 ## Technologie a struktura
 
@@ -98,7 +98,7 @@ Přidělená a ověřená adresa je [czechly-sigma.vercel.app](https://czechly-s
     tests/               unit, integrační a prohlížečové testy
     docs/                dokumentace verzí a plán hostingu
     .github/workflows/   CI a ruční statický náhled
-    vercel.json          neaktivní konfigurace alternativního hostingu
+    vercel.json          konfigurace Vercel hostingu
 
 Aktuální GitHub Pages se nasazuje z kořene větve `main`. Statické soubory v kořeni a `apps/web/public` musí zůstat synchronizované. Ruční workflow Pages je alternativní náhled, nikoliv samostatný produkční backend.
 
@@ -162,7 +162,8 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 - [x] Automatické a ruční publikování lekcí
 - [x] Příprava alternativního hostingu
 - [x] První statické nasazení Vercel Hobby a ověření HTTP 200
-- [ ] Aktivace synchronizace a cloudového přihlašování na Vercelu
+- [x] Konfigurace synchronizace `main` a cloudového režimu na Vercelu
+- [ ] Ověření automatického nasazení a přihlášení skutečným účtem
 - [ ] Ověření přihlašovacích toků, obnovy hesla a provozní administrace
 - [ ] Rozšíření dalších lekcí a pravidelného publikačního plánu
 - [ ] Prověření generativního jazykového asistenta

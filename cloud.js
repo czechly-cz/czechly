@@ -3,7 +3,13 @@
 globalThis.CzechlyCloud=(()=>{
  const url='https://xpvwhxebkznkfanfzjpw.supabase.co', key="sb_publishable_kSW8B57BZSxaQZoIaXON2g_5vsHTZho";
  let registration=false, google=false, sms=false;
- const redirect='https://czechly-cz.github.io/czechly/';
+ const trustedRedirects=Object.freeze({
+  'https://czechly-cz.github.io':'https://czechly-cz.github.io/czechly/',
+  'https://czechly-sigma.vercel.app':'https://czechly-sigma.vercel.app/'
+ });
+ const redirect=Object.hasOwn(trustedRedirects,location.origin)?trustedRedirects[location.origin]:null;
+ const trustedOrigin=redirect!==null;
+ if(!trustedOrigin)return Object.freeze({trustedOrigin:false});
  const enc=encodeURIComponent;
  let session=null;
  const storage='czechly:cloud-session';
@@ -107,5 +113,5 @@ globalThis.CzechlyCloud=(()=>{
   if(path.startsWith('admin/materials/')&&method==='DELETE'){let id=path.split('/')[2];let r=await rows('materials','select=path&id=eq.'+encodeURIComponent(id));if(r[0]){await request('/storage/v1/object/czechly-pdf/'+encodeURIComponent(r[0].path),'DELETE');await request('/rest/v1/czechly_materials?id=eq.'+encodeURIComponent(id),'DELETE')}return {}}
   throw Error('Unsupported request');
  }
- return {api,get registration(){return registration},get google(){return google},get sms(){return sms},get callbackMessage(){return callbackMessage},get onboarding(){return onboarding}};
+ return {trustedOrigin,api,get registration(){return registration},get google(){return google},get sms(){return sms},get callbackMessage(){return callbackMessage},get onboarding(){return onboarding}};
 })();

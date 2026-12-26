@@ -1,5 +1,5 @@
 # Moving Czechly to a new hostname
-The current GitHub Pages site remains the production URL. No custom DNS has been configured yet. A registered .cz, .com or .net name normally requires a renewal fee; Cloudflare Pages offers a free hosted subdomain (subject to availability, plan terms and account eligibility), with GitHub integration. A deployment to a secondary hostname must not be announced as operational until auth is tested. No external service or paid plan has been added.
+The original GitHub Pages site remains active. A secondary Vercel Hobby site was deployed at https://czechly-sigma.vercel.app/; no custom DNS has been configured yet. The code allows both exact HTTPS origins; actual login and recovery still require end-to-end testing. A registered .cz, .com or .net name normally requires a renewal fee; Cloudflare Pages offers a free hosted subdomain (subject to availability, plan terms and account eligibility), with GitHub integration. A deployment to a secondary hostname must not be announced as operational until auth is tested. No paid plan has been added.
 
 When the operator confirms the destination and obtains control of the hostname:
 - Verify ownership and configure DNS or the Git integration for repository `czechly-cz/czechly`, branch `main`, static output `apps/web/public`, no build needed. Check HTTPS.
