@@ -5,9 +5,9 @@
     "title": "Stavba věty",
     "titleRu": "Порядок слов",
     "titleUk": "Порядок слів",
-    "textCs": "Začni neutrální větou: kdo + co dělá + kde nebo co. Podmět často vynecháváme. Slovosled se může měnit podle důrazu.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Начни с нейтральной модели: кто + что делает + где или что. Подлежащее часто опускается. Порядок слов меняется в зависимости от акцента.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Почни з нейтральної моделі: хто + що робить + де або що. Підмет часто опускаємо. Порядок слів залежить від наголосу.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Začni neutrální větou: kdo + co dělá + kde nebo co. Podmět často vynecháváme. Slovosled se může měnit podle důrazu.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nPravidlo: začni tím, o čem mluvíš, a pak přidej novou informaci. „Petr pracuje v Brně.“ Když odpovídáš na otázku Kde pracuje Petr?, přirozeně zdůrazníš Brno. Český slovosled není pevný jako anglický.\nTypická chyba: „Já včera pracuji“ míchá časy. Správně je „Včera jsem pracoval/a.“ Zkus z věty Dnes pracuji doma vytvořit otázku a zápor.",
+    "textRu": "Начни с нейтральной модели: кто + что делает + где или что. Подлежащее часто опускается. Порядок слов меняется в зависимости от акцента.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nПравило: сначала назови тему, затем добавь новую информацию: Petr pracuje v Brně. При ответе на вопрос Kde pracuje Petr? акцент падает на Brno. Порядок слов в чешском гибкий.\nЧастая ошибка: Já včera pracuji — времена смешаны. Правильно Včera jsem pracoval/a. Сделай из Dnes pracuji doma вопрос и отрицание.",
+    "textUk": "Почни з нейтральної моделі: хто + що робить + де або що. Підмет часто опускаємо. Порядок слів залежить від наголосу.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nПравило: спочатку назви тему, потім додай нову інформацію: Petr pracuje v Brně. У відповіді на Kde pracuje Petr? наголос падає на Brno. Чеський порядок слів гнучкий.\nТипова помилка: Já včera pracuji — змішані часи. Правильно Včera jsem pracoval/a. Утвори з Dnes pracuji doma запитання й заперечення.",
     "examples": [
       [
         "Dnes pracuji doma.",
@@ -146,9 +146,9 @@
     "title": "Sloveso být",
     "titleRu": "Глагол být",
     "titleUk": "Дієслово být",
-    "textCs": "Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. U popisu místa nebo stavu je být důležité.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. В отличие от русского, в чешском форма být обычно нужна даже в настоящем времени.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. У чеській мові форма být зазвичай потрібна навіть у теперішньому часі.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. U popisu místa nebo stavu je být důležité.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nPřítomný čas potřebuje sloveso i tam, kde ruština nebo ukrajinština často používá jen jméno: Jsem student. Ona je doma. Při otázce stačí změnit intonaci: Jsi doma?\nPozor na zápor: nejsem, nejsi, není, nejsme, nejste, nejsou. Neříkáme „neje“. Při představování použij Jsem z Ukrajiny nebo Jsem student/ka.",
+    "textRu": "Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. В отличие от русского, в чешском форма být обычно нужна даже в настоящем времени.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nВ настоящем времени глагол нужен даже там, где в русском его обычно нет: Jsem student, Ona je doma. Вопрос Jsi doma? произносится с вопросительной интонацией.\nОтрицание: nejsem, nejsi, není, nejsme, nejste, nejsou. Формы neje нет. Представься: Jsem z Ukrajiny, Jsem student/ka.",
+    "textUk": "Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. У чеській мові форма být зазвичай потрібна навіть у теперішньому часі.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nУ теперішньому часі дієслово потрібне навіть там, де українською його часто немає: Jsem student, Ona je doma. Запитання Jsi doma? утворюємо інтонацією.\nЗаперечення: nejsem, nejsi, není, nejsme, nejste, nejsou. Форми neje немає. Представся: Jsem z Ukrajiny, Jsem student/ka.",
     "examples": [
       [
         "Jsem doma.",
@@ -285,9 +285,9 @@
     "title": "Sloveso mít",
     "titleRu": "Глагол mít",
     "titleUk": "Дієслово mít",
-    "textCs": "Mám, máš, má, máme, máte, mají. Mít vyjadřuje vlastnictví i například hlad nebo čas.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Mám, máš, má, máme, máte, mají. Mít выражает обладание, а также голод или наличие времени.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Mám, máš, má, máme, máte, mají. Mít означає володіти, а також вживається з деякими станами.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Mám, máš, má, máme, máte, mají. Mít vyjadřuje vlastnictví i například hlad nebo čas.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nMít se pojí se čtvrtým pádem: mám sestru, mám telefon, mám auto. Při pocitech je důležitá ustálená vazba: mám hlad, mám žízeň, mám strach. Neříkej „jsem hlad“; lze také říct Jsem hladový/hladová.\nV otázce Máš čas? se ptáme na dostupnost, v odpovědi Nemám čas použijeme záporný tvar. Procvič: dnes mám čas, zítra mám školu.",
+    "textRu": "Mám, máš, má, máme, máte, mají. Mít выражает обладание, а также голод или наличие времени.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nMít требует винительного: mám sestru, mám telefon, mám auto. Состояния выражаются устойчивыми фразами mám hlad, mám žízeň, mám strach. Не jsem hlad, а mám hlad или Jsem hladový/hladová.\nMáš čas? — Есть время? Nemám čas — нет времени. Потренируй сегодня и завтра.",
+    "textUk": "Mám, máš, má, máme, máte, mají. Mít означає володіти, а також вживається з деякими станами.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nMít вимагає знахідного: mám sestru, mám telefon, mám auto. Стани виражаємо сталими фразами mám hlad, mám žízeň, mám strach. Не jsem hlad, а mám hlad або Jsem hladový/hladová.\nMáš čas? — Маєш час? Nemám čas — не маю часу. Потренуй сьогодні й завтра.",
     "examples": [
       [
         "Mám hlad.",
@@ -424,9 +424,9 @@
     "title": "Minulý čas",
     "titleRu": "Прошедшее время",
     "titleUk": "Минулий час",
-    "textCs": "Pro já, ty, my a vy používáme pomocné být a příčestí. Včera jsem pracoval/pracovala. Ve 3. osobě pomocné sloveso není.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Для já, ty, my, vy используются вспомогательные формы být и причастие. В третьем лице вспомогательного глагола нет.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник. У третій особі допоміжного дієслова немає.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Pro já, ty, my a vy používáme pomocné být a příčestí. Včera jsem pracoval/pracovala. Ve 3. osobě pomocné sloveso není.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nMinulý čas se skládá z příčestí a pomocného slovesa: já jsem přišel/přišla, ty jsi přišel/přišla, my jsme přišli/přišly. Ve třetí osobě řekni on přišel, ona přišla, oni přišli.\nTvar závisí na rodu a čísle. U skupiny s alespoň jedním mužem v životném rodě je přišli. Slovo včera posuň na začátek a pomocné sloveso za něj: Včera jsem četl/a.",
+    "textRu": "Для já, ty, my, vy используются вспомогательные формы být и причастие. В третьем лице вспомогательного глагола нет.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nПрошедшее время: причастие + вспомогательный глагол: já jsem přišel/přišla, ty jsi přišel/přišla, my jsme přišli/přišly. В третьем лице: on přišel, ona přišla, oni přišli.\nОкончание зависит от рода и числа. В смешанной группе с мужчиной употребляется přišli. После Včera ставим jsem: Včera jsem četl/a.",
+    "textUk": "Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник. У третій особі допоміжного дієслова немає.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nМинулий час: дієприкметникова форма + допоміжне дієслово: já jsem přišel/přišla, ty jsi přišel/přišla, my jsme přišli/přišly. У третій особі: on přišel, ona přišla, oni přišli.\nЗакінчення залежить від роду й числа. Для змішаної групи з чоловіком — přišli. Після Včera ставимо jsem: Včera jsem četl/a.",
     "examples": [
       [
         "Včera jsem pracovala.",
@@ -569,9 +569,9 @@
     "title": "Předložky a pády",
     "titleRu": "Предлоги и падежи",
     "titleUk": "Прийменники й відмінки",
-    "textCs": "Kde? v práci, na poště. Kam? do práce, na poštu. Odkud? z práce, z pošty. Uč se tyto vazby jako celek.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Где? v práci, na poště. Куда? do práce, na poštu. Откуда? z práce, z pošty. Запоминай предлог вместе с формой слова.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Де? v práci, na poště. Куди? do práce, na poštu. Звідки? z práce, z pošty. Запам’ятовуй прийменник разом із формою слова.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Kde? v práci, na poště. Kam? do práce, na poštu. Odkud? z práce, z pošty. Uč se tyto vazby jako celek.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nRozlišuj polohu a směr: do školy (směr, 2. pád) × ve škole (místo, 6. pád); na nádraží může být místo i směr podle slovesa. Odchod vyjádři ze školy nebo z nádraží.\nPředložka k označuje přiblížení k osobě/místu a vyžaduje 3. pád: jdu k lékaři. Neuč se jednu předložku bez pádu; zapisuj celé spojení.",
+    "textRu": "Где? v práci, na poště. Куда? do práce, na poštu. Откуда? z práce, z pošty. Запоминай предлог вместе с формой слова.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nРазличай положение и направление: do školy (направление, родительный) × ve škole (место, местный); na nádraží определяется глаголом. Откуда: ze školy, z nádraží.\nK — приближение, дательный: jdu k lékaři. Учи предлог вместе с формой существительного.",
+    "textUk": "Де? v práci, na poště. Куди? do práce, na poštu. Звідки? z práce, z pošty. Запам’ятовуй прийменник разом із формою слова.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nРозрізняй місце й напрямок: do školy (напрямок, родовий) × ve škole (місце, місцевий); na nádraží залежить від дієслова. Звідки: ze školy, z nádraží.\nK — наближення, давальний: jdu k lékaři. Вчи прийменник разом із формою іменника.",
     "examples": [
       [
         "Jdu do školy.",
@@ -708,9 +708,9 @@
     "title": "Se, si a slovosled",
     "titleRu": "Частицы se и si",
     "titleUk": "Частки se та si",
-    "textCs": "Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem. Učím se, dnes se učím, včera jsem se učil.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Краткие безударные формы обычно идут после первого смыслового компонента. Например: dnes se učím, včera jsem se učil.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem. Učím se, dnes se učím, včera jsem se učil.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nDruhá pozice znamená za prvním větným členem, ne nutně za prvním slovem: Každé ráno se učím. V minulém čase bývá jsem před se: Včera jsem se učil.\nSe je součástí sloves jako učit se, omlouvat se. Si označuje např. činnost pro sebe: Koupím si kávu. Porovnej: Myju se × Myju si ruce.",
+    "textRu": "Краткие безударные формы обычно идут после первого смыслового компонента. Например: dnes se učím, včera jsem se učil.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nВторая позиция — после первого члена предложения, не обязательно первого слова: Každé ráno se učím. В прошедшем jsem обычно перед se: Včera jsem se učil.\nSe входит в učit se, omlouvat se. Si может значить «себе»: Koupím si kávu. Сравни Myju se × Myju si ruce.",
+    "textUk": "Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nДруга позиція — після першого члена речення, не обов’язково першого слова: Každé ráno se učím. У минулому jsem зазвичай перед se: Včera jsem se učil.\nSe входить до učit se, omlouvat se. Si може означати «собі»: Koupím si kávu. Порівняй Myju se × Myju si ruce.",
     "examples": [
       [
         "Dnes se učím česky.",
@@ -853,9 +853,9 @@
     "title": "Dokonavý a nedokonavý vid",
     "titleRu": "Вид глагола",
     "titleUk": "Вид дієслова",
-    "textCs": "Psát popisuje průběh, napsat dokončený výsledek. Dokonavé sloveso v přítomné formě obvykle vyjadřuje budoucnost.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Psát описывает процесс, napsat — результат. Форма настоящего времени совершенного вида обычно указывает на будущее.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Psát описує процес, napsat — результат. Форма теперішнього часу доконаного виду зазвичай вказує на майбутнє.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Psát popisuje průběh, napsat dokončený výsledek. Dokonavé sloveso v přítomné formě obvykle vyjadřuje budoucnost.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nNedokonavý vid odpovídá na otázku co právě dělám nebo co dělám opakovaně: čtu, každý den čtu. Dokonavý vid zdůrazní hranici děje: přečetl jsem knihu.\nPodobné dvojice: dělat/udělat, kupovat/koupit, číst/přečíst. Ve větě Hodinu jsem psal zprávu nevíme, zda je hotová; Napsal jsem zprávu znamená výsledek.",
+    "textRu": "Psát описывает процесс, napsat — результат. Форма настоящего времени совершенного вида обычно указывает на будущее.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nНесовершенный вид — процесс или повторение: čtu, každý den čtu. Совершенный — завершение: přečetl jsem knihu.\nПары: dělat/udělat, kupovat/koupit, číst/přečíst. Hodinu jsem psal zprávu не гарантирует завершения; Napsal jsem zprávu сообщает результат.",
+    "textUk": "Psát описує процес, napsat — результат. Форма теперішнього часу доконаного виду зазвичай вказує на майбутнє.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nНедоконаний вид — процес або повторення: čtu, každý den čtu. Доконаний — завершення: přečetl jsem knihu.\nПари: dělat/udělat, kupovat/koupit, číst/přečíst. Hodinu jsem psal zprávu не гарантує завершення; Napsal jsem zprávu повідомляє результат.",
     "examples": [
       [
         "Píšu e-mail.",
@@ -1001,9 +1001,9 @@
     "title": "Zdvořilé žádosti",
     "titleRu": "Вежливые просьбы",
     "titleUk": "Ввічливі прохання",
-    "textCs": "Podmiňovací způsob: bych, bys, by, bychom, byste, by. Mohl byste nebo Mohla byste zní zdvořile.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Условное наклонение: bych, bys, by, bychom, byste, by. Mohl byste / Mohla byste — вежливая просьба.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Умовний спосіб: bych, bys, by, bychom, byste, by. Mohl byste / Mohla byste — ввічливе прохання.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Podmiňovací způsob: bych, bys, by, bychom, byste, by. Mohl byste nebo Mohla byste zní zdvořile.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nPodmiňovací způsob spojuje tvar na -l a částici: chtěl bych, mohla bys, mohli bychom. Ve formální žádosti Mohl byste mi poradit? vyjadřuje byste zdvořilé vy.\nNezaměňuj by jsme za bychom. Kdybych měl čas, přišel bych je podmínka; bez kdyby je Chtěl bych čaj samostatná žádost.",
+    "textRu": "Условное наклонение: bych, bys, by, bychom, byste, by. Mohl byste / Mohla byste — вежливая просьба.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nУсловное наклонение: форма на -l + частица: chtěl bych, mohla bys, mohli bychom. Mohl byste mi poradit? — вежливое обращение на vy.\nНе by jsme, а bychom. Kdybych měl čas, přišel bych — условие; Chtěl bych čaj — самостоятельная просьба.",
+    "textUk": "Умовний спосіб: bych, bys, by, bychom, byste, by. Mohl byste / Mohla byste — ввічливе прохання.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nУмовний спосіб: форма на -l + частка: chtěl bych, mohla bys, mohli bychom. Mohl byste mi poradit? — ввічливе звертання на vy.\nНе by jsme, а bychom. Kdybych měl čas, přišel bych — умова; Chtěl bych čaj — самостійне прохання.",
     "examples": [
       [
         "Mohl byste mi pomoci?",
@@ -1140,9 +1140,9 @@
     "title": "Osobní zájmena",
     "titleRu": "Личные местоимения",
     "titleUk": "Особові займенники",
-    "textCs": "Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení. On, ona, ono mají rod.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение. On, ona, ono различаются по роду.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання. On, ona, ono відрізняються за родом.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení. On, ona, ono mají rod.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nČeština často vypouští podmět, protože osoba je ve slovesné koncovce: Pracuji = já pracuji. Zájmeno přidej pro kontrast: Já pracuji, ale on studuje.\nTy se používá mezi známými; k neznámému dospělému je bezpečnější vy. Řekni Mluvíte česky? místo Mluvíš česky? při formálním oslovení.",
+    "textRu": "Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение. On, ona, ono различаются по роду.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nПодлежащее часто опускается: Pracuji = já pracuji. Местоимение подчёркивает контраст: Já pracuji, ale on studuje.\nTy — близким знакомым; незнакомому взрослому обычно vy. В формальной ситуации Mluvíte česky? вместо Mluvíš česky?",
+    "textUk": "Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання. On, ona, ono відрізняються за родом.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nПідмет часто опускають: Pracuji = já pracuji. Займенник підкреслює контраст: Já pracuji, ale on studuje.\nTy — знайомим; незнайомій дорослій людині зазвичай vy. У формальній ситуації Mluvíte česky? замість Mluvíš česky?",
     "examples": [
       [
         "Já jsem student.",
@@ -1275,9 +1275,9 @@
     "title": "Zápor",
     "titleRu": "Отрицание",
     "titleUk": "Заперечення",
-    "textCs": "Před sloveso přidáváme ne-: nevím, nemám. U být je výjimka ve třetí osobě jednotného čísla: není.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "К глаголу добавляем ne-: nevím, nemám. Исключение у být в третьем лице: není.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "До дієслова додаємо ne-: nevím, nemám. Виняток у být у третій особі: není.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Před sloveso přidáváme ne-: nevím, nemám. U být je výjimka ve třetí osobě jednotného čísla: není.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nNe- píšeme se slovesem dohromady: nerozumím, nepiju, nechodím. U složených tvarů popíráme správnou část: Nepracoval jsem, Nebudu pracovat.\nČeština má vícenásobný zápor: Nikdo nepřišel. Nic nevím. Neříkej Nikdo přišel, pokud chceš říct, že nepřišel nikdo.",
+    "textRu": "К глаголу добавляем ne-: nevím, nemám. Исключение у být в третьем лице: není.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nNe- пишется слитно: nerozumím, nepiju, nechodím. В составных формах: Nepracoval jsem, Nebudu pracovat.\nВ чешском отрицание согласуется: Nikdo nepřišel, Nic nevím. Nikdo přišel не выражает правильного отрицания.",
+    "textUk": "До дієслова додаємо ne-: nevím, nemám. Виняток у být у третій особі: není.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nNe- пишеться разом: nerozumím, nepiju, nechodím. У складених формах: Nepracoval jsem, Nebudu pracovat.\nУ чеській кілька заперечень узгоджуються: Nikdo nepřišel, Nic nevím. Nikdo přišel не є правильним запереченням.",
     "examples": [
       [
         "Nevím.",
@@ -1410,9 +1410,9 @@
     "title": "Budoucí čas",
     "titleRu": "Будущее время",
     "titleUk": "Майбутній час",
-    "textCs": "Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nU nedokonavého slovesa vyjadřujeme plán či průběh: Zítra budu psát dopis. U dokonavého slovesa vyjadřujeme výsledek: Zítra napíšu dopis. Neříkej budu napíšu.\nSlovesa pohybu mají zvláštní tvary: půjdu pěšky, pojedu autobusem. Zkus říci tři plány na příští den.",
+    "textRu": "Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nНесовершенный вид: Zítra budu psát dopis — буду писать. Совершенный: Zítra napíšu dopis — напишу. Не budu napíšu.\nГлаголы движения имеют особые формы: půjdu пешком, pojedu на автобусе. Назови три плана на завтра.",
+    "textUk": "Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nНедоконаний вид: Zítra budu psát dopis — буду писати. Доконаний: Zítra napíšu dopis — напишу. Не budu napíšu.\nДієслова руху мають особливі форми: půjdu пішки, pojedu автобусом. Назви три плани на завтра.",
     "examples": [
       [
         "Zítra budu pracovat.",
@@ -1545,9 +1545,9 @@
     "title": "Umět, muset, chtít",
     "titleRu": "Уметь, должен, хотеть",
     "titleUk": "Уміти, мусити, хотіти",
-    "textCs": "Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nUmět popisuje naučenou schopnost (umím plavat), moci možnost nebo dovolení (můžu odejít?), muset povinnost (musím vstát), chtít přání (chci se učit). Druhé sloveso zůstává v infinitivu.\nPozor: Umím mluvit česky je schopnost; Rozumím česky je porozumění. Nemusím jít znamená, že nemusím, nikoli zákaz.",
+    "textRu": "После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nUmět — навык (umím plavat), moci — возможность/разрешение (můžu odejít?), muset — обязанность, chtít — желание. Второй глагол в инфинитиве.\nUmím mluvit česky — умею говорить, Rozumím česky — понимаю. Nemusím jít — не обязан идти, а не запрет.",
+    "textUk": "Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nUmět — навичка (umím plavat), moci — можливість/дозвіл (můžu odejít?), muset — обов’язок, chtít — бажання. Друге дієслово в інфінітиві.\nUmím mluvit česky — вмію говорити, Rozumím česky — розумію. Nemusím jít — не мушу йти, а не заборона.",
     "examples": [
       [
         "Chci mluvit česky.",
@@ -1681,9 +1681,9 @@
     "title": "Čtvrtý pád",
     "titleRu": "Винительный падеж",
     "titleUk": "Знахідний відмінок",
-    "textCs": "Po slovesech vidět, mít, kupovat často stojí čtvrtý pád. Ženské -a přechází často na -u.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "После vidět, mít, kupovat часто используется винительный падеж. Женское окончание -a часто меняется на -u.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Після vidět, mít, kupovat часто вживається знахідний. Жіноче закінчення -a часто змінюється на -u.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Po slovesech vidět, mít, kupovat často stojí čtvrtý pád. Ženské -a přechází často na -u.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nPtáme se koho/co? Vidím psa, kupuji knihu, mám auto. Mužský životný rod často mění tvar (student → studenta), neživotný často zůstává (telefon → telefon), ženský -a často přejde na -u.\nPřídavné jméno se shoduje: novou knihu, nového studenta, nové auto. Uč se celé dvojice, ne jen koncovky.",
+    "textRu": "После vidět, mít, kupovat часто используется винительный падеж. Женское окончание -a часто меняется на -u.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nВопросы кого/что? Vidím psa, kupuji knihu, mám auto. Мужской одушевлённый часто меняет форму (student → studenta), неодушевлённый часто нет (telefon → telefon), женский -a часто становится -u.\nПрилагательное согласуется: novou knihu, nového studenta, nové auto. Учи словосочетания.",
+    "textUk": "Після vidět, mít, kupovat часто вживається знахідний. Жіноче закінчення -a часто змінюється на -u.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nЗапитання кого/що? Vidím psa, kupuji knihu, mám auto. Чоловічий істотний рід часто змінює форму (student → studenta), неістотний часто ні (telefon → telefon), жіночий -a часто переходить у -u.\nПрикметник узгоджується: novou knihu, nového studenta, nové auto. Вчи словосполучення.",
     "examples": [
       [
         "Mám knihu.",
@@ -1816,9 +1816,9 @@
     "title": "Třetí pád",
     "titleRu": "Дательный падеж",
     "titleUk": "Давальний відмінок",
-    "textCs": "Komu? Čemu? Pomáhám kamarádovi, píšu sestře. Krátká zájmena mi, ti, mu stojí obvykle na druhé pozici.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Кому? Чему? Pomáhám kamarádovi, píšu sestře. Краткие местоимения mi, ti, mu обычно занимают вторую позицию.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Кому? Чому? Pomáhám kamarádovi, píšu sestře. Короткі займенники mi, ti, mu зазвичай на другій позиції.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Komu? Čemu? Pomáhám kamarádovi, píšu sestře. Krátká zájmena mi, ti, mu stojí obvykle na druhé pozici.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\n3. pád vyjadřuje příjemce: Dám knihu sestře. Často stojí se slovesy pomáhat, rozumět, děkovat a věřit. U mužských životných jmen je časté -ovi/-u, u ženských např. -ě/-i.\nKrátká zájmena: mi, ti, mu, jí, nám, vám, jim. Po předložce použij delší formu: ke mně, k němu. Dnes mu zavolám.",
+    "textRu": "Кому? Чему? Pomáhám kamarádovi, píšu sestře. Краткие местоимения mi, ti, mu обычно занимают вторую позицию.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nДательный обозначает получателя: Dám knihu sestře. Частые глаголы pomáhat, rozumět, děkovat, věřit. У мужского одуш. часто -ovi/-u, у женского -ě/-i.\nКраткие формы: mi, ti, mu, jí, nám, vám, jim. После предлога: ke mně, k němu. Dnes mu zavolám.",
+    "textUk": "Кому? Чому? Pomáhám kamarádovi, píšu sestře. Короткі займенники mi, ti, mu зазвичай на другій позиції.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nДавальний позначає отримувача: Dám knihu sestře. Часті дієслова pomáhat, rozumět, děkovat, věřit. У чоловічого істотного часто -ovi/-u, у жіночого -ě/-i.\nКороткі форми: mi, ti, mu, jí, nám, vám, jim. Після прийменника: ke mně, k němu. Dnes mu zavolám.",
     "examples": [
       [
         "Pomáhám sestře.",
@@ -1952,9 +1952,9 @@
     "title": "Sedmý pád",
     "titleRu": "Творительный падеж",
     "titleUk": "Орудний відмінок",
-    "textCs": "S kým? S čím? S kamarádem, s kolegyní. Bez předložky označuje také prostředek: jedu vlakem.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "С кем? С чем? S kamarádem, s kolegyní. Без предлога также обозначает способ: jedu vlakem.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "З ким? З чим? S kamarádem, s kolegyní. Без прийменника також позначає засіб: jedu vlakem.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "S kým? S čím? S kamarádem, s kolegyní. Bez předložky označuje také prostředek: jedu vlakem.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\n7. pád po s/se popisuje doprovod: s bratrem, se sestrou. Bez předložky často popisuje prostředek: píšu tužkou, jedu vlakem, platím kartou.\nPozor na rozdíl Jedu s kamarádem × Jedu autobusem. Časté koncovky v jednotném čísle: -em, -ou, -í. Přídavné jméno: s dobrým kamarádem.",
+    "textRu": "С кем? С чем? S kamarádem, s kolegyní. Без предлога также обозначает способ: jedu vlakem.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nТворительный после s/se — сопровождение: s bratrem, se sestrou. Без предлога — инструмент: píšu tužkou, jedu vlakem, platím kartou.\nJedu s kamarádem × Jedu autobusem. Частые окончания -em, -ou, -í. Прилагательное: s dobrým kamarádem.",
+    "textUk": "З ким? З чим? S kamarádem, s kolegyní. Без прийменника також позначає засіб: jedu vlakem.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nОрудний після s/se — супровід: s bratrem, se sestrou. Без прийменника — засіб: píšu tužkou, jedu vlakem, platím kartou.\nJedu s kamarádem × Jedu autobusem. Часті закінчення -em, -ou, -í. Прикметник: s dobrým kamarádem.",
     "examples": [
       [
         "Jedu vlakem.",
@@ -2087,9 +2087,9 @@
     "title": "Stupňování",
     "titleRu": "Степени сравнения",
     "titleUk": "Ступені порівняння",
-    "textCs": "Druhý stupeň porovnává: větší než, levnější než. Třetí stupeň tvoří předpona nej-. Některé tvary jsou nepravidelné.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Сравнительная степень: větší než, levnější než. Превосходная: приставка nej-. Есть неправильные формы.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Вищий ступінь: větší než, levnější než. Найвищий: префікс nej-. Є неправильні форми.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Druhý stupeň porovnává: větší než, levnější než. Třetí stupeň tvoří předpona nej-. Některé tvary jsou nepravidelné.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nPorovnání tvoříme druhým stupněm a než: Tento byt je menší než tamten. Při třetím stupni přidáme nej-: nejmenší. Nepravidelné tvary: dobrý–lepší–nejlepší, špatný–horší–nejhorší.\nRozlišuj přídavné jméno a příslovce: lepší výsledek, mluvím lépe/líp. Není potřeba „více lepší“. Stejnou míru vyjádří stejně ... jako.",
+    "textRu": "Сравнительная степень: větší než, levnější než. Превосходная: приставка nej-. Есть неправильные формы.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nСравнение: второй уровень + než: Tento byt je menší než tamten. Превосходная степень: nejmenší. Неправильные формы dobrý–lepší–nejlepší, špatný–horší–nejhorší.\nПрилагательное lepší výsledek, наречие mluvím lépe/líp. Не více lepší. Равенство: stejně ... jako.",
+    "textUk": "Вищий ступінь: větší než, levnější než. Найвищий: префікс nej-. Є неправильні форми.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nПорівняння: вищий ступінь + než: Tento byt je menší než tamten. Найвищий: nejmenší. Неправильні форми dobrý–lepší–nejlepší, špatný–horší–nejhorší.\nПрикметник lepší výsledek, прислівник mluvím lépe/líp. Не více lepší. Рівність: stejně ... jako.",
     "examples": [
       [
         "Tento byt je větší.",
@@ -2222,9 +2222,9 @@
     "title": "Spojky a souvětí",
     "titleRu": "Союзы и сложные предложения",
     "titleUk": "Сполучники та складні речення",
-    "textCs": "Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel. Před vedlejší větou píšeme čárku.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Protože — причина, ale — противопоставление, když — время или условие, aby — цель. Перед придаточным ставим запятую.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Protože — причина, ale — протиставлення, když — час або умова, aby — мета. Перед підрядним ставимо кому.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel. Před vedlejší větou píšeme čárku.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nSpojky určují vztah vět: Zůstanu doma, protože prší (důvod); Prší, ale půjdu ven (protiklad); Až přijdu domů, zavolám (budoucí časová podmínka).\nAby vyjadřuje účel: Učím se, abych lépe mluvil/a. Rozlišuj protože (proč?) a aby (za jakým účelem?). Vedlejší větu odděluj čárkou; před běžným slučovacím a čárka obvykle není.",
+    "textRu": "Protože — причина, ale — противопоставление, když — время или условие, aby — цель. Перед придаточным ставим запятую.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nСоюзы задают связь: Zůstanu doma, protože prší — причина; Prší, ale půjdu ven — противопоставление; Až přijdu domů, zavolám — будущее время.\nAby — цель: Učím se, abych lépe mluvil/a. Потому что — причина, чтобы — цель. Придаточные отделяются запятой; перед обычным соединительным a обычно нет.",
+    "textUk": "Protože — причина, ale — протиставлення, když — час або умова, aby — мета. Перед підрядним ставимо кому.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nСполучники задають зв’язок: Zůstanu doma, protože prší — причина; Prší, ale půjdu ven — протиставлення; Až přijdu domů, zavolám — майбутній час.\nAby — мета: Učím se, abych lépe mluvil/a. Protože — причина, aby — мета. Підрядні відокремлюють комою; перед звичайним єднальним a зазвичай ні.",
     "examples": [
       [
         "Zůstanu doma, protože prší.",
@@ -2361,9 +2361,9 @@
     "title": "Vztažná zájmena",
     "titleRu": "Относительные местоимения",
     "titleUk": "Відносні займенники",
-    "textCs": "Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
-    "textRu": "Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
-    "textUk": "Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "textCs": "Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.\n\nKterý může být podmět (Muž, který mluví) nebo předmět (Muž, kterého znám). U ženy: žena, která mluví × žena, kterou znám. U věci: kniha, kterou čtu.\nPředložku zachovej před zájmenem: kamarád, se kterým bydlím; město, ve kterém pracuji. Vedlejší větu odděl čárkou.",
+    "textRu": "Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.\n\nKterý может быть подлежащим (Muž, který mluví) или дополнением (Muž, kterého znám). Женский род žena, která mluví × žena, kterou znám. Kniha, kterou čtu.\nПредлог сохраняется: kamarád, se kterým bydlím; město, ve kterém pracuji. Придаточное отделяется запятой.",
+    "textUk": "Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.\n\nKterý може бути підметом (Muž, který mluví) або додатком (Muž, kterého znám). Жіночий рід žena, která mluví × žena, kterou znám. Kniha, kterou čtu.\nПрийменник зберігається: kamarád, se kterým bydlím; město, ve kterém pracuji. Підрядне відокремлюй комою.",
     "examples": [
       [
         "Kniha, kterou čtu, je zajímavá.",
@@ -2486,6 +2486,567 @@
         "explanationCs": "Správný tvar: kterým. Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě..",
         "explanationRu": "Правильная форма: kterým. Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном..",
         "explanationUk": "Правильна форма: kterým. Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "questions-daily",
+    "track": "beginner",
+    "title": "Otázky v běžném životě",
+    "titleRu": "Вопросы в быту",
+    "titleUk": "Запитання в побуті",
+    "textCs": "České otázky tvoříme pomocí tázacích slov: kde (místo), kam (směr), odkud (původ), kdy (čas), kolik (počet/cena), jak (způsob). U otázky ano/ne stačí změnit intonaci. Zdvořilost vyjádříte prosím a vykáním.\n\nPřeměna oznamovací věty: Bydlíte v Brně. → Bydlíte v Brně? → Kde bydlíte? V otázkách na věc použij co, na osobu kdo, na vlastnost jaký/jaká/jaké. Při vykání používej sloveso v množném čísle: Kde pracujete?\nV konverzaci zopakuj důležitou informaci: Odkud jste? Jsem z Ukrajiny. A vy?",
+    "textRu": "В чешском языке где (kde) указывает место, куда (kam) — направление, откуда (odkud) — происхождение, когда (kdy) — время, kolik — количество или цену, jak — способ. В вопросе да/нет достаточно интонации. Для вежливости используйте prosím и форму на vy.\n\nУтверждение → вопрос: Bydlíte v Brně. → Bydlíte v Brně? → Kde bydlíte? Co — вещь, kdo — человек, jaký/jaká/jaké — признак. При обращении на vy: Kde pracujete?\nВ диалоге продолжи вопросом: Odkud jste? Jsem z Ukrajiny. A vy?",
+    "textUk": "У чеській мові kde означає місце, kam — напрямок, odkud — походження, kdy — час, kolik — кількість або ціну, jak — спосіб. У запитанні так/ні достатньо інтонації. Для ввічливості вживайте prosím і форму vy.\n\nТвердження → запитання: Bydlíte v Brně. → Bydlíte v Brně? → Kde bydlíte? Co — річ, kdo — людина, jaký/jaká/jaké — ознака. При звертанні на vy: Kde pracujete?\nУ діалозі продовж запитанням: Odkud jste? Jsem z Ukrajiny. A vy?",
+    "examples": [
+      [
+        "Kde bydlíte?",
+        "Где вы живёте?",
+        "Де ви живете?"
+      ],
+      [
+        "Kam jedete?",
+        "Куда вы едете?",
+        "Куди ви їдете?"
+      ],
+      [
+        "Kolik to stojí?",
+        "Сколько это стоит?",
+        "Скільки це коштує?"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "___ bydlíš? (где / де)",
+        "options": [],
+        "answers": [
+          "Kde"
+        ],
+        "explanationCs": "Kde = místo.",
+        "explanationRu": "Kde — место.",
+        "explanationUk": "Kde — місце."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ jdeš? (куда / куди)",
+        "options": [],
+        "answers": [
+          "Kam"
+        ],
+        "explanationCs": "Kam = směr pohybu.",
+        "explanationRu": "Kam — направление.",
+        "explanationUk": "Kam — напрямок."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ jsi? (откуда / звідки)",
+        "options": [],
+        "answers": [
+          "Odkud"
+        ],
+        "explanationCs": "Odkud = původ.",
+        "explanationRu": "Odkud — происхождение.",
+        "explanationUk": "Odkud — походження."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ začíná lekce? (когда / коли)",
+        "options": [],
+        "answers": [
+          "Kdy"
+        ],
+        "explanationCs": "Kdy = čas.",
+        "explanationRu": "Kdy — время.",
+        "explanationUk": "Kdy — час."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ to stojí? (сколько / скільки)",
+        "options": [],
+        "answers": [
+          "Kolik"
+        ],
+        "explanationCs": "Kolik se ptá na cenu.",
+        "explanationRu": "Kolik — цена.",
+        "explanationUk": "Kolik — ціна."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ se máš? (как / як)",
+        "options": [],
+        "answers": [
+          "Jak"
+        ],
+        "explanationCs": "Jak se ptá na stav.",
+        "explanationRu": "Jak — состояние.",
+        "explanationUk": "Jak — стан."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ je to? (что / що)",
+        "options": [],
+        "answers": [
+          "Co"
+        ],
+        "explanationCs": "Co se ptá na věc.",
+        "explanationRu": "Co — предмет.",
+        "explanationUk": "Co — предмет."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ je tam? (кто / хто)",
+        "options": [],
+        "answers": [
+          "Kdo"
+        ],
+        "explanationCs": "Kdo se ptá na osobu.",
+        "explanationRu": "Kdo — человек.",
+        "explanationUk": "Kdo — людина."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ se učíš česky? (почему / чому)",
+        "options": [],
+        "answers": [
+          "Proč"
+        ],
+        "explanationCs": "Proč = důvod.",
+        "explanationRu": "Proč — причина.",
+        "explanationUk": "Proč — причина."
+      },
+      {
+        "type": "fill",
+        "prompt": "___, pomůžete mi? (пожалуйста / будь ласка)",
+        "options": [],
+        "answers": [
+          "Prosím"
+        ],
+        "explanationCs": "Prosím vyjadřuje zdvořilost.",
+        "explanationRu": "Prosím — вежливая просьба.",
+        "explanationUk": "Prosím — ввічливе прохання."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "shopping",
+    "track": "beginner",
+    "title": "V obchodě a na trzích",
+    "titleRu": "В магазине и на рынке",
+    "titleUk": "У магазині та на ринку",
+    "textCs": "Při nákupu používej prosím, chtěl bych / chtěla bych a mám zájem o. Po slovese chtít často následuje podstatné jméno ve 4. pádě. Po čísle dva se tvary liší podle rodu (dva rohlíky, dvě housky), po pěti je často 2. pád množného čísla (pět rohlíků).\n\nV obchodě se hodí tři kroky: pozdrav, žádost a platba. Dobrý den, prosím dvě housky. Kolik to stojí? Zaplatím kartou. Při žádosti o množství používej kilo jablek, litr mléka, balení mouky.\nPozor: jedno jablko, jedna houska, jeden rohlík. Pokud něco nemají, zeptej se Máte něco podobného?",
+    "textRu": "При покупке говорите prosím, chtěl bych / chtěla bych. После chtít часто нужен винительный падеж. Число dva зависит от рода (dva rohlíky, dvě housky), после пяти часто употребляется родительный падеж множественного числа (pět rohlíků).\n\nВ магазине три шага: приветствие, просьба, оплата. Dobrý den, prosím dvě housky. Kolik to stojí? Zaplatím kartou. Количество: kilo jablek, litr mléka, balení mouky.\nОбрати внимание: jedno jablko, jedna houska, jeden rohlík. Если товара нет: Máte něco podobného?",
+    "textUk": "Під час покупок кажіть prosím, chtěl bych / chtěla bych. Після chtít часто потрібен знахідний відмінок. Число dva залежить від роду (dva rohlíky, dvě housky), після п’яти часто вживається родовий відмінок множини (pět rohlíků).\n\nУ магазині три кроки: вітання, прохання, оплата. Dobrý den, prosím dvě housky. Kolik to stojí? Zaplatím kartou. Кількість: kilo jablek, litr mléka, balení mouky.\nЗверни увагу: jedno jablko, jedna houska, jeden rohlík. Якщо товару немає: Máte něco podobného?",
+    "examples": [
+      [
+        "Chtěla bych jednu housku.",
+        "Я хотела бы одну булочку.",
+        "Я хотіла б одну булочку."
+      ],
+      [
+        "Máte čerstvý chléb?",
+        "У вас есть свежий хлеб?",
+        "У вас є свіжий хліб?"
+      ],
+      [
+        "Zaplatím kartou.",
+        "Оплачу картой.",
+        "Оплачу карткою."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Chtěl bych jednu ___. (houska)",
+        "options": [],
+        "answers": [
+          "housku"
+        ],
+        "explanationCs": "Ženský rod: -a → -u.",
+        "explanationRu": "Женский род: -a → -u.",
+        "explanationUk": "Жіночий рід: -a → -u."
+      },
+      {
+        "type": "fill",
+        "prompt": "Prosím dva ___. (rohlík)",
+        "options": [],
+        "answers": [
+          "rohlíky"
+        ],
+        "explanationCs": "Po dva: rohlíky.",
+        "explanationRu": "После dva: rohlíky.",
+        "explanationUk": "Після dva: rohlíky."
+      },
+      {
+        "type": "fill",
+        "prompt": "Prosím dvě ___. (houska)",
+        "options": [],
+        "answers": [
+          "housky"
+        ],
+        "explanationCs": "Dvě + ženský rod.",
+        "explanationRu": "Dvě + женский род.",
+        "explanationUk": "Dvě + жіночий рід."
+      },
+      {
+        "type": "fill",
+        "prompt": "Chci pět ___. (rohlík)",
+        "options": [],
+        "answers": [
+          "rohlíků"
+        ],
+        "explanationCs": "Po pěti: 2. pád množného čísla.",
+        "explanationRu": "После пяти — родительный мн. ч.",
+        "explanationUk": "Після п’яти — родовий множини."
+      },
+      {
+        "type": "fill",
+        "prompt": "Zaplatím ___. (karta)",
+        "options": [],
+        "answers": [
+          "kartou"
+        ],
+        "explanationCs": "Způsob platby: 7. pád.",
+        "explanationRu": "Способ оплаты — творительный.",
+        "explanationUk": "Спосіб оплати — орудний."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ to stojí? (сколько / скільки)",
+        "options": [],
+        "answers": [
+          "Kolik"
+        ],
+        "explanationCs": "Kolik = otázka na cenu.",
+        "explanationRu": "Вопрос о цене.",
+        "explanationUk": "Запитання про ціну."
+      },
+      {
+        "type": "fill",
+        "prompt": "Máte čerstvé ___? (mléko)",
+        "options": [],
+        "answers": [
+          "mléko"
+        ],
+        "explanationCs": "Střední rod: tvar zůstává.",
+        "explanationRu": "Средний род: форма не меняется.",
+        "explanationUk": "Середній рід: форма не змінюється."
+      },
+      {
+        "type": "fill",
+        "prompt": "Dám si černou ___. (káva)",
+        "options": [],
+        "answers": [
+          "kávu"
+        ],
+        "explanationCs": "Ženský rod ve 4. pádě.",
+        "explanationRu": "Винительный женского рода.",
+        "explanationUk": "Знахідний жіночого роду."
+      },
+      {
+        "type": "fill",
+        "prompt": "Potřebuji jednu ___. (taška)",
+        "options": [],
+        "answers": [
+          "tašku"
+        ],
+        "explanationCs": "Jednu tašku: 4. pád.",
+        "explanationRu": "Jednu tašku — винительный.",
+        "explanationUk": "Jednu tašku — знахідний."
+      },
+      {
+        "type": "fill",
+        "prompt": "Máte ___? (чек / чек)",
+        "options": [],
+        "answers": [
+          "účtenku"
+        ],
+        "explanationCs": "Účtenka dokládá nákup.",
+        "explanationRu": "Účtenka — кассовый чек.",
+        "explanationUk": "Účtenka — касовий чек."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "appointments",
+    "track": "advanced",
+    "title": "Domlouvání termínu",
+    "titleRu": "Запись и договорённость о времени",
+    "titleUk": "Запис і домовленість про час",
+    "textCs": "Při domlouvání termínu pomáhají podmiňovací způsob a předložky: mohl/a bych, hodilo by se mi; v pondělí, ve středu, od dvou do tří, příští týden. Předložka na s termínem vyjadřuje sjednané datum (na pátek). Omluv se stručně a nabídni náhradní termín.\n\nVzor zprávy: Dobrý den, omlouvám se, ve středu nemohu přijít. Hodil by se Vám pátek v deset hodin? Děkuji za pochopení. Ve formální češtině je velké Vám v osobní korespondenci možné.\nRozlišuj čas v deset (okamžik), za deset minut (od nynějška), deset minut (doba trvání). Nepleť „na pátek“ s „v pátek“.",
+    "textRu": "При записи используются условные формы mohl/a bych, hodilo by se mi. В понедельник — v pondělí, в среду — ve středu, с двух до трёх — od dvou do tří. Na pátek означает договорённость на пятницу. Кратко извинись и предложи другое время.\n\nШаблон: Dobrý den, omlouvám se, ve středu nemohu přijít. Hodil by se Vám pátek v deset hodin? Děkuji za pochopení. В личной официальной переписке Vám может быть с прописной.\nРазличай v deset — в десять, za deset minut — через десять минут, deset minut — длительность. Na pátek — назначение, v pátek — время.",
+    "textUk": "Для запису використовуй умовні форми mohl/a bych, hodilo by se mi. У понеділок — v pondělí, у середу — ve středu, з другої до третьої — od dvou do tří. Na pátek означає домовленість на п’ятницю. Коротко перепроси й запропонуй інший час.\n\nЗразок: Dobrý den, omlouvám se, ve středu nemohu přijít. Hodil by se Vám pátek v deset hodin? Děkuji za pochopení. В особистому офіційному листуванні Vám можна писати з великої.\nV deset — о десятій, za deset minut — через десять хвилин, deset minut — тривалість. Na pátek — призначення, v pátek — час.",
+    "examples": [
+      [
+        "Mohl bych přijít ve středu?",
+        "Мог бы я прийти в среду?",
+        "Міг би я прийти в середу?"
+      ],
+      [
+        "Hodilo by se mi to v pátek.",
+        "Мне было бы удобно в пятницу.",
+        "Мені було б зручно в п’ятницю."
+      ],
+      [
+        "Můžeme termín přesunout?",
+        "Можем перенести встречу?",
+        "Можемо перенести зустріч?"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Mohl ___ přijít zítra? (já)",
+        "options": [],
+        "answers": [
+          "bych"
+        ],
+        "explanationCs": "Já → bych.",
+        "explanationRu": "Для já — bych.",
+        "explanationUk": "Для já — bych."
+      },
+      {
+        "type": "fill",
+        "prompt": "Mohli ___ přijít později? (my)",
+        "options": [],
+        "answers": [
+          "bychom"
+        ],
+        "explanationCs": "My → bychom.",
+        "explanationRu": "Для my — bychom.",
+        "explanationUk": "Для my — bychom."
+      },
+      {
+        "type": "fill",
+        "prompt": "Hodilo by ___ to? (já)",
+        "options": [],
+        "answers": [
+          "mi"
+        ],
+        "explanationCs": "Hodit se komu? 3. pád.",
+        "explanationRu": "Подходит кому? Дательный.",
+        "explanationUk": "Підходить кому? Давальний."
+      },
+      {
+        "type": "fill",
+        "prompt": "Přijdu ___ středu. (v/ve)",
+        "options": [],
+        "answers": [
+          "ve"
+        ],
+        "explanationCs": "Ve středu se vyslovuje snáze.",
+        "explanationRu": "Перед středu — ve.",
+        "explanationUk": "Перед středu — ve."
+      },
+      {
+        "type": "fill",
+        "prompt": "Mám čas od dvou do ___. (tři)",
+        "options": [],
+        "answers": [
+          "tří"
+        ],
+        "explanationCs": "Do + 2. pád.",
+        "explanationRu": "Do + родительный.",
+        "explanationUk": "Do + родовий."
+      },
+      {
+        "type": "fill",
+        "prompt": "Přesuneme schůzku ___ pátek. (na/o)",
+        "options": [],
+        "answers": [
+          "na"
+        ],
+        "explanationCs": "Na vyjadřuje nový termín.",
+        "explanationRu": "Na — новое время встречи.",
+        "explanationUk": "Na — новий час зустрічі."
+      },
+      {
+        "type": "fill",
+        "prompt": "Omlouvám ___, dnes nemohu.",
+        "options": [],
+        "answers": [
+          "se"
+        ],
+        "explanationCs": "Omlouvat se je zvratné.",
+        "explanationRu": "Omlouvat se — возвратный глагол.",
+        "explanationUk": "Omlouvat se — зворотне дієслово."
+      },
+      {
+        "type": "fill",
+        "prompt": "Děkuji ___ pochopení.",
+        "options": [],
+        "answers": [
+          "za"
+        ],
+        "explanationCs": "Děkovat za něco.",
+        "explanationRu": "Благодарить за что-то.",
+        "explanationUk": "Дякувати за щось."
+      },
+      {
+        "type": "fill",
+        "prompt": "Budu ___ ozývat zítra.",
+        "options": [],
+        "answers": [
+          "se"
+        ],
+        "explanationCs": "Zvratné ozývat se.",
+        "explanationRu": "Возвратное ozývat se.",
+        "explanationUk": "Зворотне ozývat se."
+      },
+      {
+        "type": "fill",
+        "prompt": "Domluvili jsme se ___ termínu. (na/o)",
+        "options": [],
+        "answers": [
+          "na"
+        ],
+        "explanationCs": "Domluvit se na něčem.",
+        "explanationRu": "Договориться о чём-то: na.",
+        "explanationUk": "Домовитися про щось: na."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "false-friends",
+    "track": "advanced",
+    "title": "Zrádná podobná slova",
+    "titleRu": "Ложные друзья переводчика",
+    "titleUk": "Підступні схожі слова",
+    "textCs": "Podobný zvuk neznamená stejný význam. Český čerstvý znamená nový nebo svěží, pozor je upozornění, sklep je podzemní místnost, zápach je nepříjemná vůně. Slovo ovoce je souhrnné a počítáme jednotlivé plody. Uč se slova ve větách, ne izolovaně.\n\nDalší zrádná slova: české úroda = sklizeň, nikoli nepěkný vzhled; české čichat = vnímat nosem, nikoli kýchat. V kontextu si ověř, zda známé slovo opravdu vyjadřuje stejnou věc.\nPraktická strategie: říkej si české slovo spolu s větou. Když nerozumíš, zeptej se Co to znamená? nebo Můžete to říct jinak?",
+    "textRu": "Похожее звучание не гарантирует одинаковое значение. Čerstvý — свежий, pozor — внимание, sklep — подвал, zápach — неприятный запах. Учите слова в контексте. Ovoce — фрукты как общее понятие.\n\nДругие ловушки: úroda — урожай, čichat — нюхать, а не чихать. По контексту проверь, действительно ли знакомое слово означает то же самое.\nСтратегия: запоминай слово вместе с фразой. Если не понял, спроси Co to znamená? или Můžete to říct jinak?",
+    "textUk": "Схоже звучання не гарантує однакового значення. Čerstvý — свіжий, pozor — увага, sklep — підвал, zápach — неприємний запах. Вивчайте слова в контексті. Ovoce — фрукти як загальне поняття.\n\nІнші пастки: úroda — урожай, čichat — нюхати, а не чхати. За контекстом перевір, чи знайоме слово справді означає те саме.\nСтратегія: запам’ятовуй слово разом із реченням. Якщо не зрозумів, запитай Co to znamená? або Můžete to říct jinak?",
+    "examples": [
+      [
+        "Koupil jsem čerstvý chléb.",
+        "Я купил свежий хлеб.",
+        "Я купив свіжий хліб."
+      ],
+      [
+        "Pozor, jede auto!",
+        "Внимание, едет машина!",
+        "Увага, їде машина!"
+      ],
+      [
+        "Kolo je ve sklepě.",
+        "Велосипед в подвале.",
+        "Велосипед у підвалі."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "___, schod! (внимание / увага)",
+        "options": [],
+        "answers": [
+          "Pozor"
+        ],
+        "explanationCs": "Pozor je varování.",
+        "explanationRu": "Pozor — предупреждение.",
+        "explanationUk": "Pozor — попередження."
+      },
+      {
+        "type": "fill",
+        "prompt": "Koupil jsem ___ chléb. (свежий / свіжий)",
+        "options": [],
+        "answers": [
+          "čerstvý"
+        ],
+        "explanationCs": "Čerstvý = svěží, nový.",
+        "explanationRu": "Čerstvý — свежий.",
+        "explanationUk": "Čerstvý — свіжий."
+      },
+      {
+        "type": "fill",
+        "prompt": "Uložil jsem kolo do ___. (подвал / підвал)",
+        "options": [],
+        "answers": [
+          "sklepa"
+        ],
+        "explanationCs": "Sklep je podzemní místnost.",
+        "explanationRu": "Sklep — подвал.",
+        "explanationUk": "Sklep — підвал."
+      },
+      {
+        "type": "fill",
+        "prompt": "V místnosti je nepříjemný ___. (запах / запах)",
+        "options": [],
+        "answers": [
+          "zápach"
+        ],
+        "explanationCs": "Zápach bývá nepříjemný.",
+        "explanationRu": "Zápach — неприятный запах.",
+        "explanationUk": "Zápach — неприємний запах."
+      },
+      {
+        "type": "fill",
+        "prompt": "Na večeři máme ___. (фрукты / фрукти)",
+        "options": [],
+        "answers": [
+          "ovoce"
+        ],
+        "explanationCs": "Ovoce je souhrnné slovo.",
+        "explanationRu": "Ovoce — фрукты.",
+        "explanationUk": "Ovoce — фрукти."
+      },
+      {
+        "type": "fill",
+        "prompt": "Přišel jsem ___, promiň. (поздно / пізно)",
+        "options": [],
+        "answers": [
+          "pozdě"
+        ],
+        "explanationCs": "Pozdě = po očekávaném čase.",
+        "explanationRu": "Pozdě — поздно.",
+        "explanationUk": "Pozdě — пізно."
+      },
+      {
+        "type": "fill",
+        "prompt": "Měl jsem ___ při zkoušce. (успех / успіх)",
+        "options": [],
+        "answers": [
+          "úspěch"
+        ],
+        "explanationCs": "Úspěch = dobrý výsledek.",
+        "explanationRu": "Úspěch — успех.",
+        "explanationUk": "Úspěch — успіх."
+      },
+      {
+        "type": "fill",
+        "prompt": "Je to ___ úkol. (трудный / важкий)",
+        "options": [],
+        "answers": [
+          "těžký"
+        ],
+        "explanationCs": "Těžký může být obtížný.",
+        "explanationRu": "Těžký — трудный.",
+        "explanationUk": "Těžký — важкий."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vezmu si ___ oblečení. (удобную / зручну)",
+        "options": [],
+        "answers": [
+          "pohodlné"
+        ],
+        "explanationCs": "Pohodlný = komfortní.",
+        "explanationRu": "Pohodlný — удобный.",
+        "explanationUk": "Pohodlný — зручний."
+      },
+      {
+        "type": "fill",
+        "prompt": "___, nerozumím. (извините / перепрошую)",
+        "options": [],
+        "answers": [
+          "Promiňte",
+          "Omlouvám se"
+        ],
+        "explanationCs": "Zdvořilá omluva.",
+        "explanationRu": "Вежливое извинение.",
+        "explanationUk": "Ввічливе вибачення."
       }
     ],
     "published": true

@@ -8,7 +8,7 @@ function boot(settings={disable_signup:false,external:{email:true,google:false}}
  const calls=[],store=new Map(),sessionStore=new Map(Object.entries(opts.session||{})),locations=[];
  const ctx={URLSearchParams,encodeURIComponent,Date,JSON,console,crypto:webcrypto,TextEncoder,Uint8Array,btoa,location:{hash:'',search:opts.search||'',pathname:'/czechly/',assign:v=>locations.push(v)},history:{replaceState:(_,__,v)=>locations.push(v)},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},sessionStorage:{getItem:k=>sessionStore.get(k),setItem:(k,v)=>sessionStore.set(k,v),removeItem:k=>sessionStore.delete(k)},fetch:async(url,options)=>{
   calls.push({url,options});
-  let value=url.endsWith('/settings')?settings:url.includes('/lessons?')?[]:url.includes('grant_type=password')||url.includes('grant_type=pkce')||url.includes('username-login')?{access_token:'test',refresh_token:'refresh',expires_in:3600}:url.endsWith('/user')?{id:'00000000-0000-0000-0000-000000000001'}:url.includes('/roles?')||url.includes('/profiles?')?[]:{user:{id:'test'}};
+  let value=url.endsWith('/settings')?settings:url.includes('/czechly_lessons?')?[]:url.includes('grant_type=password')||url.includes('grant_type=pkce')||url.includes('username-login')?{access_token:'test',refresh_token:'refresh',expires_in:3600}:url.endsWith('/user')?{id:'00000000-0000-0000-0000-000000000001'}:url.includes('/czechly_roles?')?(opts.role?[{role:opts.role}]:[]):url.includes('/czechly_profiles?')?[]:{user:{id:'test'}};
   return {ok:true,status:options.method==='POST'&&url.includes('/rest/v1/czechly_profiles?')?201:200,json:async()=>value,text:async()=>options.method==='POST'&&url.includes('/rest/v1/czechly_profiles?')?'':JSON.stringify(value)};
  }};
  vm.createContext(ctx);vm.runInContext(code,ctx);
@@ -59,4 +59,17 @@ test('empty PostgREST response does not break profile save',async()=>{
  const {c,calls}=boot();await c.api('auth/login','POST',{email:'test@example.invalid',password:'example-password'});
  await c.api('profile/setup','POST',{username:'test_user',age15:true});
  assert.ok(calls.some(x=>x.url.includes('/rest/v1/czechly_profiles?on_conflict=')&&x.options.method==='POST'));
+});
+
+test('student directory and progress endpoints deny ordinary students',async()=>{
+ const {c}=boot();await c.api('auth/login','POST',{email:'test@example.invalid',password:'example-password'});
+ await assert.rejects(c.api('admin/users','GET',{page:0,search:''}),/Forbidden/);
+ await assert.rejects(c.api('admin/user-progress','GET',{id:'00000000-0000-0000-0000-000000000001'}),/Forbidden/);
+});
+test('admin search uses bounded pages and validated input',async()=>{
+ const {c,calls}=boot(undefined,{role:'admin'});await c.api('auth/login','POST',{email:'test@example.invalid',password:'example-password'});
+ await c.api('admin/users','GET',{page:1,search:'test'});assert.match(calls.at(-1).url,/limit=26&offset=25&username=ilike\.\*test\*/);
+ await assert.rejects(c.api('admin/users','GET',{page:0,search:'a&role=admin'}),/Invalid search/);
+ await c.api('admin/user-progress','GET',{id:'00000000-0000-0000-0000-000000000001'});
+ assert.match(calls.at(-1).url,/czechly_progress\?select=lesson_id,score,max_score,updated_at&user_id=eq\./);
 });

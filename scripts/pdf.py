@@ -1,4 +1,4 @@
-import json,pathlib
+import json,pathlib,os
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.colors import HexColor
@@ -13,7 +13,7 @@ pdfmetrics.registerFont(TTFont('DB','/usr/share/fonts/truetype/dejavu/DejaVuSans
 logo=ImageReader(Image.open(p/'logo.webp').convert('RGB'))
 W,H=A4
 for lang in ['ru','uk']:
- for track in ['beginner','advanced']:
+ for track in (['practice24'] if os.getenv('CZECHLY_PDF24') else ['beginner','advanced']):
   suffix=lang.capitalize()
   file=p/'pdf'/f'czechly-{track}-{lang}.pdf'
   c=canvas.Canvas(str(file),pagesize=A4)
@@ -39,9 +39,9 @@ for lang in ['ru','uk']:
      else:line=(line+' '+word).strip()
     if line:c.drawString(40,y,line);y-=leading
    return y
-  for l in [x for x in lessons if x['track']==track]:
+  for l in [x for x in lessons if (x['id'] in ['questions-daily','shopping','appointments','false-friends'] if track=='practice24' else x['track']==track and x['id'] not in ['questions-daily','shopping','appointments','false-friends'])]:
    header(l['title'+suffix], 'Рабочий лист' if lang=='ru' else 'Робочий аркуш')
-   y=lines(l['text'+suffix],H-151)
+   y=lines(l['text'+suffix].split('\n\n')[0],H-151)
    y-=8
    for ex in l['examples']: y=lines(ex[0]+'  /  '+ex[1 if lang=='ru' else 2],y,10);y-=3
    y-=10

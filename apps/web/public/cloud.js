@@ -82,7 +82,17 @@ globalThis.CzechlyCloud=(()=>{
    await request('/rest/v1/czechly_progress?on_conflict=user_id,lesson_id','POST',{user_id:u.id,lesson_id:id,score,max_score:l.questions.length,updated_at:new Date().toISOString()},{Prefer:'resolution=merge-duplicates'});return {score};
   }
   if(path==='profile/setup'){let u=await user();if(!u||!data.age15)throw Error('15+');await request('/rest/v1/czechly_profiles?on_conflict=user_id','POST',{user_id:u.id,username:String(data.username).toLowerCase(),age_confirmed:true},{Prefer:'resolution=merge-duplicates'});return user()}
-  if(path==='admin/users'){return rows('profiles','select=username,created_at&order=created_at.desc')}
+  if(path==='admin/users'){
+   let u=await user();if(u?.role!=='admin')throw Error('Forbidden');
+   let page=Number(data?.page||0),search=String(data?.search||'').trim().toLowerCase();
+   if(!Number.isSafeInteger(page)||page<0||page>10000||!/^([a-z0-9_]{0,30})$/.test(search))throw Error('Invalid search');
+   return rows('profiles','select=user_id,username,created_at&order=created_at.desc,user_id.asc&limit=26&offset='+page*25+(search?'&username=ilike.*'+enc(search)+'*':''));
+  }
+  if(path==='admin/user-progress'){
+   let u=await user();if(u?.role!=='admin')throw Error('Forbidden');
+   let id=String(data?.id||'');if(!/^[a-f0-9-]{36}$/i.test(id))throw Error('Invalid user');
+   return rows('progress','select=lesson_id,score,max_score,updated_at&user_id=eq.'+enc(id)+'&order=updated_at.desc&limit=100');
+  }
   if(path.startsWith('admin/lessons')){
    let id=path.split('/')[2]||crypto.randomUUID();
    if(method==='DELETE')return request('/rest/v1/czechly_lessons?id=eq.'+encodeURIComponent(id),'DELETE');

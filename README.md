@@ -76,3 +76,11 @@ Testy: databázové čtení jako anon (18 lekcí), počet 180 úloh, Supabase se
 - Zpracování zrušeného, vypršeného i úspěšného OAuth návratu; jednorázová výměna kódu a lokalizované chybové hlášky. Po návratu lze dokončit profil.
 - Oprava prázdných úspěšných odpovědí PostgREST při uložení profilu, administraci lekcí a dalších zápisech; aktualizace čísla a zadání otázky při postupu testem.
 - Veřejné Google přihlášení závisí na publikaci aplikace Google; testovací režim vyžaduje povolené testovací účty. SMS zůstává deaktivováno. SMTP pro běžné e-maily je stále potřeba ověřit/konfigurovat.
+
+## Czechly 2.4
+- SMS je odstraněno z veřejné přihlašovací obrazovky (backend zůstává deaktivovaný). Google OAuth zůstává podporovaný, Apple zatím není aktivní.
+- Nový překladový trénink v Procvičování: deset náhodných kol s okamžitou zpětnou vazbou, bez ukládání výsledků hry do databáze.
+- Čtyři nové lekce (otázky, nákup, termíny, zrádná slova), 40 úloh, dvě osmistránkové PDF brožury RU/UK v sekci Materiály. Skript scripts/lessons24.py přidává obsah a generuje seed; supabase/seed-24.sql nevyměňuje existující lekce.
+- Administrátor může vyhledat dokončené profily, procházet je po 25 a zobrazit nejvýše 100 nejnovějších výsledků konkrétního studenta; editor ani běžný student nemá přístup. Záměrně bez e-mailů, telefonů a změn rolí či mazání uživatelů. Kopírování lekce otevírá nepublikovaný koncept.
+- PDF: CZECHLY_PDF24=1 python scripts/pdf.py. Apple a SMTP zůstávají samostatné konfigurační úkoly; žádné nové placené služby.
+- Rozšířený výklad ve všech 22 lekcích: pravidla, praktické příklady a typické chyby ve třech jazycích. SQL supabase/explanations-24.sql mění jen texty odpovídající původní verzi, aby nepřepisoval úpravy administrátora. PDF pracovní listy zůstávají stručným doprovodem.

@@ -24,6 +24,14 @@ with sync_playwright() as p:
     assert '10 / 10' in page.locator('main').inner_text()
     page.reload();page.get_by_role('heading',name='Můj pokrok').wait_for();assert '10 / 10' in page.locator('main').inner_text()
     page.locator('button[data-act="go:ai"]').first.click();page.locator('textarea').fill('Jak používat jsem?');page.locator('#ask button').click();page.locator('.chat-answer').wait_for();assert 'Já jsem' in page.locator('.chat-answer').inner_text()
+    page.locator('button[data-act="go:practice"]').first.click()
+    page.locator('[data-act="go:game"]').click()
+    page.locator('[data-act="gameStart:beginner"]').click()
+    for i in range(10):
+        page.locator('[data-act^="gameAnswer:"]').first.click()
+        page.locator('[data-act="gameNext"]').click()
+    page.locator('[data-act="gameReset"]').wait_for()
+    assert '/ 10' in page.locator('main').inner_text()
     page.locator('button[data-act="go:admin"]').first.click();page.locator('[data-act=demoAdmin]').click();page.locator('[data-act="edit:byt"]').click();page.locator('input[name=title]').fill('Být – test editace');page.locator('#editor button[type=submit]').click();page.get_by_text('Být – test editace',exact=True).wait_for()
     page.locator('[data-act=new]').click();page.locator('[data-act=addQuestion]').click();assert page.locator('#questionRows fieldset').count()==2
     page.select_option('#lang','ru');page.get_by_role('heading',name='Администрирование').wait_for()
