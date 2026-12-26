@@ -1,10 +1,2493 @@
 [
-{"id":"sentence","track":"beginner","title":"Stavba věty","titleRu":"Порядок слов","titleUk":"Порядок слів","textCs":"Začni neutrální větou: kdo + co dělá + kde nebo co. Podmět často vynecháváme. Slovosled se může měnit podle důrazu.","textRu":"Начни с нейтральной модели: кто + что делает + где или что. Подлежащее часто опускается. Порядок слов меняется в зависимости от акцента.","textUk":"Почни з нейтральної моделі: хто + що робить + де або що. Підмет часто опускаємо. Порядок слів залежить від наголосу.","examples":[["Dnes pracuji doma.","Сегодня я работаю дома.","Сьогодні я працюю вдома."],["Petr čte knihu.","Пётр читает книгу.","Петро читає книжку."]],"questions":[{"type":"order","prompt":"Dnes / doma / pracuji","options":["doma","pracuji","Dnes"],"answers":["Dnes pracuji doma","Dnes doma pracuji"],"explanationCs":"Dnes pracuji doma je neutrální pořadí.","explanationRu":"Dnes pracuji doma — нейтральный порядок.","explanationUk":"Dnes pracuji doma — нейтральний порядок."},{"type":"fill","prompt":"Každý den ___ češtinu. (studovat)","options":[],"answers":["studuji","studuju"],"explanationCs":"1. osoba jednotného čísla.","explanationRu":"Форма первого лица единственного числа.","explanationUk":"Форма першої особи однини."}]},
-{"id":"byt","track":"beginner","title":"Sloveso být","titleRu":"Глагол být","titleUk":"Дієслово být","textCs":"Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. U popisu místa nebo stavu je být důležité.","textRu":"Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. В отличие от русского, в чешском форма být обычно нужна даже в настоящем времени.","textUk":"Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. У чеській мові форма být зазвичай потрібна навіть у теперішньому часі.","examples":[["Jsem doma.","Я дома.","Я вдома."],["Jsme připraveni.","Мы готовы.","Ми готові."]],"questions":[{"type":"choice","prompt":"My ___ doma.","options":["jsem","jsme","jsou"],"answers":["jsme"],"explanationCs":"My = jsme.","explanationRu":"My требует форму jsme.","explanationUk":"My вимагає форму jsme."},{"type":"fill","prompt":"Ona ___ studentka.","options":[],"answers":["je"],"explanationCs":"Ona = je.","explanationRu":"Ona требует форму je.","explanationUk":"Ona вимагає форму je."}]},
-{"id":"mit","track":"beginner","title":"Sloveso mít","titleRu":"Глагол mít","titleUk":"Дієслово mít","textCs":"Mám, máš, má, máme, máte, mají. Mít vyjadřuje vlastnictví i například hlad nebo čas.","textRu":"Mám, máš, má, máme, máte, mají. Mít выражает обладание, а также голод или наличие времени.","textUk":"Mám, máš, má, máme, máte, mají. Mít означає володіти, а також вживається з деякими станами.","examples":[["Mám hlad.","Я голоден / голодна.","Я голодний / голодна."],["Máš čas?","У тебя есть время?","У тебе є час?"]],"questions":[{"type":"choice","prompt":"Oni ___ auto.","options":["má","mají","máte"],"answers":["mají"],"explanationCs":"Oni mají.","explanationRu":"Oni mají.","explanationUk":"Oni mají."},{"type":"fill","prompt":"My ___ čas.","options":[],"answers":["máme"],"explanationCs":"My máme.","explanationRu":"My máme.","explanationUk":"My máme."}]},
-{"id":"past","track":"beginner","title":"Minulý čas","titleRu":"Прошедшее время","titleUk":"Минулий час","textCs":"Pro já, ty, my a vy používáme pomocné být a příčestí. Včera jsem pracoval/pracovala. Ve 3. osobě pomocné sloveso není.","textRu":"Для já, ty, my, vy используются вспомогательные формы být и причастие. В третьем лице вспомогательного глагола нет.","textUk":"Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник. У третій особі допоміжного дієслова немає.","examples":[["Včera jsem pracovala.","Вчера я работала.","Учора я працювала."],["Petr byl doma.","Пётр был дома.","Петро був удома."]],"questions":[{"type":"order","prompt":"Včera / jsem / doma / byla","options":["byla","doma","Včera","jsem"],"answers":["Včera jsem byla doma","Včera jsem doma byla"],"explanationCs":"Jsem stojí obvykle za prvním větným členem.","explanationRu":"Jsem обычно занимает вторую позицию.","explanationUk":"Jsem зазвичай стоїть на другій позиції."},{"type":"choice","prompt":"Ona včera ___ doma.","options":["byla","jsem byla","byl"],"answers":["byla"],"explanationCs":"Ve třetí osobě není pomocné jsem.","explanationRu":"В третьем лице нет jsem.","explanationUk":"У третій особі немає jsem."}]},
-{"id":"cases","track":"advanced","title":"Předložky a pády","titleRu":"Предлоги и падежи","titleUk":"Прийменники й відмінки","textCs":"Kde? v práci, na poště. Kam? do práce, na poštu. Odkud? z práce, z pošty. Uč se tyto vazby jako celek.","textRu":"Где? v práci, na poště. Куда? do práce, na poštu. Откуда? z práce, z pošty. Запоминай предлог вместе с формой слова.","textUk":"Де? v práci, na poště. Куди? do práce, na poštu. Звідки? z práce, z pošty. Запам’ятовуй прийменник разом із формою слова.","examples":[["Jdu do školy.","Я иду в школу.","Я йду до школи."],["Jsem ve škole.","Я в школе.","Я в школі."]],"questions":[{"type":"choice","prompt":"Jsem ___ Praze.","options":["do","v","z"],"answers":["v"],"explanationCs":"Místo: v + 6. pád.","explanationRu":"Место: v + предложный падеж.","explanationUk":"Місце: v + місцевий відмінок."},{"type":"fill","prompt":"Jdu do ___. (škola)","options":[],"answers":["školy"],"explanationCs":"Do + 2. pád.","explanationRu":"Do + родительный падеж.","explanationUk":"Do + родовий відмінок."}]},
-{"id":"clitics","track":"advanced","title":"Se, si a slovosled","titleRu":"Частицы se и si","titleUk":"Частки se та si","textCs":"Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem. Učím se, dnes se učím, včera jsem se učil.","textRu":"Краткие безударные формы обычно идут после первого смыслового компонента. Например: dnes se učím, včera jsem se učil.","textUk":"Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.","examples":[["Dnes se učím česky.","Сегодня я учу чешский.","Сьогодні я вчу чеську."],["Koupil jsem si knihu.","Я купил себе книгу.","Я купив собі книжку."]],"questions":[{"type":"order","prompt":"Dnes / učím / se / česky","options":["česky","se","Dnes","učím"],"answers":["Dnes se učím česky","Dnes se česky učím"],"explanationCs":"Se následuje za dnes.","explanationRu":"Se следует после dnes.","explanationUk":"Se стоїть після dnes."},{"type":"choice","prompt":"Včera jsem ___ koupil knihu.","options":["si","se","já"],"answers":["si"],"explanationCs":"Koupit si = koupit pro sebe.","explanationRu":"Koupit si — купить себе.","explanationUk":"Koupit si — купити собі."}]},
-{"id":"aspect","track":"advanced","title":"Dokonavý a nedokonavý vid","titleRu":"Вид глагола","titleUk":"Вид дієслова","textCs":"Psát popisuje průběh, napsat dokončený výsledek. Dokonavé sloveso v přítomné formě obvykle vyjadřuje budoucnost.","textRu":"Psát описывает процесс, napsat — результат. Форма настоящего времени совершенного вида обычно указывает на будущее.","textUk":"Psát описує процес, napsat — результат. Форма теперішнього часу доконаного виду зазвичай вказує на майбутнє.","examples":[["Píšu e-mail.","Я пишу письмо.","Я пишу лист."],["Zítra napíšu e-mail.","Завтра я напишу письмо.","Завтра я напишу лист."]],"questions":[{"type":"choice","prompt":"Zítra ___ úkol. (dokončený výsledek)","options":["udělám","dělám","budu dělal"],"answers":["udělám"],"explanationCs":"Udělat zdůrazňuje výsledek.","explanationRu":"Udělat подчёркивает результат.","explanationUk":"Udělat підкреслює результат."},{"type":"choice","prompt":"Každý den ___ kávu.","options":["koupím","kupuji","koupil"],"answers":["kupuji"],"explanationCs":"Opakovaný děj: kupuji.","explanationRu":"Повторяющееся действие: kupuji.","explanationUk":"Повторювана дія: kupuji."}]},
-{"id":"conditional","track":"advanced","title":"Zdvořilé žádosti","titleRu":"Вежливые просьбы","titleUk":"Ввічливі прохання","textCs":"Podmiňovací způsob: bych, bys, by, bychom, byste, by. Mohl byste nebo Mohla byste zní zdvořile.","textRu":"Условное наклонение: bych, bys, by, bychom, byste, by. Mohl byste / Mohla byste — вежливая просьба.","textUk":"Умовний спосіб: bych, bys, by, bychom, byste, by. Mohl byste / Mohla byste — ввічливе прохання.","examples":[["Mohl byste mi pomoci?","Не могли бы вы мне помочь?","Чи могли б ви мені допомогти?"],["Chtěla bych se zeptat.","Я хотела бы спросить.","Я хотіла б запитати."]],"questions":[{"type":"fill","prompt":"Já ___ chtěl vodu.","options":[],"answers":["bych"],"explanationCs":"Já bych.","explanationRu":"Já bych.","explanationUk":"Já bych."},{"type":"choice","prompt":"Mohl ___ mi pomoci? (vy)","options":["bys","bych","byste"],"answers":["byste"],"explanationCs":"Vy byste.","explanationRu":"Vy byste.","explanationUk":"Vy byste."}]}
+  {
+    "id": "sentence",
+    "track": "beginner",
+    "title": "Stavba věty",
+    "titleRu": "Порядок слов",
+    "titleUk": "Порядок слів",
+    "textCs": "Začni neutrální větou: kdo + co dělá + kde nebo co. Podmět často vynecháváme. Slovosled se může měnit podle důrazu.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Начни с нейтральной модели: кто + что делает + где или что. Подлежащее часто опускается. Порядок слов меняется в зависимости от акцента.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Почни з нейтральної моделі: хто + що робить + де або що. Підмет часто опускаємо. Порядок слів залежить від наголосу.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Dnes pracuji doma.",
+        "Сегодня я работаю дома.",
+        "Сьогодні я працюю вдома."
+      ],
+      [
+        "Petr čte knihu.",
+        "Пётр читает книгу.",
+        "Петро читає книжку."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "prompt": "Dnes / doma / pracuji",
+        "options": [
+          "doma",
+          "pracuji",
+          "Dnes"
+        ],
+        "answers": [
+          "Dnes pracuji doma",
+          "Dnes doma pracuji"
+        ],
+        "explanationCs": "Dnes pracuji doma je neutrální pořadí.",
+        "explanationRu": "Dnes pracuji doma — нейтральный порядок.",
+        "explanationUk": "Dnes pracuji doma — нейтральний порядок."
+      },
+      {
+        "type": "fill",
+        "prompt": "Každý den ___ češtinu. (studovat)",
+        "options": [],
+        "answers": [
+          "studuji",
+          "studuju"
+        ],
+        "explanationCs": "1. osoba jednotného čísla.",
+        "explanationRu": "Форма первого лица единственного числа.",
+        "explanationUk": "Форма першої особи однини."
+      },
+      {
+        "type": "fill",
+        "prompt": "Já ___ v Brně. (bydlet)",
+        "options": [],
+        "answers": [
+          "bydlím"
+        ],
+        "explanationCs": "Správný tvar: bydlím. Začni neutrální větou: kdo + co dělá + kde nebo co.",
+        "explanationRu": "Правильная форма: bydlím. Начни с нейтральной модели: кто + что делает + где или что.",
+        "explanationUk": "Правильна форма: bydlím. Почни з нейтральної моделі: хто + що робить + де або що."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ona ___ knihu. (číst)",
+        "options": [],
+        "answers": [
+          "čte"
+        ],
+        "explanationCs": "Správný tvar: čte. Začni neutrální větou: kdo + co dělá + kde nebo co.",
+        "explanationRu": "Правильная форма: čte. Начни с нейтральной модели: кто + что делает + где или что.",
+        "explanationUk": "Правильна форма: čte. Почни з нейтральної моделі: хто + що робить + де або що."
+      },
+      {
+        "type": "fill",
+        "prompt": "My ___ česky. (mluvit)",
+        "options": [],
+        "answers": [
+          "mluvíme"
+        ],
+        "explanationCs": "Správný tvar: mluvíme. Začni neutrální větou: kdo + co dělá + kde nebo co.",
+        "explanationRu": "Правильная форма: mluvíme. Начни с нейтральной модели: кто + что делает + где или что.",
+        "explanationUk": "Правильна форма: mluvíme. Почни з нейтральної моделі: хто + що робить + де або що."
+      },
+      {
+        "type": "fill",
+        "prompt": "Petr ___ doma. (pracovat)",
+        "options": [],
+        "answers": [
+          "pracuje"
+        ],
+        "explanationCs": "Správný tvar: pracuje. Začni neutrální větou: kdo + co dělá + kde nebo co.",
+        "explanationRu": "Правильная форма: pracuje. Начни с нейтральной модели: кто + что делает + где или что.",
+        "explanationUk": "Правильна форма: pracuje. Почни з нейтральної моделі: хто + що робить + де або що."
+      },
+      {
+        "type": "fill",
+        "prompt": "Děti ___ do školy. (chodit)",
+        "options": [],
+        "answers": [
+          "chodí"
+        ],
+        "explanationCs": "Správný tvar: chodí. Začni neutrální větou: kdo + co dělá + kde nebo co.",
+        "explanationRu": "Правильная форма: chodí. Начни с нейтральной модели: кто + что делает + где или что.",
+        "explanationUk": "Правильна форма: chodí. Почни з нейтральної моделі: хто + що робить + де або що."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vy ___ dobře. (vařit)",
+        "options": [],
+        "answers": [
+          "vaříte"
+        ],
+        "explanationCs": "Správný tvar: vaříte. Začni neutrální větou: kdo + co dělá + kde nebo co.",
+        "explanationRu": "Правильная форма: vaříte. Начни с нейтральной модели: кто + что делает + где или что.",
+        "explanationUk": "Правильна форма: vaříte. Почни з нейтральної моделі: хто + що робить + де або що."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ty ___ autobus. (vidět)",
+        "options": [],
+        "answers": [
+          "vidíš"
+        ],
+        "explanationCs": "Správný tvar: vidíš. Začni neutrální větou: kdo + co dělá + kde nebo co.",
+        "explanationRu": "Правильная форма: vidíš. Начни с нейтральной модели: кто + что делает + где или что.",
+        "explanationUk": "Правильна форма: vidíš. Почни з нейтральної моделі: хто + що робить + де або що."
+      },
+      {
+        "type": "fill",
+        "prompt": "Každý večer ___ hudbu. (já, poslouchat)",
+        "options": [],
+        "answers": [
+          "poslouchám"
+        ],
+        "explanationCs": "Správný tvar: poslouchám. Začni neutrální větou: kdo + co dělá + kde nebo co.",
+        "explanationRu": "Правильная форма: poslouchám. Начни с нейтральной модели: кто + что делает + где или что.",
+        "explanationUk": "Правильна форма: poslouchám. Почни з нейтральної моделі: хто + що робить + де або що."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "byt",
+    "track": "beginner",
+    "title": "Sloveso být",
+    "titleRu": "Глагол být",
+    "titleUk": "Дієслово být",
+    "textCs": "Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. U popisu místa nebo stavu je být důležité.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. В отличие от русского, в чешском форма být обычно нужна даже в настоящем времени.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou. У чеській мові форма být зазвичай потрібна навіть у теперішньому часі.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Jsem doma.",
+        "Я дома.",
+        "Я вдома."
+      ],
+      [
+        "Jsme připraveni.",
+        "Мы готовы.",
+        "Ми готові."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "My ___ doma.",
+        "options": [
+          "jsem",
+          "jsme",
+          "jsou"
+        ],
+        "answers": [
+          "jsme"
+        ],
+        "explanationCs": "My = jsme.",
+        "explanationRu": "My требует форму jsme.",
+        "explanationUk": "My вимагає форму jsme."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ona ___ studentka.",
+        "options": [],
+        "answers": [
+          "je"
+        ],
+        "explanationCs": "Ona = je.",
+        "explanationRu": "Ona требует форму je.",
+        "explanationUk": "Ona вимагає форму je."
+      },
+      {
+        "type": "fill",
+        "prompt": "Já ___ připravený.",
+        "options": [],
+        "answers": [
+          "jsem"
+        ],
+        "explanationCs": "Správný tvar: jsem. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationRu": "Правильная форма: jsem. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationUk": "Правильна форма: jsem. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ty ___ doma.",
+        "options": [],
+        "answers": [
+          "jsi"
+        ],
+        "explanationCs": "Správný tvar: jsi. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationRu": "Правильная форма: jsi. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationUk": "Правильна форма: jsi. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou."
+      },
+      {
+        "type": "fill",
+        "prompt": "On ___ v práci.",
+        "options": [],
+        "answers": [
+          "je"
+        ],
+        "explanationCs": "Správný tvar: je. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationRu": "Правильная форма: je. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationUk": "Правильна форма: je. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vy ___ studenti.",
+        "options": [],
+        "answers": [
+          "jste"
+        ],
+        "explanationCs": "Správný tvar: jste. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationRu": "Правильная форма: jste. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationUk": "Правильна форма: jste. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou."
+      },
+      {
+        "type": "fill",
+        "prompt": "Oni ___ tady.",
+        "options": [],
+        "answers": [
+          "jsou"
+        ],
+        "explanationCs": "Správný tvar: jsou. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationRu": "Правильная форма: jsou. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationUk": "Правильна форма: jsou. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou."
+      },
+      {
+        "type": "fill",
+        "prompt": "Já ___ v Praze.",
+        "options": [],
+        "answers": [
+          "jsem"
+        ],
+        "explanationCs": "Správný tvar: jsem. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationRu": "Правильная форма: jsem. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationUk": "Правильна форма: jsem. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou."
+      },
+      {
+        "type": "fill",
+        "prompt": "My ___ ve škole.",
+        "options": [],
+        "answers": [
+          "jsme"
+        ],
+        "explanationCs": "Správný tvar: jsme. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationRu": "Правильная форма: jsme. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationUk": "Правильна форма: jsme. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou."
+      },
+      {
+        "type": "fill",
+        "prompt": "Děti ___ venku.",
+        "options": [],
+        "answers": [
+          "jsou"
+        ],
+        "explanationCs": "Správný tvar: jsou. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationRu": "Правильная форма: jsou. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou.",
+        "explanationUk": "Правильна форма: jsou. Já jsem, ty jsi, on/ona je, my jsme, vy jste, oni jsou."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "mit",
+    "track": "beginner",
+    "title": "Sloveso mít",
+    "titleRu": "Глагол mít",
+    "titleUk": "Дієслово mít",
+    "textCs": "Mám, máš, má, máme, máte, mají. Mít vyjadřuje vlastnictví i například hlad nebo čas.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Mám, máš, má, máme, máte, mají. Mít выражает обладание, а также голод или наличие времени.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Mám, máš, má, máme, máte, mají. Mít означає володіти, а також вживається з деякими станами.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Mám hlad.",
+        "Я голоден / голодна.",
+        "Я голодний / голодна."
+      ],
+      [
+        "Máš čas?",
+        "У тебя есть время?",
+        "У тебе є час?"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Oni ___ auto.",
+        "options": [
+          "má",
+          "mají",
+          "máte"
+        ],
+        "answers": [
+          "mají"
+        ],
+        "explanationCs": "Oni mají.",
+        "explanationRu": "Oni mají.",
+        "explanationUk": "Oni mají."
+      },
+      {
+        "type": "fill",
+        "prompt": "My ___ čas.",
+        "options": [],
+        "answers": [
+          "máme"
+        ],
+        "explanationCs": "My máme.",
+        "explanationRu": "My máme.",
+        "explanationUk": "My máme."
+      },
+      {
+        "type": "fill",
+        "prompt": "Já ___ hlad.",
+        "options": [],
+        "answers": [
+          "mám"
+        ],
+        "explanationCs": "Správný tvar: mám. Mám, máš, má, máme, máte, mají.",
+        "explanationRu": "Правильная форма: mám. Mám, máš, má, máme, máte, mají.",
+        "explanationUk": "Правильна форма: mám. Mám, máš, má, máme, máte, mají."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ty ___ čas.",
+        "options": [],
+        "answers": [
+          "máš"
+        ],
+        "explanationCs": "Správný tvar: máš. Mám, máš, má, máme, máte, mají.",
+        "explanationRu": "Правильная форма: máš. Mám, máš, má, máme, máte, mají.",
+        "explanationUk": "Правильна форма: máš. Mám, máš, má, máme, máte, mají."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ona ___ otázku.",
+        "options": [],
+        "answers": [
+          "má"
+        ],
+        "explanationCs": "Správný tvar: má. Mám, máš, má, máme, máte, mají.",
+        "explanationRu": "Правильная форма: má. Mám, máš, má, máme, máte, mají.",
+        "explanationUk": "Правильна форма: má. Mám, máš, má, máme, máte, mají."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vy ___ lístek.",
+        "options": [],
+        "answers": [
+          "máte"
+        ],
+        "explanationCs": "Správný tvar: máte. Mám, máš, má, máme, máte, mají.",
+        "explanationRu": "Правильная форма: máte. Mám, máš, má, máme, máte, mají.",
+        "explanationUk": "Правильна форма: máte. Mám, máš, má, máme, máte, mají."
+      },
+      {
+        "type": "fill",
+        "prompt": "Děti ___ úkol.",
+        "options": [],
+        "answers": [
+          "mají"
+        ],
+        "explanationCs": "Správný tvar: mají. Mám, máš, má, máme, máte, mají.",
+        "explanationRu": "Правильная форма: mají. Mám, máš, má, máme, máte, mají.",
+        "explanationUk": "Правильна форма: mají. Mám, máš, má, máme, máte, mají."
+      },
+      {
+        "type": "fill",
+        "prompt": "Já ___ žízeň.",
+        "options": [],
+        "answers": [
+          "mám"
+        ],
+        "explanationCs": "Správný tvar: mám. Mám, máš, má, máme, máte, mají.",
+        "explanationRu": "Правильная форма: mám. Mám, máš, má, máme, máte, mají.",
+        "explanationUk": "Правильна форма: mám. Mám, máš, má, máme, máte, mají."
+      },
+      {
+        "type": "fill",
+        "prompt": "Petr ___ telefon.",
+        "options": [],
+        "answers": [
+          "má"
+        ],
+        "explanationCs": "Správný tvar: má. Mám, máš, má, máme, máte, mají.",
+        "explanationRu": "Правильная форма: má. Mám, máš, má, máme, máte, mají.",
+        "explanationUk": "Правильна форма: má. Mám, máš, má, máme, máte, mají."
+      },
+      {
+        "type": "fill",
+        "prompt": "My ___ práci.",
+        "options": [],
+        "answers": [
+          "máme"
+        ],
+        "explanationCs": "Správný tvar: máme. Mám, máš, má, máme, máte, mají.",
+        "explanationRu": "Правильная форма: máme. Mám, máš, má, máme, máte, mají.",
+        "explanationUk": "Правильна форма: máme. Mám, máš, má, máme, máte, mají."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "past",
+    "track": "beginner",
+    "title": "Minulý čas",
+    "titleRu": "Прошедшее время",
+    "titleUk": "Минулий час",
+    "textCs": "Pro já, ty, my a vy používáme pomocné být a příčestí. Včera jsem pracoval/pracovala. Ve 3. osobě pomocné sloveso není.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Для já, ty, my, vy используются вспомогательные формы být и причастие. В третьем лице вспомогательного глагола нет.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник. У третій особі допоміжного дієслова немає.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Včera jsem pracovala.",
+        "Вчера я работала.",
+        "Учора я працювала."
+      ],
+      [
+        "Petr byl doma.",
+        "Пётр был дома.",
+        "Петро був удома."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "prompt": "Včera / jsem / doma / byla",
+        "options": [
+          "byla",
+          "doma",
+          "Včera",
+          "jsem"
+        ],
+        "answers": [
+          "Včera jsem byla doma",
+          "Včera jsem doma byla"
+        ],
+        "explanationCs": "Jsem stojí obvykle za prvním větným členem.",
+        "explanationRu": "Jsem обычно занимает вторую позицию.",
+        "explanationUk": "Jsem зазвичай стоїть на другій позиції."
+      },
+      {
+        "type": "choice",
+        "prompt": "Ona včera ___ doma.",
+        "options": [
+          "byla",
+          "jsem byla",
+          "byl"
+        ],
+        "answers": [
+          "byla"
+        ],
+        "explanationCs": "Ve třetí osobě není pomocné jsem.",
+        "explanationRu": "В третьем лице нет jsem.",
+        "explanationUk": "У третій особі немає jsem."
+      },
+      {
+        "type": "fill",
+        "prompt": "Já ___ četl knihu.",
+        "options": [],
+        "answers": [
+          "jsem"
+        ],
+        "explanationCs": "Správný tvar: jsem. Pro já, ty, my a vy používáme pomocné být a příčestí.",
+        "explanationRu": "Правильная форма: jsem. Для já, ty, my, vy используются вспомогательные формы být и причастие.",
+        "explanationUk": "Правильна форма: jsem. Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ty ___ včera pracovala.",
+        "options": [],
+        "answers": [
+          "jsi"
+        ],
+        "explanationCs": "Správný tvar: jsi. Pro já, ty, my a vy používáme pomocné být a příčestí.",
+        "explanationRu": "Правильная форма: jsi. Для já, ty, my, vy используются вспомогательные формы být и причастие.",
+        "explanationUk": "Правильна форма: jsi. Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник."
+      },
+      {
+        "type": "fill",
+        "prompt": "My ___ byli doma.",
+        "options": [],
+        "answers": [
+          "jsme"
+        ],
+        "explanationCs": "Správný tvar: jsme. Pro já, ty, my a vy používáme pomocné být a příčestí.",
+        "explanationRu": "Правильная форма: jsme. Для já, ty, my, vy используются вспомогательные формы být и причастие.",
+        "explanationUk": "Правильна форма: jsme. Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vy ___ čekali.",
+        "options": [],
+        "answers": [
+          "jste"
+        ],
+        "explanationCs": "Správný tvar: jste. Pro já, ty, my a vy používáme pomocné být a příčestí.",
+        "explanationRu": "Правильная форма: jste. Для já, ty, my, vy используются вспомогательные формы být и причастие.",
+        "explanationUk": "Правильна форма: jste. Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ona včera ___. (vařit)",
+        "options": [],
+        "answers": [
+          "vařila"
+        ],
+        "explanationCs": "Správný tvar: vařila. Pro já, ty, my a vy používáme pomocné být a příčestí.",
+        "explanationRu": "Правильная форма: vařila. Для já, ty, my, vy используются вспомогательные формы být и причастие.",
+        "explanationUk": "Правильна форма: vařila. Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник."
+      },
+      {
+        "type": "fill",
+        "prompt": "Petr včera ___. (studovat)",
+        "options": [],
+        "answers": [
+          "studoval"
+        ],
+        "explanationCs": "Správný tvar: studoval. Pro já, ty, my a vy používáme pomocné být a příčestí.",
+        "explanationRu": "Правильная форма: studoval. Для já, ty, my, vy используются вспомогательные формы být и причастие.",
+        "explanationUk": "Правильна форма: studoval. Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник."
+      },
+      {
+        "type": "fill",
+        "prompt": "Děti včera ___. (běhat)",
+        "options": [],
+        "answers": [
+          "běhaly"
+        ],
+        "explanationCs": "Správný tvar: běhaly. Pro já, ty, my a vy používáme pomocné být a příčestí.",
+        "explanationRu": "Правильная форма: běhaly. Для já, ty, my, vy используются вспомогательные формы být и причастие.",
+        "explanationUk": "Правильна форма: běhaly. Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник."
+      },
+      {
+        "type": "fill",
+        "prompt": "Já jsem včera ___. (číst, žena)",
+        "options": [],
+        "answers": [
+          "četla"
+        ],
+        "explanationCs": "Správný tvar: četla. Pro já, ty, my a vy používáme pomocné být a příčestí.",
+        "explanationRu": "Правильная форма: četla. Для já, ty, my, vy используются вспомогательные формы být и причастие.",
+        "explanationUk": "Правильна форма: četla. Для já, ty, my, vy вживаємо допоміжні форми být та дієприкметник."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "cases",
+    "track": "advanced",
+    "title": "Předložky a pády",
+    "titleRu": "Предлоги и падежи",
+    "titleUk": "Прийменники й відмінки",
+    "textCs": "Kde? v práci, na poště. Kam? do práce, na poštu. Odkud? z práce, z pošty. Uč se tyto vazby jako celek.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Где? v práci, na poště. Куда? do práce, na poštu. Откуда? z práce, z pošty. Запоминай предлог вместе с формой слова.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Де? v práci, na poště. Куди? do práce, na poštu. Звідки? z práce, z pošty. Запам’ятовуй прийменник разом із формою слова.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Jdu do školy.",
+        "Я иду в школу.",
+        "Я йду до школи."
+      ],
+      [
+        "Jsem ve škole.",
+        "Я в школе.",
+        "Я в школі."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Jsem ___ Praze.",
+        "options": [
+          "do",
+          "v",
+          "z"
+        ],
+        "answers": [
+          "v"
+        ],
+        "explanationCs": "Místo: v + 6. pád.",
+        "explanationRu": "Место: v + предложный падеж.",
+        "explanationUk": "Місце: v + місцевий відмінок."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jdu do ___. (škola)",
+        "options": [],
+        "answers": [
+          "školy"
+        ],
+        "explanationCs": "Do + 2. pád.",
+        "explanationRu": "Do + родительный падеж.",
+        "explanationUk": "Do + родовий відмінок."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jdu z ___. (práce)",
+        "options": [],
+        "answers": [
+          "práce"
+        ],
+        "explanationCs": "Správný tvar: práce. Kde? v práci, na poště.",
+        "explanationRu": "Правильная форма: práce. Где? v práci, na poště.",
+        "explanationUk": "Правильна форма: práce. Де? v práci, na poště."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jsem na ___. (pošta)",
+        "options": [],
+        "answers": [
+          "poště"
+        ],
+        "explanationCs": "Správný tvar: poště. Kde? v práci, na poště.",
+        "explanationRu": "Правильная форма: poště. Где? v práci, na poště.",
+        "explanationUk": "Правильна форма: poště. Де? v práci, na poště."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jdu na ___. (pošta)",
+        "options": [],
+        "answers": [
+          "poštu"
+        ],
+        "explanationCs": "Správný tvar: poštu. Kde? v práci, na poště.",
+        "explanationRu": "Правильная форма: poštu. Где? v práci, na poště.",
+        "explanationUk": "Правильна форма: poštu. Де? v práci, na poště."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vracím se z ___. (škola)",
+        "options": [],
+        "answers": [
+          "školy"
+        ],
+        "explanationCs": "Správný tvar: školy. Kde? v práci, na poště.",
+        "explanationRu": "Правильная форма: školy. Где? v práci, na poště.",
+        "explanationUk": "Правильна форма: školy. Де? v práci, na poště."
+      },
+      {
+        "type": "fill",
+        "prompt": "Bydlím v ___. (Brno)",
+        "options": [],
+        "answers": [
+          "Brně"
+        ],
+        "explanationCs": "Správný tvar: Brně. Kde? v práci, na poště.",
+        "explanationRu": "Правильная форма: Brně. Где? v práci, na poště.",
+        "explanationUk": "Правильна форма: Brně. Де? v práci, na poště."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jedu do ___. (Praha)",
+        "options": [],
+        "answers": [
+          "Prahy"
+        ],
+        "explanationCs": "Správný tvar: Prahy. Kde? v práci, na poště.",
+        "explanationRu": "Правильная форма: Prahy. Где? v práci, na poště.",
+        "explanationUk": "Правильна форма: Prahy. Де? v práci, na poště."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jsem u ___. (lékař)",
+        "options": [],
+        "answers": [
+          "lékaře"
+        ],
+        "explanationCs": "Správný tvar: lékaře. Kde? v práci, na poště.",
+        "explanationRu": "Правильная форма: lékaře. Где? v práci, na poště.",
+        "explanationUk": "Правильна форма: lékaře. Де? v práci, na poště."
+      },
+      {
+        "type": "fill",
+        "prompt": "Mluvím o ___. (film)",
+        "options": [],
+        "answers": [
+          "filmu"
+        ],
+        "explanationCs": "Správný tvar: filmu. Kde? v práci, na poště.",
+        "explanationRu": "Правильная форма: filmu. Где? v práci, na poště.",
+        "explanationUk": "Правильна форма: filmu. Де? v práci, na poště."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "clitics",
+    "track": "advanced",
+    "title": "Se, si a slovosled",
+    "titleRu": "Частицы se и si",
+    "titleUk": "Частки se та si",
+    "textCs": "Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem. Učím se, dnes se učím, včera jsem se učil.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Краткие безударные формы обычно идут после первого смыслового компонента. Например: dnes se učím, včera jsem se učil.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Dnes se učím česky.",
+        "Сегодня я учу чешский.",
+        "Сьогодні я вчу чеську."
+      ],
+      [
+        "Koupil jsem si knihu.",
+        "Я купил себе книгу.",
+        "Я купив собі книжку."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "order",
+        "prompt": "Dnes / učím / se / česky",
+        "options": [
+          "česky",
+          "se",
+          "Dnes",
+          "učím"
+        ],
+        "answers": [
+          "Dnes se učím česky",
+          "Dnes se česky učím"
+        ],
+        "explanationCs": "Se následuje za dnes.",
+        "explanationRu": "Se следует после dnes.",
+        "explanationUk": "Se стоїть після dnes."
+      },
+      {
+        "type": "choice",
+        "prompt": "Včera jsem ___ koupil knihu.",
+        "options": [
+          "si",
+          "se",
+          "já"
+        ],
+        "answers": [
+          "si"
+        ],
+        "explanationCs": "Koupit si = koupit pro sebe.",
+        "explanationRu": "Koupit si — купить себе.",
+        "explanationUk": "Koupit si — купити собі."
+      },
+      {
+        "type": "fill",
+        "prompt": "Dnes ___ učím. (se/si)",
+        "options": [],
+        "answers": [
+          "se"
+        ],
+        "explanationCs": "Správný tvar: se. Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem.",
+        "explanationRu": "Правильная форма: se. Краткие безударные формы обычно идут после первого смыслового компонента.",
+        "explanationUk": "Правильна форма: se. Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ráno ___ čistím zuby. (se/si)",
+        "options": [],
+        "answers": [
+          "si"
+        ],
+        "explanationCs": "Správný tvar: si. Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem.",
+        "explanationRu": "Правильная форма: si. Краткие безударные формы обычно идут после первого смыслового компонента.",
+        "explanationUk": "Правильна форма: si. Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Včera jsem ___ smál. (se/si)",
+        "options": [],
+        "answers": [
+          "se"
+        ],
+        "explanationCs": "Správný tvar: se. Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem.",
+        "explanationRu": "Правильная форма: se. Краткие безударные формы обычно идут после первого смыслового компонента.",
+        "explanationUk": "Правильна форма: se. Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Koupím ___ čaj. (se/si)",
+        "options": [],
+        "answers": [
+          "si"
+        ],
+        "explanationCs": "Správný tvar: si. Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem.",
+        "explanationRu": "Правильная форма: si. Краткие безударные формы обычно идут после первого смыслового компонента.",
+        "explanationUk": "Правильна форма: si. Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Těším ___ na výlet. (se/si)",
+        "options": [],
+        "answers": [
+          "se"
+        ],
+        "explanationCs": "Správný tvar: se. Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem.",
+        "explanationRu": "Правильная форма: se. Краткие безударные формы обычно идут после первого смыслового компонента.",
+        "explanationUk": "Правильна форма: se. Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Petr ___ obul boty. (se/si)",
+        "options": [],
+        "answers": [
+          "si"
+        ],
+        "explanationCs": "Správný tvar: si. Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem.",
+        "explanationRu": "Правильная форма: si. Краткие безударные формы обычно идут после первого смыслового компонента.",
+        "explanationUk": "Правильна форма: si. Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Děti ___ hrají. (se/si)",
+        "options": [],
+        "answers": [
+          "si"
+        ],
+        "explanationCs": "Správný tvar: si. Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem.",
+        "explanationRu": "Правильная форма: si. Краткие безударные формы обычно идут после первого смыслового компонента.",
+        "explanationUk": "Правильна форма: si. Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Musím ___ odpočinout. (se/si)",
+        "options": [],
+        "answers": [
+          "si"
+        ],
+        "explanationCs": "Správný tvar: si. Krátké nepřízvučné tvary obvykle následují za prvním větným úsekem.",
+        "explanationRu": "Правильная форма: si. Краткие безударные формы обычно идут после первого смыслового компонента.",
+        "explanationUk": "Правильна форма: si. Короткі ненаголошені форми зазвичай стоять після першого смислового компонента: dnes se učím, včera jsem se učil.."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "aspect",
+    "track": "advanced",
+    "title": "Dokonavý a nedokonavý vid",
+    "titleRu": "Вид глагола",
+    "titleUk": "Вид дієслова",
+    "textCs": "Psát popisuje průběh, napsat dokončený výsledek. Dokonavé sloveso v přítomné formě obvykle vyjadřuje budoucnost.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Psát описывает процесс, napsat — результат. Форма настоящего времени совершенного вида обычно указывает на будущее.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Psát описує процес, napsat — результат. Форма теперішнього часу доконаного виду зазвичай вказує на майбутнє.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Píšu e-mail.",
+        "Я пишу письмо.",
+        "Я пишу лист."
+      ],
+      [
+        "Zítra napíšu e-mail.",
+        "Завтра я напишу письмо.",
+        "Завтра я напишу лист."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "prompt": "Zítra ___ úkol. (dokončený výsledek)",
+        "options": [
+          "udělám",
+          "dělám",
+          "budu dělal"
+        ],
+        "answers": [
+          "udělám"
+        ],
+        "explanationCs": "Udělat zdůrazňuje výsledek.",
+        "explanationRu": "Udělat подчёркивает результат.",
+        "explanationUk": "Udělat підкреслює результат."
+      },
+      {
+        "type": "choice",
+        "prompt": "Každý den ___ kávu.",
+        "options": [
+          "koupím",
+          "kupuji",
+          "koupil"
+        ],
+        "answers": [
+          "kupuji"
+        ],
+        "explanationCs": "Opakovaný děj: kupuji.",
+        "explanationRu": "Повторяющееся действие: kupuji.",
+        "explanationUk": "Повторювана дія: kupuji."
+      },
+      {
+        "type": "fill",
+        "prompt": "Už jsem úkol ___. (udělat)",
+        "options": [],
+        "answers": [
+          "udělal",
+          "udělala"
+        ],
+        "explanationCs": "Správný tvar: udělal / udělala. Psát popisuje průběh, napsat dokončený výsledek.",
+        "explanationRu": "Правильная форма: udělal / udělala. Psát описывает процесс, napsat — результат.",
+        "explanationUk": "Правильна форма: udělal / udělala. Psát описує процес, napsat — результат."
+      },
+      {
+        "type": "fill",
+        "prompt": "Každý den ___ dopisy. (psát, já)",
+        "options": [],
+        "answers": [
+          "píšu",
+          "píši"
+        ],
+        "explanationCs": "Správný tvar: píšu / píši. Psát popisuje průběh, napsat dokončený výsledek.",
+        "explanationRu": "Правильная форма: píšu / píši. Psát описывает процесс, napsat — результат.",
+        "explanationUk": "Правильна форма: píšu / píši. Psát описує процес, napsat — результат."
+      },
+      {
+        "type": "fill",
+        "prompt": "Zítra ___ knihu do konce. (dočíst, já)",
+        "options": [],
+        "answers": [
+          "dočtu"
+        ],
+        "explanationCs": "Správný tvar: dočtu. Psát popisuje průběh, napsat dokončený výsledek.",
+        "explanationRu": "Правильная форма: dočtu. Psát описывает процесс, napsat — результат.",
+        "explanationUk": "Правильна форма: dočtu. Psát описує процес, napsat — результат."
+      },
+      {
+        "type": "fill",
+        "prompt": "Právě ___ oběd. (vařit, já)",
+        "options": [],
+        "answers": [
+          "vařím"
+        ],
+        "explanationCs": "Správný tvar: vařím. Psát popisuje průběh, napsat dokončený výsledek.",
+        "explanationRu": "Правильная форма: vařím. Psát описывает процесс, napsat — результат.",
+        "explanationUk": "Правильна форма: vařím. Psát описує процес, napsat — результат."
+      },
+      {
+        "type": "fill",
+        "prompt": "Zítra ___ dveře. (opravit, já)",
+        "options": [],
+        "answers": [
+          "opravím"
+        ],
+        "explanationCs": "Správný tvar: opravím. Psát popisuje průběh, napsat dokončený výsledek.",
+        "explanationRu": "Правильная форма: opravím. Psát описывает процесс, napsat — результат.",
+        "explanationUk": "Правильна форма: opravím. Psát описує процес, napsat — результат."
+      },
+      {
+        "type": "fill",
+        "prompt": "Každé ráno ___ čaj. (pít, já)",
+        "options": [],
+        "answers": [
+          "piju",
+          "piji"
+        ],
+        "explanationCs": "Správný tvar: piju / piji. Psát popisuje průběh, napsat dokončený výsledek.",
+        "explanationRu": "Правильная форма: piju / piji. Psát описывает процесс, napsat — результат.",
+        "explanationUk": "Правильна форма: piju / piji. Psát описує процес, napsat — результат."
+      },
+      {
+        "type": "fill",
+        "prompt": "Už jsem dopis ___. (napsat)",
+        "options": [],
+        "answers": [
+          "napsal",
+          "napsala"
+        ],
+        "explanationCs": "Správný tvar: napsal / napsala. Psát popisuje průběh, napsat dokončený výsledek.",
+        "explanationRu": "Правильная форма: napsal / napsala. Psát описывает процесс, napsat — результат.",
+        "explanationUk": "Правильна форма: napsal / napsala. Psát описує процес, napsat — результат."
+      },
+      {
+        "type": "fill",
+        "prompt": "Teď ___ dopis. (psát, já)",
+        "options": [],
+        "answers": [
+          "píšu",
+          "píši"
+        ],
+        "explanationCs": "Správný tvar: píšu / píši. Psát popisuje průběh, napsat dokončený výsledek.",
+        "explanationRu": "Правильная форма: píšu / píši. Psát описывает процесс, napsat — результат.",
+        "explanationUk": "Правильна форма: píšu / píši. Psát описує процес, napsat — результат."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "conditional",
+    "track": "advanced",
+    "title": "Zdvořilé žádosti",
+    "titleRu": "Вежливые просьбы",
+    "titleUk": "Ввічливі прохання",
+    "textCs": "Podmiňovací způsob: bych, bys, by, bychom, byste, by. Mohl byste nebo Mohla byste zní zdvořile.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Условное наклонение: bych, bys, by, bychom, byste, by. Mohl byste / Mohla byste — вежливая просьба.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Умовний спосіб: bych, bys, by, bychom, byste, by. Mohl byste / Mohla byste — ввічливе прохання.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Mohl byste mi pomoci?",
+        "Не могли бы вы мне помочь?",
+        "Чи могли б ви мені допомогти?"
+      ],
+      [
+        "Chtěla bych se zeptat.",
+        "Я хотела бы спросить.",
+        "Я хотіла б запитати."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Já ___ chtěl vodu.",
+        "options": [],
+        "answers": [
+          "bych"
+        ],
+        "explanationCs": "Já bych.",
+        "explanationRu": "Já bych.",
+        "explanationUk": "Já bych."
+      },
+      {
+        "type": "choice",
+        "prompt": "Mohl ___ mi pomoci? (vy)",
+        "options": [
+          "bys",
+          "bych",
+          "byste"
+        ],
+        "answers": [
+          "byste"
+        ],
+        "explanationCs": "Vy byste.",
+        "explanationRu": "Vy byste.",
+        "explanationUk": "Vy byste."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ty ___ mohl přijít.",
+        "options": [],
+        "answers": [
+          "bys"
+        ],
+        "explanationCs": "Správný tvar: bys. Podmiňovací způsob: bych, bys, by, bychom, byste, by.",
+        "explanationRu": "Правильная форма: bys. Условное наклонение: bych, bys, by, bychom, byste, by.",
+        "explanationUk": "Правильна форма: bys. Умовний спосіб: bych, bys, by, bychom, byste, by."
+      },
+      {
+        "type": "fill",
+        "prompt": "My ___ chtěli pomoci.",
+        "options": [],
+        "answers": [
+          "bychom"
+        ],
+        "explanationCs": "Správný tvar: bychom. Podmiňovací způsob: bych, bys, by, bychom, byste, by.",
+        "explanationRu": "Правильная форма: bychom. Условное наклонение: bych, bys, by, bychom, byste, by.",
+        "explanationUk": "Правильна форма: bychom. Умовний спосіб: bych, bys, by, bychom, byste, by."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ona ___ ráda přišla.",
+        "options": [],
+        "answers": [
+          "by"
+        ],
+        "explanationCs": "Správný tvar: by. Podmiňovací způsob: bych, bys, by, bychom, byste, by.",
+        "explanationRu": "Правильная форма: by. Условное наклонение: bych, bys, by, bychom, byste, by.",
+        "explanationUk": "Правильна форма: by. Умовний спосіб: bych, bys, by, bychom, byste, by."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vy ___ mohli počkat.",
+        "options": [],
+        "answers": [
+          "byste"
+        ],
+        "explanationCs": "Správný tvar: byste. Podmiňovací způsob: bych, bys, by, bychom, byste, by.",
+        "explanationRu": "Правильная форма: byste. Условное наклонение: bych, bys, by, bychom, byste, by.",
+        "explanationUk": "Правильна форма: byste. Умовний спосіб: bych, bys, by, bychom, byste, by."
+      },
+      {
+        "type": "fill",
+        "prompt": "Oni ___ chtěli odejít.",
+        "options": [],
+        "answers": [
+          "by"
+        ],
+        "explanationCs": "Správný tvar: by. Podmiňovací způsob: bych, bys, by, bychom, byste, by.",
+        "explanationRu": "Правильная форма: by. Условное наклонение: bych, bys, by, bychom, byste, by.",
+        "explanationUk": "Правильна форма: by. Умовний спосіб: bych, bys, by, bychom, byste, by."
+      },
+      {
+        "type": "fill",
+        "prompt": "Já ___ rád zaplatil.",
+        "options": [],
+        "answers": [
+          "bych"
+        ],
+        "explanationCs": "Správný tvar: bych. Podmiňovací způsob: bych, bys, by, bychom, byste, by.",
+        "explanationRu": "Правильная форма: bych. Условное наклонение: bych, bys, by, bychom, byste, by.",
+        "explanationUk": "Правильна форма: bych. Умовний спосіб: bych, bys, by, bychom, byste, by."
+      },
+      {
+        "type": "fill",
+        "prompt": "My ___ se chtěli zeptat.",
+        "options": [],
+        "answers": [
+          "bychom"
+        ],
+        "explanationCs": "Správný tvar: bychom. Podmiňovací způsob: bych, bys, by, bychom, byste, by.",
+        "explanationRu": "Правильная форма: bychom. Условное наклонение: bych, bys, by, bychom, byste, by.",
+        "explanationUk": "Правильна форма: bychom. Умовний спосіб: bych, bys, by, bychom, byste, by."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ty ___ mi pomohl?",
+        "options": [],
+        "answers": [
+          "bys"
+        ],
+        "explanationCs": "Správný tvar: bys. Podmiňovací způsob: bych, bys, by, bychom, byste, by.",
+        "explanationRu": "Правильная форма: bys. Условное наклонение: bych, bys, by, bychom, byste, by.",
+        "explanationUk": "Правильна форма: bys. Умовний спосіб: bych, bys, by, bychom, byste, by."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "pronouns",
+    "track": "beginner",
+    "title": "Osobní zájmena",
+    "titleRu": "Личные местоимения",
+    "titleUk": "Особові займенники",
+    "textCs": "Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení. On, ona, ono mají rod.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение. On, ona, ono различаются по роду.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання. On, ona, ono відрізняються за родом.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Já jsem student.",
+        "Я студент.",
+        "Я студент."
+      ],
+      [
+        "Vy jste učitelka.",
+        "Вы учительница.",
+        "Ви вчителька."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "___ jsem doma. (я / я)",
+        "options": [],
+        "answers": [
+          "Já"
+        ],
+        "explanationCs": "Správný tvar: Já. Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení.",
+        "explanationRu": "Правильная форма: Já. Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение.",
+        "explanationUk": "Правильна форма: Já. Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ jsi tady. (ты / ти)",
+        "options": [],
+        "answers": [
+          "Ty"
+        ],
+        "explanationCs": "Správný tvar: Ty. Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení.",
+        "explanationRu": "Правильная форма: Ty. Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение.",
+        "explanationUk": "Правильна форма: Ty. Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ je studentka. (она / вона)",
+        "options": [],
+        "answers": [
+          "Ona"
+        ],
+        "explanationCs": "Správný tvar: Ona. Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení.",
+        "explanationRu": "Правильная форма: Ona. Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение.",
+        "explanationUk": "Правильна форма: Ona. Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ je student. (он / він)",
+        "options": [],
+        "answers": [
+          "On"
+        ],
+        "explanationCs": "Správný tvar: On. Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení.",
+        "explanationRu": "Правильная форма: On. Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение.",
+        "explanationUk": "Правильна форма: On. Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ jsme spolu. (мы / ми)",
+        "options": [],
+        "answers": [
+          "My"
+        ],
+        "explanationCs": "Správný tvar: My. Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení.",
+        "explanationRu": "Правильная форма: My. Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение.",
+        "explanationUk": "Правильна форма: My. Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ jste připraveni. (вы / ви)",
+        "options": [],
+        "answers": [
+          "Vy"
+        ],
+        "explanationCs": "Správný tvar: Vy. Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení.",
+        "explanationRu": "Правильная форма: Vy. Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение.",
+        "explanationUk": "Правильна форма: Vy. Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ jsou kamarádi. (они / вони, мужчины / чоловіки)",
+        "options": [],
+        "answers": [
+          "Oni"
+        ],
+        "explanationCs": "Správný tvar: Oni. Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení.",
+        "explanationRu": "Правильная форма: Oni. Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение.",
+        "explanationUk": "Правильна форма: Oni. Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ je malé. (оно / воно)",
+        "options": [],
+        "answers": [
+          "Ono"
+        ],
+        "explanationCs": "Správný tvar: Ono. Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení.",
+        "explanationRu": "Правильная форма: Ono. Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение.",
+        "explanationUk": "Правильна форма: Ono. Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ jsou kamarádky. (они / вони, ženy / жінки)",
+        "options": [],
+        "answers": [
+          "Ony"
+        ],
+        "explanationCs": "Správný tvar: Ony. Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení.",
+        "explanationRu": "Правильная форма: Ony. Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение.",
+        "explanationUk": "Правильна форма: Ony. Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання."
+      },
+      {
+        "type": "fill",
+        "prompt": "___ jste pan Novák? (zdvořile / вежливо / ввічливо)",
+        "options": [],
+        "answers": [
+          "Vy"
+        ],
+        "explanationCs": "Správný tvar: Vy. Já je mluvčí, ty je jedna oslovená osoba, vy je více osob nebo zdvořilé oslovení.",
+        "explanationRu": "Правильная форма: Vy. Já — говорящий, ty — один собеседник, vy — несколько людей или вежливое обращение.",
+        "explanationUk": "Правильна форма: Vy. Já — мовець, ty — один співрозмовник, vy — кілька людей або ввічливе звертання."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "negation",
+    "track": "beginner",
+    "title": "Zápor",
+    "titleRu": "Отрицание",
+    "titleUk": "Заперечення",
+    "textCs": "Před sloveso přidáváme ne-: nevím, nemám. U být je výjimka ve třetí osobě jednotného čísla: není.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "К глаголу добавляем ne-: nevím, nemám. Исключение у být в третьем лице: není.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "До дієслова додаємо ne-: nevím, nemám. Виняток у být у третій особі: není.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Nevím.",
+        "Я не знаю.",
+        "Я не знаю."
+      ],
+      [
+        "Není doma.",
+        "Его/её нет дома.",
+        "Його/її немає вдома."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Já ___ čas. (mít, zápor)",
+        "options": [],
+        "answers": [
+          "nemám"
+        ],
+        "explanationCs": "Správný tvar: nemám. Před sloveso přidáváme ne-: nevím, nemám.",
+        "explanationRu": "Правильная форма: nemám. К глаголу добавляем ne-: nevím, nemám.",
+        "explanationUk": "Правильна форма: nemám. До дієслова додаємо ne-: nevím, nemám."
+      },
+      {
+        "type": "fill",
+        "prompt": "On ___ doma. (být, zápor)",
+        "options": [],
+        "answers": [
+          "není"
+        ],
+        "explanationCs": "Správný tvar: není. Před sloveso přidáváme ne-: nevím, nemám.",
+        "explanationRu": "Правильная форма: není. К глаголу добавляем ne-: nevím, nemám.",
+        "explanationUk": "Правильна форма: není. До дієслова додаємо ne-: nevím, nemám."
+      },
+      {
+        "type": "fill",
+        "prompt": "My ___ otázku. (mít, zápor)",
+        "options": [],
+        "answers": [
+          "nemáme"
+        ],
+        "explanationCs": "Správný tvar: nemáme. Před sloveso přidáváme ne-: nevím, nemám.",
+        "explanationRu": "Правильная форма: nemáme. К глаголу добавляем ne-: nevím, nemám.",
+        "explanationUk": "Правильна форма: nemáme. До дієслова додаємо ne-: nevím, nemám."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ty ___ odpověď. (vědět, zápor)",
+        "options": [],
+        "answers": [
+          "nevíš"
+        ],
+        "explanationCs": "Správný tvar: nevíš. Před sloveso přidáváme ne-: nevím, nemám.",
+        "explanationRu": "Правильная форма: nevíš. К глаголу добавляем ne-: nevím, nemám.",
+        "explanationUk": "Правильна форма: nevíš. До дієслова додаємо ne-: nevím, nemám."
+      },
+      {
+        "type": "fill",
+        "prompt": "Já ___ česky. (mluvit, zápor)",
+        "options": [],
+        "answers": [
+          "nemluvím"
+        ],
+        "explanationCs": "Správný tvar: nemluvím. Před sloveso přidáváme ne-: nevím, nemám.",
+        "explanationRu": "Правильная форма: nemluvím. К глаголу добавляем ne-: nevím, nemám.",
+        "explanationUk": "Правильна форма: nemluvím. До дієслова додаємо ne-: nevím, nemám."
+      },
+      {
+        "type": "fill",
+        "prompt": "Oni ___ tady. (být, zápor)",
+        "options": [],
+        "answers": [
+          "nejsou"
+        ],
+        "explanationCs": "Správný tvar: nejsou. Před sloveso přidáváme ne-: nevím, nemám.",
+        "explanationRu": "Правильная форма: nejsou. К глаголу добавляем ne-: nevím, nemám.",
+        "explanationUk": "Правильна форма: nejsou. До дієслова додаємо ne-: nevím, nemám."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vy ___ kávu. (pít, zápor)",
+        "options": [],
+        "answers": [
+          "nepijete"
+        ],
+        "explanationCs": "Správný tvar: nepijete. Před sloveso přidáváme ne-: nevím, nemám.",
+        "explanationRu": "Правильная форма: nepijete. К глаголу добавляем ne-: nevím, nemám.",
+        "explanationUk": "Правильна форма: nepijete. До дієслова додаємо ne-: nevím, nemám."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ona ___ dnes. (pracovat, zápor)",
+        "options": [],
+        "answers": [
+          "nepracuje"
+        ],
+        "explanationCs": "Správný tvar: nepracuje. Před sloveso přidáváme ne-: nevím, nemám.",
+        "explanationRu": "Правильная форма: nepracuje. К глаголу добавляем ne-: nevím, nemám.",
+        "explanationUk": "Правильна форма: nepracuje. До дієслова додаємо ne-: nevím, nemám."
+      },
+      {
+        "type": "fill",
+        "prompt": "Já ___ student. (být, zápor)",
+        "options": [],
+        "answers": [
+          "nejsem"
+        ],
+        "explanationCs": "Správný tvar: nejsem. Před sloveso přidáváme ne-: nevím, nemám.",
+        "explanationRu": "Правильная форма: nejsem. К глаголу добавляем ne-: nevím, nemám.",
+        "explanationUk": "Правильна форма: nejsem. До дієслова додаємо ne-: nevím, nemám."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ty ___ hlad. (mít, zápor)",
+        "options": [],
+        "answers": [
+          "nemáš"
+        ],
+        "explanationCs": "Správný tvar: nemáš. Před sloveso přidáváme ne-: nevím, nemám.",
+        "explanationRu": "Правильная форма: nemáš. К глаголу добавляем ne-: nevím, nemám.",
+        "explanationUk": "Правильна форма: nemáš. До дієслова додаємо ne-: nevím, nemám."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "future",
+    "track": "beginner",
+    "title": "Budoucí čas",
+    "titleRu": "Будущее время",
+    "titleUk": "Майбутній час",
+    "textCs": "Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Zítra budu pracovat.",
+        "Завтра я буду работать.",
+        "Завтра я буду працювати."
+      ],
+      [
+        "Budeme čekat.",
+        "Мы будем ждать.",
+        "Ми будемо чекати."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Já ___ číst.",
+        "options": [],
+        "answers": [
+          "budu"
+        ],
+        "explanationCs": "Správný tvar: budu. Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv..",
+        "explanationRu": "Правильная форма: budu. Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив..",
+        "explanationUk": "Правильна форма: budu. Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ty ___ studovat.",
+        "options": [],
+        "answers": [
+          "budeš"
+        ],
+        "explanationCs": "Správný tvar: budeš. Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv..",
+        "explanationRu": "Правильная форма: budeš. Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив..",
+        "explanationUk": "Правильна форма: budeš. Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ona ___ vařit.",
+        "options": [],
+        "answers": [
+          "bude"
+        ],
+        "explanationCs": "Správný tvar: bude. Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv..",
+        "explanationRu": "Правильная форма: bude. Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив..",
+        "explanationUk": "Правильна форма: bude. Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.."
+      },
+      {
+        "type": "fill",
+        "prompt": "My ___ čekat.",
+        "options": [],
+        "answers": [
+          "budeme"
+        ],
+        "explanationCs": "Správný tvar: budeme. Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv..",
+        "explanationRu": "Правильная форма: budeme. Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив..",
+        "explanationUk": "Правильна форма: budeme. Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vy ___ mluvit.",
+        "options": [],
+        "answers": [
+          "budete"
+        ],
+        "explanationCs": "Správný tvar: budete. Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv..",
+        "explanationRu": "Правильная форма: budete. Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив..",
+        "explanationUk": "Правильна форма: budete. Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Oni ___ pracovat.",
+        "options": [],
+        "answers": [
+          "budou"
+        ],
+        "explanationCs": "Správný tvar: budou. Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv..",
+        "explanationRu": "Правильная форма: budou. Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив..",
+        "explanationUk": "Правильна форма: budou. Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Zítra já ___ doma.",
+        "options": [],
+        "answers": [
+          "budu"
+        ],
+        "explanationCs": "Správný tvar: budu. Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv..",
+        "explanationRu": "Правильная форма: budu. Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив..",
+        "explanationUk": "Правильна форма: budu. Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Děti ___ běhat.",
+        "options": [],
+        "answers": [
+          "budou"
+        ],
+        "explanationCs": "Správný tvar: budou. Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv..",
+        "explanationRu": "Правильная форма: budou. Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив..",
+        "explanationUk": "Правильна форма: budou. Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Petr ___ psát.",
+        "options": [],
+        "answers": [
+          "bude"
+        ],
+        "explanationCs": "Správný tvar: bude. Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv..",
+        "explanationRu": "Правильная форма: bude. Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив..",
+        "explanationUk": "Правильна форма: bude. Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.."
+      },
+      {
+        "type": "fill",
+        "prompt": "My ___ cestovat.",
+        "options": [],
+        "answers": [
+          "budeme"
+        ],
+        "explanationCs": "Správný tvar: budeme. Budoucnost nedokonavých sloves tvoříme budu, budeš, bude, budeme, budete, budou + infinitiv..",
+        "explanationRu": "Правильная форма: budeme. Будущее несовершенных глаголов: budu, budeš, bude, budeme, budete, budou + инфинитив..",
+        "explanationUk": "Правильна форма: budeme. Майбутній час недоконаних дієслів: budu, budeš, bude, budeme, budete, budou + інфінітив.."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "modal",
+    "track": "beginner",
+    "title": "Umět, muset, chtít",
+    "titleRu": "Уметь, должен, хотеть",
+    "titleUk": "Уміти, мусити, хотіти",
+    "textCs": "Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Chci mluvit česky.",
+        "Я хочу говорить по-чешски.",
+        "Я хочу говорити чеською."
+      ],
+      [
+        "Musím jít.",
+        "Мне нужно идти.",
+        "Мені треба йти."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Já ___ číst. (umět)",
+        "options": [],
+        "answers": [
+          "umím"
+        ],
+        "explanationCs": "Správný tvar: umím. Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit..",
+        "explanationRu": "Правильная форма: umím. После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit..",
+        "explanationUk": "Правильна форма: umím. Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ty ___ jít. (muset)",
+        "options": [],
+        "answers": [
+          "musíš"
+        ],
+        "explanationCs": "Správný tvar: musíš. Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit..",
+        "explanationRu": "Правильная форма: musíš. После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit..",
+        "explanationUk": "Правильна форма: musíš. Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ona ___ kávu. (chtít)",
+        "options": [],
+        "answers": [
+          "chce"
+        ],
+        "explanationCs": "Správný tvar: chce. Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit..",
+        "explanationRu": "Правильная форма: chce. После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit..",
+        "explanationUk": "Правильна форма: chce. Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.."
+      },
+      {
+        "type": "fill",
+        "prompt": "My ___ pomoci. (chtít)",
+        "options": [],
+        "answers": [
+          "chceme"
+        ],
+        "explanationCs": "Správný tvar: chceme. Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit..",
+        "explanationRu": "Правильная форма: chceme. После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit..",
+        "explanationUk": "Правильна форма: chceme. Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vy ___ počkat. (muset)",
+        "options": [],
+        "answers": [
+          "musíte"
+        ],
+        "explanationCs": "Správný tvar: musíte. Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit..",
+        "explanationRu": "Правильная форма: musíte. После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit..",
+        "explanationUk": "Правильна форма: musíte. Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Oni ___ plavat. (umět)",
+        "options": [],
+        "answers": [
+          "umějí",
+          "umí"
+        ],
+        "explanationCs": "Správný tvar: umějí / umí. Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit..",
+        "explanationRu": "Правильная форма: umějí / umí. После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit..",
+        "explanationUk": "Правильна форма: umějí / umí. Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Chci ___. (mluvit)",
+        "options": [],
+        "answers": [
+          "mluvit"
+        ],
+        "explanationCs": "Správný tvar: mluvit. Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit..",
+        "explanationRu": "Правильная форма: mluvit. После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit..",
+        "explanationUk": "Правильна форма: mluvit. Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Musím ___. (pracovat)",
+        "options": [],
+        "answers": [
+          "pracovat"
+        ],
+        "explanationCs": "Správný tvar: pracovat. Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit..",
+        "explanationRu": "Правильная форма: pracovat. После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit..",
+        "explanationUk": "Правильна форма: pracovat. Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ty ___ vařit. (umět)",
+        "options": [],
+        "answers": [
+          "umíš"
+        ],
+        "explanationCs": "Správný tvar: umíš. Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit..",
+        "explanationRu": "Правильная форма: umíš. После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit..",
+        "explanationUk": "Правильна форма: umíš. Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Já ___ odejít. (muset)",
+        "options": [],
+        "answers": [
+          "musím"
+        ],
+        "explanationCs": "Správný tvar: musím. Po modálním slovese následuje infinitiv: umím číst, musím jít, chci mluvit..",
+        "explanationRu": "Правильная форма: musím. После модального глагола ставим инфинитив: umím číst, musím jít, chci mluvit..",
+        "explanationUk": "Правильна форма: musím. Після модального дієслова ставимо інфінітив: umím číst, musím jít, chci mluvit.."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "accusative",
+    "track": "beginner",
+    "title": "Čtvrtý pád",
+    "titleRu": "Винительный падеж",
+    "titleUk": "Знахідний відмінок",
+    "textCs": "Po slovesech vidět, mít, kupovat často stojí čtvrtý pád. Ženské -a přechází často na -u.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "После vidět, mít, kupovat часто используется винительный падеж. Женское окончание -a часто меняется на -u.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Після vidět, mít, kupovat часто вживається знахідний. Жіноче закінчення -a часто змінюється на -u.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Mám knihu.",
+        "У меня есть книга.",
+        "У мене є книжка."
+      ],
+      [
+        "Vidím Petru.",
+        "Я вижу Петру.",
+        "Я бачу Петру."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Mám ___. (kniha)",
+        "options": [],
+        "answers": [
+          "knihu"
+        ],
+        "explanationCs": "Správný tvar: knihu. Po slovesech vidět, mít, kupovat často stojí čtvrtý pád.",
+        "explanationRu": "Правильная форма: knihu. После vidět, mít, kupovat часто используется винительный падеж.",
+        "explanationUk": "Правильна форма: knihu. Після vidět, mít, kupovat часто вживається знахідний."
+      },
+      {
+        "type": "fill",
+        "prompt": "Mám ___. (otázka)",
+        "options": [],
+        "answers": [
+          "otázku"
+        ],
+        "explanationCs": "Správný tvar: otázku. Po slovesech vidět, mít, kupovat často stojí čtvrtý pád.",
+        "explanationRu": "Правильная форма: otázku. После vidět, mít, kupovat часто используется винительный падеж.",
+        "explanationUk": "Правильна форма: otázku. Після vidět, mít, kupovat часто вживається знахідний."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vidím ___. (Petra)",
+        "options": [],
+        "answers": [
+          "Petru"
+        ],
+        "explanationCs": "Správný tvar: Petru. Po slovesech vidět, mít, kupovat často stojí čtvrtý pád.",
+        "explanationRu": "Правильная форма: Petru. После vidět, mít, kupovat часто используется винительный падеж.",
+        "explanationUk": "Правильна форма: Petru. Після vidět, mít, kupovat часто вживається знахідний."
+      },
+      {
+        "type": "fill",
+        "prompt": "Kupuji ___. (káva)",
+        "options": [],
+        "answers": [
+          "kávu"
+        ],
+        "explanationCs": "Správný tvar: kávu. Po slovesech vidět, mít, kupovat často stojí čtvrtý pád.",
+        "explanationRu": "Правильная форма: kávu. После vidět, mít, kupovat часто используется винительный падеж.",
+        "explanationUk": "Правильна форма: kávu. Після vidět, mít, kupovat часто вживається знахідний."
+      },
+      {
+        "type": "fill",
+        "prompt": "Čtu ___. (noviny)",
+        "options": [],
+        "answers": [
+          "noviny"
+        ],
+        "explanationCs": "Správný tvar: noviny. Po slovesech vidět, mít, kupovat často stojí čtvrtý pád.",
+        "explanationRu": "Правильная форма: noviny. После vidět, mít, kupovat часто используется винительный падеж.",
+        "explanationUk": "Правильна форма: noviny. Після vidět, mít, kupovat часто вживається знахідний."
+      },
+      {
+        "type": "fill",
+        "prompt": "Hledám ___. (práce)",
+        "options": [],
+        "answers": [
+          "práci"
+        ],
+        "explanationCs": "Správný tvar: práci. Po slovesech vidět, mít, kupovat často stojí čtvrtý pád.",
+        "explanationRu": "Правильная форма: práci. После vidět, mít, kupovat часто используется винительный падеж.",
+        "explanationUk": "Правильна форма: práci. Після vidět, mít, kupovat часто вживається знахідний."
+      },
+      {
+        "type": "fill",
+        "prompt": "Mám ___. (auto)",
+        "options": [],
+        "answers": [
+          "auto"
+        ],
+        "explanationCs": "Správný tvar: auto. Po slovesech vidět, mít, kupovat často stojí čtvrtý pád.",
+        "explanationRu": "Правильная форма: auto. После vidět, mít, kupovat часто используется винительный падеж.",
+        "explanationUk": "Правильна форма: auto. Після vidět, mít, kupovat часто вживається знахідний."
+      },
+      {
+        "type": "fill",
+        "prompt": "Vidím ___. (student)",
+        "options": [],
+        "answers": [
+          "studenta"
+        ],
+        "explanationCs": "Správný tvar: studenta. Po slovesech vidět, mít, kupovat často stojí čtvrtý pád.",
+        "explanationRu": "Правильная форма: studenta. После vidět, mít, kupovat часто используется винительный падеж.",
+        "explanationUk": "Правильна форма: studenta. Після vidět, mít, kupovat часто вживається знахідний."
+      },
+      {
+        "type": "fill",
+        "prompt": "Kupuji ___. (chléb)",
+        "options": [],
+        "answers": [
+          "chléb"
+        ],
+        "explanationCs": "Správný tvar: chléb. Po slovesech vidět, mít, kupovat často stojí čtvrtý pád.",
+        "explanationRu": "Правильная форма: chléb. После vidět, mít, kupovat часто используется винительный падеж.",
+        "explanationUk": "Правильна форма: chléb. Після vidět, mít, kupovat часто вживається знахідний."
+      },
+      {
+        "type": "fill",
+        "prompt": "Píšu ___. (zpráva)",
+        "options": [],
+        "answers": [
+          "zprávu"
+        ],
+        "explanationCs": "Správný tvar: zprávu. Po slovesech vidět, mít, kupovat často stojí čtvrtý pád.",
+        "explanationRu": "Правильная форма: zprávu. После vidět, mít, kupovat часто используется винительный падеж.",
+        "explanationUk": "Правильна форма: zprávu. Після vidět, mít, kupovat часто вживається знахідний."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "dative",
+    "track": "advanced",
+    "title": "Třetí pád",
+    "titleRu": "Дательный падеж",
+    "titleUk": "Давальний відмінок",
+    "textCs": "Komu? Čemu? Pomáhám kamarádovi, píšu sestře. Krátká zájmena mi, ti, mu stojí obvykle na druhé pozici.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Кому? Чему? Pomáhám kamarádovi, píšu sestře. Краткие местоимения mi, ti, mu обычно занимают вторую позицию.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Кому? Чому? Pomáhám kamarádovi, píšu sestře. Короткі займенники mi, ti, mu зазвичай на другій позиції.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Pomáhám sestře.",
+        "Я помогаю сестре.",
+        "Я допомагаю сестрі."
+      ],
+      [
+        "Napiš mi.",
+        "Напиши мне.",
+        "Напиши мені."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Pomáhám ___. (sestra)",
+        "options": [],
+        "answers": [
+          "sestře"
+        ],
+        "explanationCs": "Správný tvar: sestře. Komu? Čemu? Pomáhám kamarádovi, píšu sestře.",
+        "explanationRu": "Правильная форма: sestře. Кому? Чему? Pomáhám kamarádovi, píšu sestře.",
+        "explanationUk": "Правильна форма: sestře. Кому? Чому? Pomáhám kamarádovi, píšu sestře."
+      },
+      {
+        "type": "fill",
+        "prompt": "Píšu ___. (maminka)",
+        "options": [],
+        "answers": [
+          "mamince"
+        ],
+        "explanationCs": "Správný tvar: mamince. Komu? Čemu? Pomáhám kamarádovi, píšu sestře.",
+        "explanationRu": "Правильная форма: mamince. Кому? Чему? Pomáhám kamarádovi, píšu sestře.",
+        "explanationUk": "Правильна форма: mamince. Кому? Чому? Pomáhám kamarádovi, píšu sestře."
+      },
+      {
+        "type": "fill",
+        "prompt": "Volám ___. (Petr)",
+        "options": [],
+        "answers": [
+          "Petrovi",
+          "Petru"
+        ],
+        "explanationCs": "Správný tvar: Petrovi / Petru. Komu? Čemu? Pomáhám kamarádovi, píšu sestře.",
+        "explanationRu": "Правильная форма: Petrovi / Petru. Кому? Чему? Pomáhám kamarádovi, píšu sestře.",
+        "explanationUk": "Правильна форма: Petrovi / Petru. Кому? Чому? Pomáhám kamarádovi, píšu sestře."
+      },
+      {
+        "type": "fill",
+        "prompt": "Dám dárek ___. (kamarádka)",
+        "options": [],
+        "answers": [
+          "kamarádce"
+        ],
+        "explanationCs": "Správný tvar: kamarádce. Komu? Čemu? Pomáhám kamarádovi, píšu sestře.",
+        "explanationRu": "Правильная форма: kamarádce. Кому? Чему? Pomáhám kamarádovi, píšu sestře.",
+        "explanationUk": "Правильна форма: kamarádce. Кому? Чому? Pomáhám kamarádovi, píšu sestře."
+      },
+      {
+        "type": "fill",
+        "prompt": "Řekni ___ pravdu. (já)",
+        "options": [],
+        "answers": [
+          "mi"
+        ],
+        "explanationCs": "Správný tvar: mi. Komu? Čemu? Pomáhám kamarádovi, píšu sestře.",
+        "explanationRu": "Правильная форма: mi. Кому? Чему? Pomáhám kamarádovi, píšu sestře.",
+        "explanationUk": "Правильна форма: mi. Кому? Чому? Pomáhám kamarádovi, píšu sestře."
+      },
+      {
+        "type": "fill",
+        "prompt": "Dám ___ knihu. (ty)",
+        "options": [],
+        "answers": [
+          "ti"
+        ],
+        "explanationCs": "Správný tvar: ti. Komu? Čemu? Pomáhám kamarádovi, píšu sestře.",
+        "explanationRu": "Правильная форма: ti. Кому? Чему? Pomáhám kamarádovi, píšu sestře.",
+        "explanationUk": "Правильна форма: ti. Кому? Чому? Pomáhám kamarádovi, píšu sestře."
+      },
+      {
+        "type": "fill",
+        "prompt": "Pomáhám ___. (děti)",
+        "options": [],
+        "answers": [
+          "dětem"
+        ],
+        "explanationCs": "Správný tvar: dětem. Komu? Čemu? Pomáhám kamarádovi, píšu sestře.",
+        "explanationRu": "Правильная форма: dětem. Кому? Чему? Pomáhám kamarádovi, píšu sestře.",
+        "explanationUk": "Правильна форма: dětem. Кому? Чому? Pomáhám kamarádovi, píšu sestře."
+      },
+      {
+        "type": "fill",
+        "prompt": "Věřím ___. (ona)",
+        "options": [],
+        "answers": [
+          "jí"
+        ],
+        "explanationCs": "Správný tvar: jí. Komu? Čemu? Pomáhám kamarádovi, píšu sestře.",
+        "explanationRu": "Правильная форма: jí. Кому? Чему? Pomáhám kamarádovi, píšu sestře.",
+        "explanationUk": "Правильна форма: jí. Кому? Чому? Pomáhám kamarádovi, píšu sestře."
+      },
+      {
+        "type": "fill",
+        "prompt": "Děkuji ___. (vy)",
+        "options": [],
+        "answers": [
+          "vám"
+        ],
+        "explanationCs": "Správný tvar: vám. Komu? Čemu? Pomáhám kamarádovi, píšu sestře.",
+        "explanationRu": "Правильная форма: vám. Кому? Чему? Pomáhám kamarádovi, píšu sestře.",
+        "explanationUk": "Правильна форма: vám. Кому? Чому? Pomáhám kamarádovi, píšu sestře."
+      },
+      {
+        "type": "fill",
+        "prompt": "Patří to ___. (my)",
+        "options": [],
+        "answers": [
+          "nám"
+        ],
+        "explanationCs": "Správný tvar: nám. Komu? Čemu? Pomáhám kamarádovi, píšu sestře.",
+        "explanationRu": "Правильная форма: nám. Кому? Чему? Pomáhám kamarádovi, píšu sestře.",
+        "explanationUk": "Правильна форма: nám. Кому? Чому? Pomáhám kamarádovi, píšu sestře."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "instrumental",
+    "track": "advanced",
+    "title": "Sedmý pád",
+    "titleRu": "Творительный падеж",
+    "titleUk": "Орудний відмінок",
+    "textCs": "S kým? S čím? S kamarádem, s kolegyní. Bez předložky označuje také prostředek: jedu vlakem.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "С кем? С чем? S kamarádem, s kolegyní. Без предлога также обозначает способ: jedu vlakem.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "З ким? З чим? S kamarádem, s kolegyní. Без прийменника також позначає засіб: jedu vlakem.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Jedu vlakem.",
+        "Я еду поездом.",
+        "Я їду потягом."
+      ],
+      [
+        "Mluvím s kolegyní.",
+        "Я говорю с коллегой.",
+        "Я говорю з колегою."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Jedu ___. (vlak)",
+        "options": [],
+        "answers": [
+          "vlakem"
+        ],
+        "explanationCs": "Správný tvar: vlakem. S kým? S čím? S kamarádem, s kolegyní.",
+        "explanationRu": "Правильная форма: vlakem. С кем? С чем? S kamarádem, s kolegyní.",
+        "explanationUk": "Правильна форма: vlakem. З ким? З чим? S kamarádem, s kolegyní."
+      },
+      {
+        "type": "fill",
+        "prompt": "Píšu ___. (tužka)",
+        "options": [],
+        "answers": [
+          "tužkou"
+        ],
+        "explanationCs": "Správný tvar: tužkou. S kým? S čím? S kamarádem, s kolegyní.",
+        "explanationRu": "Правильная форма: tužkou. С кем? С чем? S kamarádem, s kolegyní.",
+        "explanationUk": "Правильна форма: tužkou. З ким? З чим? S kamarádem, s kolegyní."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jdu s ___. (kamarád)",
+        "options": [],
+        "answers": [
+          "kamarádem"
+        ],
+        "explanationCs": "Správný tvar: kamarádem. S kým? S čím? S kamarádem, s kolegyní.",
+        "explanationRu": "Правильная форма: kamarádem. С кем? С чем? S kamarádem, s kolegyní.",
+        "explanationUk": "Правильна форма: kamarádem. З ким? З чим? S kamarádem, s kolegyní."
+      },
+      {
+        "type": "fill",
+        "prompt": "Mluvím s ___. (sestra)",
+        "options": [],
+        "answers": [
+          "sestrou"
+        ],
+        "explanationCs": "Správný tvar: sestrou. S kým? S čím? S kamarádem, s kolegyní.",
+        "explanationRu": "Правильная форма: sestrou. С кем? С чем? S kamarádem, s kolegyní.",
+        "explanationUk": "Правильна форма: sestrou. З ким? З чим? S kamarádem, s kolegyní."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jedu ___. (auto)",
+        "options": [],
+        "answers": [
+          "autem"
+        ],
+        "explanationCs": "Správný tvar: autem. S kým? S čím? S kamarádem, s kolegyní.",
+        "explanationRu": "Правильная форма: autem. С кем? С чем? S kamarádem, s kolegyní.",
+        "explanationUk": "Правильна форма: autem. З ким? З чим? S kamarádem, s kolegyní."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jdu s ___. (děti)",
+        "options": [],
+        "answers": [
+          "dětmi"
+        ],
+        "explanationCs": "Správný tvar: dětmi. S kým? S čím? S kamarádem, s kolegyní.",
+        "explanationRu": "Правильная форма: dětmi. С кем? С чем? S kamarádem, s kolegyní.",
+        "explanationUk": "Правильна форма: dětmi. З ким? З чим? S kamarádem, s kolegyní."
+      },
+      {
+        "type": "fill",
+        "prompt": "Píšu ___. (pero)",
+        "options": [],
+        "answers": [
+          "perem"
+        ],
+        "explanationCs": "Správný tvar: perem. S kým? S čím? S kamarádem, s kolegyní.",
+        "explanationRu": "Правильная форма: perem. С кем? С чем? S kamarádem, s kolegyní.",
+        "explanationUk": "Правильна форма: perem. З ким? З чим? S kamarádem, s kolegyní."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jsem s ___. (ty)",
+        "options": [],
+        "answers": [
+          "tebou"
+        ],
+        "explanationCs": "Správný tvar: tebou. S kým? S čím? S kamarádem, s kolegyní.",
+        "explanationRu": "Правильная форма: tebou. С кем? С чем? S kamarádem, s kolegyní.",
+        "explanationUk": "Правильна форма: tebou. З ким? З чим? S kamarádem, s kolegyní."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jdu s ___. (ona)",
+        "options": [],
+        "answers": [
+          "ní"
+        ],
+        "explanationCs": "Správný tvar: ní. S kým? S čím? S kamarádem, s kolegyní.",
+        "explanationRu": "Правильная форма: ní. С кем? С чем? S kamarádem, s kolegyní.",
+        "explanationUk": "Правильна форма: ní. З ким? З чим? S kamarádem, s kolegyní."
+      },
+      {
+        "type": "fill",
+        "prompt": "Jedu ___. (autobus)",
+        "options": [],
+        "answers": [
+          "autobusem"
+        ],
+        "explanationCs": "Správný tvar: autobusem. S kým? S čím? S kamarádem, s kolegyní.",
+        "explanationRu": "Правильная форма: autobusem. С кем? С чем? S kamarádem, s kolegyní.",
+        "explanationUk": "Правильна форма: autobusem. З ким? З чим? S kamarádem, s kolegyní."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "comparative",
+    "track": "advanced",
+    "title": "Stupňování",
+    "titleRu": "Степени сравнения",
+    "titleUk": "Ступені порівняння",
+    "textCs": "Druhý stupeň porovnává: větší než, levnější než. Třetí stupeň tvoří předpona nej-. Některé tvary jsou nepravidelné.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Сравнительная степень: větší než, levnější než. Превосходная: приставка nej-. Есть неправильные формы.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Вищий ступінь: větší než, levnější než. Найвищий: префікс nej-. Є неправильні форми.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Tento byt je větší.",
+        "Эта квартира больше.",
+        "Ця квартира більша."
+      ],
+      [
+        "To je nejlepší řešení.",
+        "Это лучшее решение.",
+        "Це найкраще рішення."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Dnes je ___. (teplý, 2. stupeň)",
+        "options": [],
+        "answers": [
+          "tepleji"
+        ],
+        "explanationCs": "Správný tvar: tepleji. Druhý stupeň porovnává: větší než, levnější než.",
+        "explanationRu": "Правильная форма: tepleji. Сравнительная степень: větší než, levnější než.",
+        "explanationUk": "Правильна форма: tepleji. Вищий ступінь: větší než, levnější než."
+      },
+      {
+        "type": "fill",
+        "prompt": "Tento byt je ___. (velký, 2.)",
+        "options": [],
+        "answers": [
+          "větší"
+        ],
+        "explanationCs": "Správný tvar: větší. Druhý stupeň porovnává: větší než, levnější než.",
+        "explanationRu": "Правильная форма: větší. Сравнительная степень: větší než, levnější než.",
+        "explanationUk": "Правильна форма: větší. Вищий ступінь: větší než, levnější než."
+      },
+      {
+        "type": "fill",
+        "prompt": "Tento plán je ___. (dobrý, 2.)",
+        "options": [],
+        "answers": [
+          "lepší"
+        ],
+        "explanationCs": "Správný tvar: lepší. Druhý stupeň porovnává: větší než, levnější než.",
+        "explanationRu": "Правильная форма: lepší. Сравнительная степень: větší než, levnější než.",
+        "explanationUk": "Правильна форма: lepší. Вищий ступінь: větší než, levnější než."
+      },
+      {
+        "type": "fill",
+        "prompt": "Tato cena je ___. (nízká, 2.)",
+        "options": [],
+        "answers": [
+          "nižší"
+        ],
+        "explanationCs": "Správný tvar: nižší. Druhý stupeň porovnává: větší než, levnější než.",
+        "explanationRu": "Правильная форма: nižší. Сравнительная степень: větší než, levnější než.",
+        "explanationUk": "Правильна форма: nižší. Вищий ступінь: větší než, levnější než."
+      },
+      {
+        "type": "fill",
+        "prompt": "Toto je ___ plán. (dobrý, 3.)",
+        "options": [],
+        "answers": [
+          "nejlepší"
+        ],
+        "explanationCs": "Správný tvar: nejlepší. Druhý stupeň porovnává: větší než, levnější než.",
+        "explanationRu": "Правильная форма: nejlepší. Сравнительная степень: větší než, levnější než.",
+        "explanationUk": "Правильна форма: nejlepší. Вищий ступінь: větší než, levnější než."
+      },
+      {
+        "type": "fill",
+        "prompt": "Autobus je ___. (levný, 2.)",
+        "options": [],
+        "answers": [
+          "levnější"
+        ],
+        "explanationCs": "Správný tvar: levnější. Druhý stupeň porovnává: větší než, levnější než.",
+        "explanationRu": "Правильная форма: levnější. Сравнительная степень: větší než, levnější než.",
+        "explanationUk": "Правильна форма: levnější. Вищий ступінь: větší než, levnější než."
+      },
+      {
+        "type": "fill",
+        "prompt": "Tento úkol je ___. (těžký, 2.)",
+        "options": [],
+        "answers": [
+          "těžší"
+        ],
+        "explanationCs": "Správný tvar: těžší. Druhý stupeň porovnává: větší než, levnější než.",
+        "explanationRu": "Правильная форма: těžší. Сравнительная степень: větší než, levnější než.",
+        "explanationUk": "Правильна форма: těžší. Вищий ступінь: větší než, levnější než."
+      },
+      {
+        "type": "fill",
+        "prompt": "To je ___ pokoj. (malý, 3.)",
+        "options": [],
+        "answers": [
+          "nejmenší"
+        ],
+        "explanationCs": "Správný tvar: nejmenší. Druhý stupeň porovnává: větší než, levnější než.",
+        "explanationRu": "Правильная форма: nejmenší. Сравнительная степень: větší než, levnější než.",
+        "explanationUk": "Правильна форма: nejmenší. Вищий ступінь: větší než, levnější než."
+      },
+      {
+        "type": "fill",
+        "prompt": "Tento vlak je ___. (rychlý, 2.)",
+        "options": [],
+        "answers": [
+          "rychlejší"
+        ],
+        "explanationCs": "Správný tvar: rychlejší. Druhý stupeň porovnává: větší než, levnější než.",
+        "explanationRu": "Правильная форма: rychlejší. Сравнительная степень: větší než, levnější než.",
+        "explanationUk": "Правильна форма: rychlejší. Вищий ступінь: větší než, levnější než."
+      },
+      {
+        "type": "fill",
+        "prompt": "Toto je ___ možnost. (špatná, 3.)",
+        "options": [],
+        "answers": [
+          "nejhorší"
+        ],
+        "explanationCs": "Správný tvar: nejhorší. Druhý stupeň porovnává: větší než, levnější než.",
+        "explanationRu": "Правильная форма: nejhorší. Сравнительная степень: větší než, levnější než.",
+        "explanationUk": "Правильна форма: nejhorší. Вищий ступінь: větší než, levnější než."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "connectors",
+    "track": "advanced",
+    "title": "Spojky a souvětí",
+    "titleRu": "Союзы и сложные предложения",
+    "titleUk": "Сполучники та складні речення",
+    "textCs": "Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel. Před vedlejší větou píšeme čárku.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Protože — причина, ale — противопоставление, když — время или условие, aby — цель. Перед придаточным ставим запятую.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Protože — причина, ale — протиставлення, když — час або умова, aby — мета. Перед підрядним ставимо кому.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Zůstanu doma, protože prší.",
+        "Останусь дома, потому что идёт дождь.",
+        "Залишуся вдома, бо йде дощ."
+      ],
+      [
+        "Učím se, abych rozuměl.",
+        "Я учусь, чтобы понимать.",
+        "Я вчуся, щоб розуміти."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Zůstanu doma, ___ prší. (důvod)",
+        "options": [],
+        "answers": [
+          "protože"
+        ],
+        "explanationCs": "Správný tvar: protože. Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel.",
+        "explanationRu": "Правильная форма: protože. Protože — причина, ale — противопоставление, když — время или условие, aby — цель.",
+        "explanationUk": "Правильна форма: protože. Protože — причина, ale — протиставлення, když — час або умова, aby — мета."
+      },
+      {
+        "type": "fill",
+        "prompt": "Chci jít ven, ___ prší. (protiklad)",
+        "options": [],
+        "answers": [
+          "ale"
+        ],
+        "explanationCs": "Správný tvar: ale. Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel.",
+        "explanationRu": "Правильная форма: ale. Protože — причина, ale — противопоставление, když — время или условие, aby — цель.",
+        "explanationUk": "Правильна форма: ale. Protože — причина, ale — протиставлення, když — час або умова, aby — мета."
+      },
+      {
+        "type": "fill",
+        "prompt": "Zavolám, ___ přijdu. (čas)",
+        "options": [],
+        "answers": [
+          "až",
+          "když"
+        ],
+        "explanationCs": "Správný tvar: až / když. Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel.",
+        "explanationRu": "Правильная форма: až / když. Protože — причина, ale — противопоставление, když — время или условие, aby — цель.",
+        "explanationUk": "Правильна форма: až / když. Protože — причина, ale — протиставлення, když — час або умова, aby — мета."
+      },
+      {
+        "type": "fill",
+        "prompt": "Nevím, ___ je doma. (zda)",
+        "options": [],
+        "answers": [
+          "jestli",
+          "zda"
+        ],
+        "explanationCs": "Správný tvar: jestli / zda. Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel.",
+        "explanationRu": "Правильная форма: jestli / zda. Protože — причина, ale — противопоставление, když — время или условие, aby — цель.",
+        "explanationUk": "Правильна форма: jestli / zda. Protože — причина, ale — протиставлення, když — час або умова, aby — мета."
+      },
+      {
+        "type": "fill",
+        "prompt": "Myslím, ___ přijde. (obsah)",
+        "options": [],
+        "answers": [
+          "že"
+        ],
+        "explanationCs": "Správný tvar: že. Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel.",
+        "explanationRu": "Правильная форма: že. Protože — причина, ale — противопоставление, když — время или условие, aby — цель.",
+        "explanationUk": "Правильна форма: že. Protože — причина, ale — протиставлення, když — час або умова, aby — мета."
+      },
+      {
+        "type": "fill",
+        "prompt": "Přijdu, ___ budu mít čas. (podmínka)",
+        "options": [],
+        "answers": [
+          "pokud",
+          "jestli",
+          "když"
+        ],
+        "explanationCs": "Správný tvar: pokud / jestli / když. Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel.",
+        "explanationRu": "Правильная форма: pokud / jestli / když. Protože — причина, ale — противопоставление, když — время или условие, aby — цель.",
+        "explanationUk": "Правильна форма: pokud / jestli / když. Protože — причина, ale — протиставлення, když — час або умова, aby — мета."
+      },
+      {
+        "type": "fill",
+        "prompt": "Učím se, ___ rozuměl. (účel, já)",
+        "options": [],
+        "answers": [
+          "abych"
+        ],
+        "explanationCs": "Správný tvar: abych. Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel.",
+        "explanationRu": "Правильная форма: abych. Protože — причина, ale — противопоставление, když — время или условие, aby — цель.",
+        "explanationUk": "Правильна форма: abych. Protože — причина, ale — протиставлення, když — час або умова, aby — мета."
+      },
+      {
+        "type": "fill",
+        "prompt": "Čtu ___ píšu. (spojení)",
+        "options": [],
+        "answers": [
+          "a"
+        ],
+        "explanationCs": "Správný tvar: a. Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel.",
+        "explanationRu": "Правильная форма: a. Protože — причина, ale — противопоставление, když — время или условие, aby — цель.",
+        "explanationUk": "Правильна форма: a. Protože — причина, ale — протиставлення, když — час або умова, aby — мета."
+      },
+      {
+        "type": "fill",
+        "prompt": "Mám hlad, ___ vařím. (důsledek)",
+        "options": [],
+        "answers": [
+          "proto"
+        ],
+        "explanationCs": "Správný tvar: proto. Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel.",
+        "explanationRu": "Правильная форма: proto. Protože — причина, ale — противопоставление, když — время или условие, aby — цель.",
+        "explanationUk": "Правильна форма: proto. Protože — причина, ale — протиставлення, když — час або умова, aby — мета."
+      },
+      {
+        "type": "fill",
+        "prompt": "Nevím, ___ bydlí. (místo)",
+        "options": [],
+        "answers": [
+          "kde"
+        ],
+        "explanationCs": "Správný tvar: kde. Protože uvádí důvod, ale vyjadřuje protiklad, když čas nebo podmínku, aby účel.",
+        "explanationRu": "Правильная форма: kde. Protože — причина, ale — противопоставление, když — время или условие, aby — цель.",
+        "explanationUk": "Правильна форма: kde. Protože — причина, ale — протиставлення, když — час або умова, aby — мета."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "relative",
+    "track": "advanced",
+    "title": "Vztažná zájmena",
+    "titleRu": "Относительные местоимения",
+    "titleUk": "Відносні займенники",
+    "textCs": "Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě.\n\nPři mluvení se neboj chyb. Přečti příklady nahlas, změň osobu nebo situaci a vytvoř dvě vlastní věty.",
+    "textRu": "Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном.\n\nПрочитай примеры вслух. Измени лицо или ситуацию, составь две собственные фразы. Ошибки — нормальная часть обучения.",
+    "textUk": "Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.\n\nПрочитай приклади вголос. Зміни особу або ситуацію, склади два власні речення. Помилки — нормальна частина навчання.",
+    "examples": [
+      [
+        "Kniha, kterou čtu, je zajímavá.",
+        "Книга, которую я читаю, интересная.",
+        "Книжка, яку я читаю, цікава."
+      ],
+      [
+        "Muž, který mluví, je učitel.",
+        "Мужчина, который говорит, учитель.",
+        "Чоловік, який говорить, учитель."
+      ]
+    ],
+    "questions": [
+      {
+        "type": "fill",
+        "prompt": "Muž, ___ mluví, je učitel.",
+        "options": [],
+        "answers": [
+          "který"
+        ],
+        "explanationCs": "Správný tvar: který. Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě..",
+        "explanationRu": "Правильная форма: který. Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном..",
+        "explanationUk": "Правильна форма: který. Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Žena, ___ čte, je učitelka.",
+        "options": [],
+        "answers": [
+          "která"
+        ],
+        "explanationCs": "Správný tvar: která. Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě..",
+        "explanationRu": "Правильная форма: která. Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном..",
+        "explanationUk": "Правильна форма: která. Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Dítě, ___ spí, je malé.",
+        "options": [],
+        "answers": [
+          "které"
+        ],
+        "explanationCs": "Správný tvar: které. Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě..",
+        "explanationRu": "Правильная форма: které. Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном..",
+        "explanationUk": "Правильна форма: které. Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Kniha, ___ čtu, je nová.",
+        "options": [],
+        "answers": [
+          "kterou"
+        ],
+        "explanationCs": "Správný tvar: kterou. Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě..",
+        "explanationRu": "Правильная форма: kterou. Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном..",
+        "explanationUk": "Правильна форма: kterou. Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Muž, ___ vidím, je Petr.",
+        "options": [],
+        "answers": [
+          "kterého"
+        ],
+        "explanationCs": "Správný tvar: kterého. Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě..",
+        "explanationRu": "Правильная форма: kterého. Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном..",
+        "explanationUk": "Правильна форма: kterého. Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Město, ___ znám, je Brno.",
+        "options": [],
+        "answers": [
+          "které"
+        ],
+        "explanationCs": "Správný tvar: které. Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě..",
+        "explanationRu": "Правильная форма: které. Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном..",
+        "explanationUk": "Правильна форма: které. Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Lidé, ___ čekají, jsou tady.",
+        "options": [],
+        "answers": [
+          "kteří"
+        ],
+        "explanationCs": "Správný tvar: kteří. Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě..",
+        "explanationRu": "Правильная форма: kteří. Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном..",
+        "explanationUk": "Правильна форма: kteří. Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Ženy, ___ čekají, jsou tady.",
+        "options": [],
+        "answers": [
+          "které"
+        ],
+        "explanationCs": "Správný tvar: které. Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě..",
+        "explanationRu": "Правильная форма: které. Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном..",
+        "explanationUk": "Правильна форма: které. Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Dům, ___ vidím, je nový.",
+        "options": [],
+        "answers": [
+          "který"
+        ],
+        "explanationCs": "Správný tvar: který. Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě..",
+        "explanationRu": "Правильная форма: který. Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном..",
+        "explanationUk": "Правильна форма: který. Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.."
+      },
+      {
+        "type": "fill",
+        "prompt": "Kamarád, se ___ mluvím, je tady.",
+        "options": [],
+        "answers": [
+          "kterým"
+        ],
+        "explanationCs": "Správný tvar: kterým. Který se shoduje v rodě a čísle se slovem, k němuž odkazuje; pád určuje jeho role ve vedlejší větě..",
+        "explanationRu": "Правильная форма: kterým. Který согласуется в роде и числе с определяемым словом; падеж зависит от роли в придаточном..",
+        "explanationUk": "Правильна форма: kterým. Který узгоджується в роді й числі з означуваним словом; відмінок залежить від ролі в підрядному.."
+      }
+    ],
+    "published": true
+  }
 ]

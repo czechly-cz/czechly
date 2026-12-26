@@ -50,6 +50,16 @@ AI: frontend má režim lokální výuky a backend POST /ai/ask s rolí a omezen
 - node --check apps/web/public/app.js
 Workflow CI navíc zkouší migrace v PostgreSQL, role, registraci, CRUD a testy v Chromium. Workflow Pages se spouští ručně. Výsledek lokálních kontrol je v TEST-REPORT.md.
 
+## Czechly 2.1 – GitHub Pages + Supabase
+Veřejná verze je nasazená z kořene main (Pages branch deployment). Statické soubory v apps/web/public a kořeni repozitáře musí být synchronizované. Supabase projekt v EU: xpvwhxebkznkfanfzjpw. Schéma: supabase/schema.sql (aplikováno v projektu). Veřejný publishable klíč je v cloud.js, není to tajný klíč. Všechny role jsou oddělené pomocí RLS; nikdy nepřidávej service_role klíč do webu.
 
-## Stávající GitHub Pages
-Hlavní větev obsahuje také kopii statického náhledu přímo v kořeni (`index.html`, `app.js`, `style.css`, `lessons.json`, `logo.webp`). Při publikování z main / (root) se tedy web zobrazí bez změny zdroje nasazení. Změny v `apps/web/public` je nutné synchronizovat do kořene, nebo lze přepnout na připravený workflow Pages. Původní složka `czechly-faze1` je zachována jako archiv.
+18 lekcí, 180 úloh, 4 PDF sešity (72 stran celkem), simulace 4 dialogů, XP a dva odznaky. Výsledky jsou neformální sebeprocvičování, ne ověřená zkouška, odpovědi jsou veřejné. Cíl 100 lekcí zůstává další etapou.
+
+### Admin onboarding (pozvánka)
+1. Supabase Dashboard > Authentication > Users > Invite user (projektový e-mail czechly.cz@gmail.com). Nejprve nastav Site URL a redirect URL na https://czechly-cz.github.io/czechly/ a dokonči bezpečnou konfiguraci přihlášení/obnovy hesla. Pozvánku a nastavení vlastního hesla musí dokončit majitel e-mailu, nepublikovat hesla.
+2. Po ověření e-mailu správce přidá autorizovaným SQL příkazem roli do tabulky czechly_roles výhradně pro ověřené user_id; nikdy nepřiděluj oprávnění podle uživatelsky upravitelných metadat.
+3. Přihlášení e-mailem a heslem využívá Supabase Auth. Veřejná registrace na webu není otevřená; před otevřením je třeba doplnit zásady, správu účtu a poskytovatele e-mailu, rate limiting, MFA správce a prověřit nastavení Supabase Auth (včetně zákazu veřejného signupu do té doby). UI Google/SMS je vypnuté do konfigurace OAuth a SMS poskytovatele; SMS mohou stát peníze. Uživatelské jméno funguje jako profil, přihlášení jménem není implementované.
+4. Správa: lekce, testy, texty, PDF do 2 MB, seznam profilů. Pokročilá správa uživatelů (role, deaktivace, výmaz), statistiky, denní série a generativní AI nejsou dokončené. Čtyři konverzační scénáře mají předem připravené odpovědi. Nezpracovávají dotaz u AI poskytovatele.
+5. Veřejný kontakt: czechly.cz@gmail.com. Nepoužívej osobní e-maily správce v repozitáři.
+
+Testy: databázové čtení jako anon (18 lekcí), počet 180 úloh, Supabase security advisors bez nálezů, API TypeScript build prošel. Lokální Chromium v tomto prostředí chybí; CI má samostatný browser test. Před veřejnou registrací otestuj skutečný přihlašovací tok, obnovu hesla a RLS s testovacím studentským a administrátorským účtem.

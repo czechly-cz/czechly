@@ -1,0 +1,62 @@
+import json,pathlib
+from reportlab.pdfgen import canvas
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.colors import HexColor
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.utils import ImageReader
+from PIL import Image
+p=pathlib.Path('apps/web/public')
+lessons=json.loads((p/'lessons.json').read_text())
+pdfmetrics.registerFont(TTFont('D','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
+pdfmetrics.registerFont(TTFont('DB','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'))
+logo=ImageReader(Image.open(p/'logo.webp').convert('RGB'))
+W,H=A4
+for lang in ['ru','uk']:
+ for track in ['beginner','advanced']:
+  suffix=lang.capitalize()
+  file=p/'pdf'/f'czechly-{track}-{lang}.pdf'
+  c=canvas.Canvas(str(file),pagesize=A4)
+  c.setTitle('Czechly — '+track+' '+lang)
+  page=0
+  def header(title,sub):
+   global page
+   page+=1
+   c.setFillColor(HexColor('#0a1a3f')); c.rect(0,H-90,W,90,fill=1,stroke=0)
+   c.drawImage(logo,38,H-76,58,58,mask='auto')
+   c.setFillColor(HexColor('#ffffff'));c.setFont('DB',20);c.drawString(112,H-38,'Czechly')
+   c.setFont('D',11);c.drawString(112,H-57,sub)
+   c.setFillColor(HexColor('#e30f1e'));c.rect(0,H-94,W,4,fill=1,stroke=0)
+   c.setFillColor(HexColor('#0a1a3f'));c.setFont('DB',16);c.drawString(40,H-122,title)
+   c.setFont('D',9);c.drawString(40,25,'Czechly  •  Čeština každý den');c.drawRightString(W-40,25,str(page))
+  def lines(txt,y,size=10,font='D',leading=15):
+   c.setFont(font,size);c.setFillColor(HexColor('#0a1a3f'))
+   for paragraph in txt.split('\n'):
+    line=''
+    for word in paragraph.split():
+     if pdfmetrics.stringWidth((line+' '+word).strip(),font,size)>W-80:
+      c.drawString(40,y,line);y-=leading;line=word
+     else:line=(line+' '+word).strip()
+    if line:c.drawString(40,y,line);y-=leading
+   return y
+  for l in [x for x in lessons if x['track']==track]:
+   header(l['title'+suffix], 'Рабочий лист' if lang=='ru' else 'Робочий аркуш')
+   y=lines(l['text'+suffix],H-151)
+   y-=8
+   for ex in l['examples']: y=lines(ex[0]+'  /  '+ex[1 if lang=='ru' else 2],y,10);y-=3
+   y-=10
+   for i,q in enumerate(l['questions']):
+    y=lines(f"{i+1}. {q['prompt']}",y,10,'DB',14)
+    if q['options']: y=lines('  /  '.join(q['options']),y,9,leading=13)
+    c.setStrokeColor(HexColor('#b5c5dd'));c.line(40,y-5,W-40,y-5);y-=22
+   assert y>38,(l['id'],y)
+   c.showPage()
+   header(l['title'+suffix], 'Ответы и объяснения' if lang=='ru' else 'Відповіді та пояснення')
+   y=H-151
+   for i,q in enumerate(l['questions']):
+    y=lines(f"{i+1}. "+' / '.join(q['answers']),y,11,'DB')
+    y=lines(q['explanation'+suffix],y,9,leading=12)-9
+   assert y>38,(l['id'],y)
+   c.showPage()
+  c.save()
+  print(file,page)

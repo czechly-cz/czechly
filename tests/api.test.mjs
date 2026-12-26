@@ -12,8 +12,8 @@ test('roles, published content, scoring and admin CRUD',async()=>{
  let student=await req('/auth/register','POST',{email:'student-'+Date.now()+'@example.test',password:'only-test-123',age15:true,uiLang:'uk'});assert.equal(student.status,201);
  assert.equal((await req('/admin/lessons','GET',null,student.cookie)).status,403);
  assert.equal((await req('/lessons/byt/check','POST',{index:0,answer:'jsme'})).data.correct,true);
- const completion=await req('/lessons/byt/complete','POST',{answers:['jsme','je']},student.cookie);assert.equal(completion.status,201);assert.equal(completion.data.score,2);
- const progress=await req('/progress','GET',null,student.cookie);assert.equal(progress.data[0].score,2);
+ const completion=await req('/lessons/byt/complete','POST',{answers:['jsme','je','jsem','jsi','je','jste','jsou','jsem','jsme','jsou']},student.cookie);assert.equal(completion.status,201);assert.equal(completion.data.score,10);
+ const progress=await req('/progress','GET',null,student.cookie);assert.equal(progress.data[0].score,10);
  const admin=await req('/auth/login','POST',{email:'test-admin@example.test',password:'CI-admin-password-only'});assert.equal(admin.status,200);
  const entries=await req('/admin/lessons','GET',null,admin.cookie);assert.equal(entries.status,200);
  const lesson={...entries.data[0],title:'CI draft',published:false};delete lesson.id;

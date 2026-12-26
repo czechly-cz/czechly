@@ -17,9 +17,12 @@ with sync_playwright() as p:
         page.locator('.options button').filter(has_text=word).last.click()
     page.locator('[data-act=check]').click();page.get_by_text('Správně!',exact=True).wait_for()
     page.locator('[data-act=next]').click();page.locator('#fill').fill('studuji');page.locator('[data-act=check]').click();page.get_by_text('Správně!',exact=True).wait_for()
-    page.locator('[data-act=next]').click();page.get_by_role('heading',name='Můj pokrok').wait_for()
-    assert '2 / 2' in page.locator('main').inner_text()
-    page.reload();page.get_by_role('heading',name='Můj pokrok').wait_for();assert '2 / 2' in page.locator('main').inner_text()
+    page.locator('[data-act=next]').click()
+    for answer in ['bydlím','čte','mluvíme','pracuje','chodí','vaříte','vidíš','poslouchám']:
+        page.locator('#fill').fill(answer);page.locator('[data-act=check]').click();page.get_by_text('Správně!',exact=True).wait_for();page.locator('[data-act=next]').click()
+    page.get_by_role('heading',name='Můj pokrok').wait_for()
+    assert '10 / 10' in page.locator('main').inner_text()
+    page.reload();page.get_by_role('heading',name='Můj pokrok').wait_for();assert '10 / 10' in page.locator('main').inner_text()
     page.locator('button[data-act="go:ai"]').first.click();page.locator('textarea').fill('Jak používat jsem?');page.locator('#ask button').click();page.locator('.chat-answer').wait_for();assert 'Já jsem' in page.locator('.chat-answer').inner_text()
     page.locator('button[data-act="go:admin"]').first.click();page.locator('[data-act=demoAdmin]').click();page.locator('[data-act="edit:byt"]').click();page.locator('input[name=title]').fill('Být – test editace');page.locator('#editor button[type=submit]').click();page.get_by_text('Být – test editace',exact=True).wait_for()
     page.locator('[data-act=new]').click();page.locator('[data-act=addQuestion]').click();assert page.locator('#questionRows fieldset').count()==2
