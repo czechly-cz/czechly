@@ -1,7 +1,7 @@
 <div align="center">
   <img src="apps/web/public/logo.webp" alt="Czechly – Čeština každý den" width="160">
 
-  # Czechly 5.0 · Konverzace a diktáty
+  # Czechly – Learn Czech
 
   **Čeština každý den · Чеська мова щодня · Чешский каждый день · Czech every day**
 
@@ -16,19 +16,43 @@
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
 
-## Vyzkoušej Czechly 5.0
+## Czechly 5.1
+
+**Česky** · Bezplatná interaktivní platforma pro výuku češtiny. Vyber si lekci, zkus odpovědět vlastní větou a vrať se k tomu, co ti dělá potíže.
+
+**Українською** · Безплатна платформа для вивчення чеської. Відкрий [уроки](https://czechly-sigma.vercel.app/?lang=uk#beginner) або спробуй [діалоги з повсякденного життя](https://czechly-sigma.vercel.app/?lang=uk#life).
+
+**English** · Start with [Czech from zero](https://czechly-sigma.vercel.app/en/). Listen to a word for each letter, hear how a long vowel changes meaning, then build your first Czech sentences. Each of the ten lessons ends with three quick checks.
+
+### Co si vyzkoušet
+
+- [Život v Česku](https://czechly-sigma.vercel.app/?lang=cs#life) přidává 51 rozhovorů s celkem 153 odpověďmi, osm krátkých zpráv a osm pracovních listů s řešením. Třeba [na úřadě](https://czechly-sigma.vercel.app/?lang=cs#life/office) si nacvičíš, jak požádat o kopii nebo se domluvit na termínu.
+- [Hry](https://czechly-sigma.vercel.app/?lang=cs#games) mají dvě nové sady pěti otázek na doplňování a poslech. V [testech](https://czechly-sigma.vercel.app/?lang=cs#exam) najdeš sady A2, B1 a B2 po deseti otázkách s následným úkolem pro psaní a mluvení. Slouží pro trénink bez oficiálního hodnocení.
+- [Slovník](https://czechly-sigma.vercel.app/?lang=cs#dictionary) umí hledat ve 3 000 heslech podle českého slova i překladu. Každé heslo uvádí vybraný význam, další kontext může vyžadovat jiný překlad.
+- [Příspěvky](https://czechly-sigma.vercel.app/?lang=cs#posts) odkazují na [@czechly.cz](https://www.instagram.com/czechly.cz/). Seznam se doplňuje ručně ve funkci `posts` v `extra51.js`. Instagram se otevře až po kliknutí. Web nic neposílá na profil.
+- [Můj pokrok](https://czechly-sigma.vercel.app/?lang=cs#profile) ukazuje trénink za 30 dní a osobní výzvu překonat posledních sedm dní. Výsledky nejsou veřejné.
+
+### Technické poznámky
+
+- Samostatná stránka `apps/web/public/en/` používá stávající přihlášení. Hlavní studovna podporuje starší odkazy s `?lang=en`. Volba English z jiného jazyka otevře nový kurz.
+- Soubor [practice-51.sql](supabase/practice-51.sql) definuje soukromou tabulku pro synchronizaci procvičování. Záznam je přes RLS přístupný pouze přihlášenému majiteli s potvrzeným věkem. Odznaky vycházejí z výsledků. Souběžné zápisy chrání revize. Při sloučení starších dat se zachová nejvyšší doložitelný historický základ XP. Původní verze neukládala jednotlivé pokusy ze všech předchozích dnů.
+- Ikony se synchronizují s účtem. Vlastní fotka zůstává v prohlížeči. Při spuštění offline bez ověřené relace se postup připisuje hostu. Pro první přehrání nového zvuku je potřeba internet.
+- Nové listy generuje `python3 scripts/life-sheets.py` z dat v `scenes.js` pomocí Node.js, ReportLabu, Pillow a písem DejaVu Sans. Balíček ke stažení obsahuje dohromady 20 PDF.
+- [Slovníková data](wordbank.js) jsou z projektu [Multilingualism](https://github.com/MethodoxTech/Multilingualism/tree/fe427837f392a90f8d68a3e69c7c9f3c1f716bb9/data) od přispěvatelů [Wiktionary](https://en.wiktionary.org/) prostřednictvím Wiktextract a [kaikki.org](https://kaikki.org/). Czechly vybralo, spojilo, normalizovalo a částečně opravilo překlady. Upravený soubor dat zachovává licenci [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Konverzace a diktáty
 
 - V [Konverzacích](https://czechly-sigma.vercel.app/?lang=cs#conversation) vyber jednu z devíti situací od kavárny po veřejnou debatu. Každá obsahuje tři otázky, vzory, přijímané varianty a vysvětlení ve čtyřech jazycích. Zůstává i původních deset krátkých dialogů s výběrem odpovědi.
 - Zkus třeba odpověď „Já chtít jednu kávu“. Porovnej ji se vzorem a zopakuj větu. Aplikace porovnává text s připravenými variantami. Další formulace mohou být správné. Výslovnost s ukázkou porovnáváš sám.
 - Mikrofon je dobrovolný. Nahrávka zůstává v paměti stránky nejvýše po dobu dané otázky. Jedna nahrávka trvá maximálně 20 sekund. Místní přepis je volitelný a závisí na podpoře češtiny v zařízení. Bez něj napiš odpověď. Aplikace nespouští vzdálené rozpoznávání řeči.
 - V [Poslechu](https://czechly-sigma.vercel.app/?lang=cs#pronunciation) zkus diktát z pěti vět na jedné ze tří úrovní A1–A2, B1–B2 nebo C1–C2. Velikost písmen a běžná interpunkce nerozhodují, diakritika ano.
-- [Profil](https://czechly-sigma.vercel.app/?lang=cs#account) nabízí denní výzvu, odznaky, body, opakování chyb a soubor pro denní připomínku v kalendáři zařízení. Každá správná úloha má jednou denně hodnotu 10 XP. Den se mění o pražské půlnoci. Herní pokrok je vázaný na prohlížeč a účet nebo hosta. Při odstranění dat webu se ztratí. Výsledky dokončených lekcí a slovník mají vlastní synchronizaci.
+- [Profil](https://czechly-sigma.vercel.app/?lang=cs#account) nabízí denní výzvu, odznaky, body, opakování chyb a soubor pro denní připomínku v kalendáři zařízení. Každá správná úloha má jednou denně hodnotu 10 XP. Den se mění o pražské půlnoci. Přihlášeným studentům se herní pokrok synchronizuje po připojení. Host má data jen v aktuálním prohlížeči. Výsledky dokončených lekcí a slovník mají vlastní synchronizaci.
 - [Pomocník](https://czechly-sigma.vercel.app/?lang=cs#ai) nabízí vysvětlení z publikovaného učiva, vybrané opravy a volitelnou online klasifikaci tématu. Vlastní funkce Vercel `api/coach.js` dostane jen číselné příznaky vybraných slov, z nichž lze odvodit téma. Nepřijímá nahrávky. Bez připojení běží stejné porovnání v prohlížeči. Generativní model není zapnutý.
 - Administrátor uvidí počty profilů, posledních výsledků, aktivních studentů a souhrnnou úspěšnost. Statistiky návštěv zahrnují pouze účty, které v profilu zapnou sdílení data. Vypnutí záznam odstraní. SQL změna je v `supabase/stats-50.sql`. Funkce používají oprávnění volajícího a databázová pravidla přístupu.
 
 ## České hlasy v poslechu
 
-[Poslech a výslovnost](https://czechly-sigma.vercel.app/#pronunciation) nabízí dvě syntetické nahrávky pro každou z 1 000 položek. Porovnejte [Kasandru](https://czechly-sigma.vercel.app/audio/cs/kasandra/5637227cba2ca514b89b.mp3) a [Jirku](https://czechly-sigma.vercel.app/audio/cs/jirka/5637227cba2ca514b89b.mp3) na stejné větě. Výchozí je Kasandra. Volba hlasu a rychlosti (0,75× / 1× / 1,15×) platí pro tento prohlížeč. PWA uchovává přehrané veřejné soubory v mezipaměti podle dostupného místa. Nevyžaduje mikrofon ani živé hlasové API. U nových textů bez MP3 může být k dispozici zvlášť označený hlas zařízení.
+[Poslech a výslovnost](https://czechly-sigma.vercel.app/#pronunciation) nabízí dvě syntetické nahrávky pro každou z 1 357 položek. Porovnejte [Kasandru](https://czechly-sigma.vercel.app/audio/cs/kasandra/5637227cba2ca514b89b.mp3) a [Jirku](https://czechly-sigma.vercel.app/audio/cs/jirka/5637227cba2ca514b89b.mp3) na stejné větě. Výchozí je Kasandra. Volba hlasu a rychlosti (0,75× / 1× / 1,15×) platí pro tento prohlížeč. PWA uchovává přehrané veřejné soubory v mezipaměti podle dostupného místa. Nevyžaduje mikrofon ani živé hlasové API. U nových textů bez MP3 může být k dispozici zvlášť označený hlas zařízení.
 
 - Generátor [Piper](https://github.com/OHF-Voice/piper1-gpl), [Piper Voices](https://huggingface.co/rhasspy/piper-voices). České modely medium (22 050 Hz) se na telefon nestahují.
 - [Kasandra](https://huggingface.co/rhasspy/piper-voices/tree/main/cs/cs_CZ/kasandra/medium) © Ondřej Šimek, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Jirka](https://huggingface.co/rhasspy/piper-voices/blob/main/cs/cs_CZ/jirka/medium/MODEL_CARD) využívá dataset CC0. Modely zůstaly beze změny. Výstup prošel úpravou tempa, vložením pauz u dvojic slov, normalizací a převodem do MP3.
@@ -182,7 +206,7 @@ npm run build -w apps/api
 npm run build -w apps/web
 node --check apps/web/public/app.js
 node --check apps/web/public/cloud.js
-node --test tests/{cloud-auth,english,features32,features33,mobile10,start40,voice41,studio50}.test.mjs
+node --test tests/{cloud-auth,english,features32,features33,mobile10,start40,voice41,studio50,v51}.test.mjs
 node scripts/voice-lines.mjs --check
 python3 scripts/voice-build.py check
 ```
@@ -248,7 +272,7 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 
 - [Mobilní aplikace a offline](https://czechly-sigma.vercel.app/#mobile): iOS Safari → Sdílet → Přidat na plochu; Android Chrome → Instalovat aplikaci / Přidat na plochu.
 - Navigace: na desktopu čtyři skupiny (výuka, trénink a testy, studijní pomůcky, účet a projekt). Na mobilu pět spodních karet a sekce Více bez opakovaných hlavních odkazů. Administrace se v produkčním menu zobrazuje pouze oprávněným účtům.
-- Offline: první úspěšná návštěva uloží veřejné soubory a vestavěný obsah, 12 PDF se stahuje na vyžádání. Soukromé API odpovědi a přihlašovací callbacky nejsou v cache.
+- Offline: první úspěšná návštěva uloží veřejné soubory a vestavěný obsah, 20 PDF se stahuje na vyžádání. Soukromé API odpovědi a přihlašovací callbacky nejsou v cache.
 - Supabase: migrace `supabase/mobile-10.sql` přidává osobní slovník s RLS a revizemi. Účet vyžaduje ověřenou relaci a potvrzený věk. Změny slovníku čekají na zařízení během výpadku; při offline startu bez ověřené relace se používá host. Výsledky offline cvičení se neodesílají.
 - Žádná nová placená služba. Prohlížeč může offline cache odstranit. Pokrok dokončený online nadále ukládá stávající Supabase.
 - Testy: `node --test tests/mobile10.test.mjs tests/cloud-auth.test.mjs`, browser smoke `tests/smoke_mobile10.py`.

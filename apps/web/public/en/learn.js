@@ -8,13 +8,13 @@ let me=null,online=false;
 const deviceKey33=k=>k+':'+(me?.id||'guest'),cloudMode=CzechlyCloud.trustedOrigin,api=CzechlyCloud.api,net10=()=>navigator.onLine!==false;
 const planPrefs40=()=>read(deviceKey33('plan40'),{track:'beginner',goal:1});
 const screen='en',lab50=null,tracker=practice51();
-let letter=0,audio=null,pos=0,feedback=null,attempts=0,complete=false,rate=1;
+let letter=0,audio=null,pos=0,feedback=null,complete=false,rate=1;
 function status(){$('#sync51').textContent=me?.ageConfirmed?tracker.notice():'Progress saved on this browser'}
-function done(i){const scores=tracker.data().best;return [0,1,2].every(j=>scores['e/lesson'+i+'/'+j]>0)}
+function done(i,scores){return [0,1,2].every(j=>scores['e/lesson'+i+'/'+j]>0)}
 function current(){return Number(location.hash.match(/^#lesson-(\d+)$/)?.[1]||0)-1}
 const play=(text,lab='Listen')=>'<button class="play" data-say="'+text+'" aria-label="'+lab+' to '+text+'"><span aria-hidden="true">▶</span> '+lab+'</button>';
 function home(){
- const flags=lessons.map((_,i)=>done(i)),n=flags.filter(Boolean).length,idx=flags.indexOf(false);
+ const results=tracker.data().best,flags=lessons.map((_,i)=>done(i,results)),n=flags.filter(Boolean).length,idx=flags.indexOf(false);
  return '<section class="intro"><div><small>CZECH FOR ENGLISH SPEAKERS</small><h1>Your first words<br>in Czech.</h1><p>Start with the alphabet. Listen to one word at a time, then try three short questions. No prior Czech needed.</p><a class="cta" href="#lesson-'+(idx+1||1)+'">'+(idx<0?'Review the alphabet':n?'Continue lesson '+(idx+1):'Start with the alphabet')+' &nbsp; →</a></div><div class="tile"><b lang="cs">Č<span>č</span></b><strong lang="cs">čaj</strong>tea'+play('čaj')+'</div></section>'+
  '<section id="course"><div class="line"><h2>First steps</h2><strong>'+n+' / 10 complete</strong></div><progress max="10" value="'+n+'"></progress>'+
  lessons.map(([name],i)=>(i===0?'<h3>01 &nbsp; Letters and sounds</h3>':i===3?'<h3>02 &nbsp; Simple grammar and everyday talk</h3>':'')+'<a class="unit" href="#lesson-'+(i+1)+'"><span class="num '+(flags[i]?'ok':'')+'">'+(flags[i]?'✓':String(i+1).padStart(2,'0'))+'</span><strong>'+name+'</strong><span>→</span></a>').join('')+'</section><p class="end">Finished the course? <a href="../?lang=en#beginner">Continue to A1 lessons →</a></p>'
@@ -34,8 +34,8 @@ function lesson(i){
 function render(){const i=current();root.innerHTML=(lessons[i]?lesson(i):home())+'<p id="warn" role="status"></p>';status()}
 function navigate(){audio?.pause();pos=0;feedback=null;complete=false;render();if(location.hash==='#course')$('#course').scrollIntoView();else window.scrollTo(0,0)}
 function say(t){
- const key=CzechlyClips[t];audio?.pause();$('#warn').textContent='';
- if(!key)return;
+ const key=globalThis.CzechlyClips?.[t];audio?.pause();$('#warn').textContent='';
+ if(!key){$('#warn').textContent='This example is unavailable. Reconnect and reload the page.';return}
  let v=read('voice41','kasandra')==='jirka'?'jirka':'kasandra';
  const a=audio=new Audio((location.hostname==='czechly-cz.github.io'?'../apps/web/public/':'../')+'audio/cs/'+v+'/'+key+'.mp3');a.playbackRate=rate;
  a.play().catch(()=>{if(audio===a){$('#warn').textContent='Connect to the internet to play this example for the first time.';$('#warn').scrollIntoView({block:'nearest'})}})
@@ -46,7 +46,7 @@ root.addEventListener('click',e=>{
  if(d.say)return say(d.say);
  if(b.id==='speed'){rate=rate===1?.75:1;b.textContent=rate===1?'Slow down':'Normal speed';if(audio)audio.playbackRate=rate;return}
  if(d.letter!==undefined){letter=Number(d.letter);document.querySelectorAll('[data-letter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#letter').innerHTML=detail();say(letters[letter][1]);$('#letter').scrollIntoView({block:'nearest'});return}
- if(d.answer!==undefined){feedback=d.answer;attempts++;tracker.mark('e/lesson'+i+'/'+pos,feedback===lessons[i][6][pos][1]);status()}
+ if(d.answer!==undefined){feedback=d.answer;tracker.mark('e/lesson'+i+'/'+pos,feedback===lessons[i][6][pos][1]);status()}
  else if(d.next!==undefined){pos++;complete=pos===3;feedback=null}
  else return;
  $('#quiz').innerHTML=quiz(i);$('#quiz').scrollIntoView({block:'nearest'});
