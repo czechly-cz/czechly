@@ -44,6 +44,8 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path='/tmp/czechly-mobile.png',full_page=True)
     page.select_option('#lang','en')
+    page.locator('.intro h1').wait_for()
+    page.goto(url+'?lang=en#home')
     page.get_by_role('heading',name='Speak Czech. Without fear.').wait_for()
     page.locator('button[data-act="go:beginner"]').last.click()
     page.locator('button[data-act="lesson:sentence"]').click()

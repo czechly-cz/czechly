@@ -2,7 +2,7 @@
 // Created before the app boots. The functions below read the active user and language at render time.
 globalThis.createStudio50=()=>{
  let transcribe=false,session=null,rec=null,url='',note='',ownPlaying=null,stats=null,visit=null,visitPending=false,visitOwner=null;
- const scenes=globalThis.Scenes50||[];
+ const scenes=[...(globalThis.Scenes50||[]),...(globalThis.Scenes51||[])];
  const at=a=>a[transIndex()]||a[0];
  const labels={
   daily:()=>L('Denní výzva','Задание дня','Завдання дня','Daily challenge'),
@@ -34,7 +34,7 @@ globalThis.createStudio50=()=>{
  const key=()=>deviceKey33('practice50');
  const today=()=>day33(Date.now());
  const dateIndex=d=>Math.floor(Date.parse(d+'T12:00:00Z')/86400000);
- function data(){
+ function data(){if(sync51)return sync51.data();
   const p=read(key(),{});
   return {xp:Number.isSafeInteger(p.xp)?p.xp:0,days:Array.isArray(p.days)?p.days:[],known:Array.isArray(p.known)?p.known:[],miss:Array.isArray(p.miss)?p.miss:[],scenes:Array.isArray(p.scenes)?p.scenes:[]}
  }
@@ -44,7 +44,7 @@ globalThis.createStudio50=()=>{
   while(ds.has(d--))n++;
   return n
  }
- function mark(id,ok){
+ function mark(id,ok){if(sync51)return sync51.mark(id,ok);
   if(typeof id!=='string'||id.length>180)return;
   const p=data(),day=today();
   p.miss=p.miss.filter(k=>k!==id);
@@ -55,7 +55,16 @@ globalThis.createStudio50=()=>{
   }
   write(key(),p)
  }
- const dailyScene=()=>scenes[dateIndex(today())%scenes.length];
+ function dailyScene(){
+  const track=planPrefs40().track,level={beginner:'A',advanced:'B',profi:'C'}[track],p=data();
+  const pool=scenes.filter(s=>s[1].startsWith(level)),k=deviceKey33('challenge51-'+track),day=today(),prior=read(k,{});
+  let s=prior.day===day&&pool.find(x=>x[0]===prior.id);
+  if(!s){
+   const weak=pool.filter(x=>p.miss.some(q=>q.startsWith('s/'+x[0]+'/'))),fresh=pool.filter(x=>!p.scenes.includes(x[0]));
+   const list=weak.length?weak:fresh.length?fresh:pool;s=list[dateIndex(day)%list.length];write(k,{day,id:s[0]})
+  }
+  return s
+ }
  function sceneRows(s){
   return s[3].map(([cue,model,variants,goal,hint],i)=>({id:'s/'+s[0]+'/'+i,cue,model,variants,goal,hint,level:s[1],place:s[2],kind:'talk'}))
  }
@@ -68,17 +77,17 @@ globalThis.createStudio50=()=>{
  function findRow(id){
   const [type,owner,idx]=String(id).split('/'),i=Number(idx);
   if(!Number.isInteger(i)||i<0)return null;
-  if(type==='s'){const scene=scenes.find(s=>s[0]===owner);return scene&&sceneRows(scene)[i]}
+  if(type==='w')return extra51?.messageRow(owner);if(type==='s'){const scene=scenes.find(s=>s[0]===owner);return scene&&sceneRows(scene)[i]}
   const l=lessons.find(x=>x.id===owner);
   return l&&['q','d'].includes(type)?entry(l,i,type):null
  }
  function dailyBox(){
-  const s=dailyScene(),p=data(),done=p.days.at(-1)===today()?sceneRows(s).filter(q=>p.known.includes(q.id)).length:0;
+  const s=dailyScene(),p=data();p.miss=p.miss.filter(findRow);const done=p.days.at(-1)===today()?sceneRows(s).filter(q=>p.known.includes(q.id)).length:0;
   return '<section class="today50"><div><small>'+labels.daily()+' · '+s[1]+'</small><strong>'+esc(at(s[2]))+' · '+done+'/3</strong></div>'+btn(done===3?labels.try():t('start'),'xScene:'+s[0],'small')+(p.miss.length?btn(labels.review()+' ('+p.miss.length+')','xReview','outline small'):'')+'</section>'
  }
  function hub(){
   const p=data();
-  return '<div class="studio50"><div class="hero50"><div><h1>'+labels.title()+'</h1><p>'+esc(L('Poslechni si otázku a odpověz česky. Svůj hlas můžeš porovnat s ukázkou.','Послушай вопрос и ответь по-чешски. Сравни свой голос с образцом.','Послухай запитання та відповідай чеською. Порівняй свій голос зі зразком.','Listen to a question and reply in Czech. Compare your voice with the example.'))+'</p></div>'+art+'</div>'+dailyBox()+'<h2>'+esc(L('Vyber situaci','Выбери ситуацию','Вибери ситуацію','Choose a situation'))+'</h2><div class="scene-grid50">'+scenes.map(([id,level,name])=>'<button class="scene50" data-act="xScene:'+id+'"><span>'+icon(id)+'</span><span><small>'+level+(p.scenes.includes(id)?' ✓':'')+'</small><strong>'+esc(at(name))+'</strong></span><i aria-hidden="true">›</i></button>').join('')+'</div><details class="quick50"><summary>'+esc(L('Rychlý trénink s výběrem odpovědi','Тренировка с выбором ответа','Тренування з вибором відповіді','Quick multiple-choice practice'))+'</summary>'+dialogue()+'</details></div>'
+  return '<div class="studio50"><div class="hero50"><div><h1>'+labels.title()+'</h1><p>'+esc(L('Poslechni si otázku a odpověz česky. Svůj hlas můžeš porovnat s ukázkou.','Послушай вопрос и ответь по-чешски. Сравни свой голос с образцом.','Послухай запитання та відповідай чеською. Порівняй свій голос зі зразком.','Listen to a question and reply in Czech. Compare your voice with the example.'))+'</p></div>'+art+'</div>'+dailyBox()+'<h2>'+esc(L('Vyber situaci','Выбери ситуацию','Вибери ситуацію','Choose a situation'))+'</h2><div class="scene-grid50">'+scenes.slice(0,9).map(([id,level,name])=>'<button class="scene50" data-act="xScene:'+id+'"><span>'+icon(id)+'</span><span><small>'+level+(p.scenes.includes(id)?' ✓':'')+'</small><strong>'+esc(at(name))+'</strong></span><i aria-hidden="true">›</i></button>').join('')+'</div>'+(extra51?.promo()||'')+'<details class="quick50"><summary>'+esc(L('Rychlý trénink s výběrem odpovědi','Тренировка с выбором ответа','Тренування з вибором відповіді','Quick multiple-choice practice'))+'</summary>'+dialogue()+'</details></div>'
  }
  function dictMenu(){
   const list=tracks30.filter(k=>listenEntries41(k).length>=3);
@@ -96,7 +105,7 @@ globalThis.createStudio50=()=>{
   if(session&&session.owner!==key())reset();
   if(!session)return hub();
   const s=session,r=s.rows[s.i],name=s.kind==='review'?labels.review():s.kind==='dict'?labels.dict():at(s.rows[0].place);
-  const title='<div class="head50">'+btn('‹ '+t('conversation'),'xClose','ghost small')+'<b>'+esc(name)+'</b><span>'+Math.min(s.i+1,s.rows.length)+' / '+s.rows.length+'</span></div>';
+  const title='<div class="head50">'+(extra51?.origin(s.id)||btn('‹ '+t('conversation'),'xClose','ghost small'))+'<b>'+esc(name)+'</b><span>'+Math.min(s.i+1,s.rows.length)+' / '+s.rows.length+'</span></div>';
   if(!r){
    const missed=s.rows.filter((_,i)=>!s.results[i]);
    return '<div class="play50">'+title+'<section class="card end50"><span class="label">'+esc(name)+'</span><h1>'+s.results.filter(Boolean).length+' / '+s.rows.length+'</h1><p>'+esc(missed.length?L('Vrať se k odpovědím, které potřebují další pokus.','Повтори ответы, которые ещё нужно отработать.','Повтори відповіді, які ще потрібно відпрацювати.','Try the items that need more practice.'):L('Hotovo! Teď zkus odpovědět bez nápovědy.','Готово! Попробуй без подсказок.','Готово! Спробуй без підказок.','Done! Try it again without hints.'))+'</p>'+(missed.length?btn(labels.review(),'xRetryAll'):btn(labels.try(),'xRepeat'))+' '+btn(t('profile'),'go:profile','outline')+'</section>'+dailyBox()+'</div>'
@@ -107,7 +116,7 @@ globalThis.createStudio50=()=>{
   const hint=talk?at(r.hint):dict?(lang==='cs'?l?.title:l?.examples[r.index]?.[transIndex()]):q&&field(q,'explanation');
   const f=s.feedback;
   const feedback=!f?'':'<section class="result50 '+(f.ok?'right50':'')+'" role="status"><strong>'+esc(f.ok?t('correct'):f.accent?L('Zkontroluj délky a háčky.','Проверь диакритику.','Перевір діакритику.','Check your accents.'):talk?L('Porovnej svou větu se vzorem. Jiná odpověď může být také správně.','Сравни с образцом. Другие варианты тоже могут быть верными.','Порівняй зі зразком. Інші варіанти теж можуть бути правильними.','Compare with the example. Other answers may also work.'):t('incorrect'))+'</strong><p>'+labels.model()+'</p><b lang="cs">'+esc(r.model)+'</b> '+speakButton(r.model,labels.play())+'<p>'+esc(hint||'')+'</p></section>';
-  return '<div class="play50">'+title+'<progress max="'+s.rows.length+'" value="'+(s.i+(f?1:0))+'"></progress><section class="cue50"><small>'+esc(r.level+' · '+(talk?at(r.place):dict?labels.dict():t('quiz')))+'</small><h2>'+esc(prompt)+'</h2>'+(talk||dict?'<div class="controls50"><button type="button" class="button play41" data-act="xHear"><i aria-hidden="true"></i>'+labels.play()+'</button><span>'+voices41[preferred41]+'</span>'+rates41.map(rate=>'<button class="tempo50" aria-pressed="'+(rate===rate41)+'" data-act="rate41:'+rate+'">'+rate.toLocaleString(lang)+'×</button>').join('')+'</div>':'')+'</section><div class="card reply50"><p>'+esc(goal)+'</p>'+(talk?micPanel():'')+
+  return '<div class="play50">'+title+'<progress max="'+s.rows.length+'" value="'+(s.i+(f?1:0))+'"></progress><section class="cue50"><small>'+esc(r.level+' · '+(talk?at(r.place):dict?labels.dict():t('quiz')))+'</small><h2>'+esc(prompt)+'</h2>'+((talk||dict)&&!r.id.startsWith('w/')?'<div class="controls50"><button type="button" class="button play41" data-act="xHear"><i aria-hidden="true"></i>'+labels.play()+'</button><span>'+voices41[preferred41]+'</span>'+rates41.map(rate=>'<button class="tempo50" aria-pressed="'+(rate===rate41)+'" data-act="rate41:'+rate+'">'+rate.toLocaleString(lang)+'×</button>').join('')+'</div>':'')+'</section><div class="card reply50"><p>'+esc(goal)+'</p>'+(talk&&!r.id.startsWith('w/')?micPanel():'')+
    '<form id="answer50"><label for="draft50">'+labels.answer()+'</label><textarea class="field" rows="2" lang="cs" spellcheck="false" autocorrect="off" autocomplete="off" maxlength="400" id="draft50" name="draft" required '+(f?'readonly':'')+'>'+esc(s.draft)+'</textarea>'+(!f?'<button type="submit" class="button">'+esc(t('check'))+'</button>':'')+'</form>'+feedback+
    (f?'<div class="row">'+(!f.ok?btn(labels.try(),'xAgain','outline'):'')+btn(t(s.i===s.rows.length-1?'finish':'next'),'xNext')+'</div>':'')+'</div></div>'
  }
@@ -115,8 +124,8 @@ globalThis.createStudio50=()=>{
   const s=session,r=s?.rows[s.i];
   if(!r||s.feedback||key()!==s.owner||!normal(val))return;
   cancelMic();stop41();ownPlaying?.pause();
-  const convert=r.kind==='talk'?clean:normal,answers=[r.model,...r.variants].map(convert),v=convert(val);
-  const ok=answers.includes(v);
+  const convert=r.kind==='talk'&&r.variants.length!==1?clean:normal,answers=[r.model,...r.variants].map(convert),v=convert(val);
+  const ok=!!v&&answers.includes(v);
   s.feedback={ok,accent:!ok&&answers.some(a=>strip40(a)===strip40(v))};s.draft=val.slice(0,400);
   s.results[s.i]=ok;
   mark(r.id,ok);render();$('.result50')?.scrollIntoView?.({block:'nearest'});
@@ -125,7 +134,7 @@ globalThis.createStudio50=()=>{
   const s=session;if(!s?.feedback)return;
   cancelMic();discard();stop41();note='';s.feedback=null;s.draft='';s.i++;
   if(s.i===s.rows.length&&s.kind==='talk'&&s.results.every(Boolean)){
-   const p=data();p.scenes=[...new Set([...p.scenes,s.id])];write(key(),p)
+   const p=data();p.scenes=[...new Set([...p.scenes,s.id])];if(sync51)sync51.save(p);else write(key(),p)
   }
   topRender()
  }
@@ -209,8 +218,8 @@ globalThis.createStudio50=()=>{
  root.addEventListener('input',e=>{if(e.target.id==='draft50'&&session)session.draft=e.target.value});
  function personal(){
   const p=data(),n=streak(p);
-  const badges=[[p.xp>=10,L('První krok','Первый шаг','Перший крок','First step')],[p.scenes.length>0,L('První rozhovor','Первый диалог','Перша розмова','First conversation')],[p.xp>=100,L('Stovka','Сотня','Сотня','Century')],[p.scenes.length>=scenes.length,L('Všechny situace','Все ситуации','Усі ситуації','All scenes')]];
-  return '<section class="card xp50"><div><b>'+p.xp+' XP</b> · '+esc(L('Série dní','Дней подряд','Днів поспіль','Day streak'))+' '+n+'</div><p>'+esc(L('Za každou správnou úlohu získáš jednou denně 10 XP.','Каждое верное задание даёт 10 XP раз в день.','Кожне правильне завдання дає 10 XP раз на день.','Earn 10 XP once a day for each correct exercise.'))+' '+labels.local()+'.</p><div class="row">'+badges.map(([earned,name])=>'<span class="badge50 '+(earned?'earned50':'')+'">'+(earned?'★ ':'☆ ')+esc(name)+'</span>').join('')+'</div>'+dailyBox()+'</section>'
+  const badges=[[p.xp>=10,L('První krok','Первый шаг','Перший крок','First step')],[p.scenes.length>0,L('První rozhovor','Первый диалог','Перша розмова','First conversation')],[p.xp>=100,L('Stovka','Сотня','Сотня','Century')],[scenes.every(x=>p.scenes.includes(x[0])),L('Všechny situace','Все ситуации','Усі ситуації','All scenes')]];
+  return '<section class="card xp50"><div><b>'+p.xp+' XP</b> · '+esc(L('Série dní','Дней подряд','Днів поспіль','Day streak'))+' '+n+'</div><p>'+esc(L('Za každou správnou úlohu získáš jednou denně 10 XP.','Каждое верное задание даёт 10 XP раз в день.','Кожне правильне завдання дає 10 XP раз на день.','Earn 10 XP once a day for each correct exercise.'))+' '+'<span id="sync51">'+esc(sync51?.notice()||labels.local())+'</span>'+'.</p><div class="row">'+badges.map(([earned,name])=>'<span class="badge50 '+(earned?'earned50':'')+'">'+(earned?'★ ':'☆ ')+esc(name)+'</span>').join('')+'</div>'+dailyBox()+'</section>'
  }
  function calendar(v){
   if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(v))return '';
@@ -255,7 +264,7 @@ globalThis.createStudio50=()=>{
   const pairs=[['accounts',L('Profily','Профили','Профілі','Profiles')],['visitors',L('Dnes na webu','Сегодня на сайте','Сьогодні на сайті','Visitors today')],['week',L('Návštěvníci za 7 dní','За 7 дней','За 7 днів','Visitors in 7 days')],['students',L('Studenti s výsledkem za 7 dní','С результатом за 7 дней','З результатом за 7 днів','Learners with scores in 7 days')],['results',L('Uložené výsledky','Результаты','Результати','Saved results')],['score',L('Úspěšnost','Успешность','Успішність','Accuracy')]];
   return '<div class="stats50">'+pairs.map(([k,label])=>'<div class="card"><small>'+esc(label)+'</small><b>'+(Number.isFinite(r[k])?r[k]+(k==='score'?' %':''):'—')+'</b></div>').join('')+'</div><p class="muted">'+esc(L('Návštěvy jen se souhlasem. Úspěšnost vychází z posledních výsledků každé lekce.','Посещения по согласию. Успешность по последним результатам уроков.','Відвідування за згодою. Успішність за останніми результатами уроків.','Only opted-in visitors. Accuracy uses the latest result per lesson.'))+'</p>'
  }
- function privacy(){return '<section><h2>'+t('conversation')+'</h2><p>'+esc(L('Mikrofon je volitelný. Aplikace zpracuje zvuk jen na zařízení a odstraní jej při změně úlohy nebo stránky. Body, odznaky a čísla chyb zůstávají v prohlížeči. Volitelný online pomocník posílá na vlastní server Vercel pouze číselné příznaky tématu, bez zvuku a původního dotazu.','Микрофон необязателен. Звук остаётся на устройстве до смены задания или страницы. Баллы, награды и номера ошибок хранятся в браузере. Онлайн-помощник по выбору отправляет на сервер Vercel только числовые признаки темы, без звука и текста вопроса.','Мікрофон необов’язковий. Звук залишається на пристрої до зміни завдання чи сторінки. Бали, відзнаки та номери помилок зберігаються у браузері. Онлайн-помічник за вибором надсилає на сервер Vercel лише числові ознаки теми, без звуку й тексту запитання.','The microphone is optional. Audio stays on the device until the exercise or page changes. Points, badges and missed exercise IDs stay in this browser. The optional online helper sends only numerical topic features to our Vercel server, without audio or the original question.'))+' '+visitsNote()+'</p></section>'}
+ function privacy(){return '<section><h2>'+t('conversation')+'</h2><p>'+esc(L('Mikrofon je volitelný. Aplikace zpracuje zvuk jen na zařízení a odstraní jej při změně úlohy nebo stránky. Na ověřeném účtu ukládáme do Supabase body, data cvičení, čísla úloh a čas posledního pokusu, chyby, splněné rozhovory, studijní cíl a vybranou ikonu. Data slouží k přenosu pokroku mezi zařízeními po dobu existence účtu. Fotka zůstává v tomto prohlížeči. Volitelný online pomocník posílá na vlastní server Vercel pouze číselné příznaky tématu, bez zvuku a původního dotazu.','Микрофон необязателен. Звук остаётся на устройстве до смены задания или страницы. Для синхронизации до удаления аккаунта Supabase хранит баллы, даты занятий, номера заданий, время и результат последней попытки, диалоги, цель и значок. Фото остаётся в браузере. Онлайн-помощник по выбору отправляет на сервер Vercel только числовые признаки темы, без звука и текста вопроса.','Мікрофон необов’язковий. Звук залишається на пристрої до зміни завдання чи сторінки. До видалення облікового запису Supabase зберігає для синхронізації бали, дати занять, номери завдань, час і результат останньої спроби, діалоги, ціль та значок. Фото залишається в браузері. Онлайн-помічник за вибором надсилає на сервер Vercel лише числові ознаки теми, без звуку й тексту запитання.','The microphone is optional. Audio stays on the device until the exercise or page changes. For sync until account deletion, Supabase stores points, study dates, task IDs, latest attempt times and outcomes, completed dialogues, your goal and icon. The photo stays in this browser. The optional online helper sends only numerical topic features to our Vercel server, without audio or the original question.'))+' '+visitsNote()+'</p></section>'}
  function tech(){
   if(location.origin!=='https://czechly-sigma.vercel.app')return '';
   return '<label class="online50"><input id="online50" type="checkbox" '+(network?'checked':'')+'> '+esc(L('Rozpoznat téma online na Czechly. Odešlou se jen číselné příznaky tématu.','Определить тему онлайн на Czechly. Передаются только числовые признаки темы.','Визначити тему онлайн на Czechly. Передаються лише числові ознаки теми.','Identify the topic online on Czechly. Only numerical topic features are sent.'))+'</label>'
@@ -264,7 +273,7 @@ globalThis.createStudio50=()=>{
  root.addEventListener('change',e=>{if(e.target.id==='online50')network=e.target.checked;if(e.target.id==='localAsr50')transcribe=e.target.checked});
  function correction(input){
   const q=clean(input);
-  const known=scenes.flatMap(sceneRows).find(r=>[r.model,...r.variants].some(x=>clean(x)===q));
+  const known=scenes.slice(0,9).flatMap(sceneRows).find(r=>[r.model,...r.variants].some(x=>clean(x)===q));
   const row=known||(/^((já|ja) )?(chtít|chtit|chci|chtěl bych|chtěla bych) (jedn[au] )?(káv[ua]|kav[ua])$/.test(q)?sceneRows(scenes[0])[0]:/^(já )?(jedu v brně|jsem do brna)$/.test(q)?sceneRows(scenes[2])[0]:null);
   if(!row)return null;
   return {text:(known?t('correct')+'\n':'')+labels.model()+'\n'+row.model+'\n\n'+at(row.hint),id:null}
@@ -292,6 +301,7 @@ globalThis.createStudio50=()=>{
  }
  function action(op,id,button){
   const s=session;
+  if(op==='xMessage'){const r=extra51.messageRow(id);if(r)start([r],'talk','msg-'+id)}
   if(op==='xScene'){const scene=scenes.find(v=>v[0]===id);if(scene)start(sceneRows(scene),'talk',id)}
   if(op==='xDict'){
    const pool=shuffle41(listenEntries41(id));

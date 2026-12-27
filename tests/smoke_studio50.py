@@ -66,7 +66,11 @@ with sync_playwright() as pw:
     page.locator('[data-act=xHear].playing41').wait_for()
     click('xClose')
     for lang in ['ru','uk','en','cs']:
-        page.select_option('#lang',lang)
+        if lang=='en':
+            page.goto(base+'?lang=en#conversation')
+            page.locator('.scene50').first.wait_for()
+        else:
+            page.select_option('#lang',lang)
         assert page.locator('.scene50').count()==9
         fit()
     page.set_viewport_size({'width':1280,'height':860})

@@ -37,7 +37,7 @@ function say(t){
  const key=CzechlyClips[t];audio?.pause();$('#warn').textContent='';
  if(!key)return;
  let v=read('voice41','kasandra')==='jirka'?'jirka':'kasandra';
- const a=audio=new Audio('../audio/cs/'+v+'/'+key+'.mp3');a.playbackRate=rate;
+ const a=audio=new Audio((location.hostname==='czechly-cz.github.io'?'../apps/web/public/':'../')+'audio/cs/'+v+'/'+key+'.mp3');a.playbackRate=rate;
  a.play().catch(()=>{if(audio===a){$('#warn').textContent='Connect to the internet to play this example for the first time.';$('#warn').scrollIntoView({block:'nearest'})}})
 }
 root.addEventListener('click',e=>{

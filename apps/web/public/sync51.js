@@ -60,15 +60,15 @@ globalThis.practice51=()=>{
  async function sync(auto=false){
   if(!me?.ageConfirmed||!cloudMode||!online||!net10()){paint();return false}
   const id=me.id,k=key(),dirty=deviceKey33('dirty51');
-  if(flight){const prior=owner;await flight;if(me?.id!==id)return false;if(prior===id&&!read(dirty,false))return true}
-  if(auto&&owner===id&&stamp()-lastPull<45000&&!read(dirty,false))return true;
+  if(flight){const prior=owner;await flight;if(me?.id!==id)return false;if(prior===id&&status==='ok'&&!read(dirty,false))return true}
+  if(auto&&status==='ok'&&owner===id&&stamp()-lastPull<45000&&!read(dirty,false))return true;
   owner=id;status='run';paint();
   const promise=(async()=>{
    try{
     for(let i=0;i<4;i++){
      const rem=await api('practice51','GET',{expectedUser:id});if(me?.id!==id)return false;
      const start=read(k,{}),prefs=planPrefs40(),combined=merge(start,rem.state);
-     if(!combined.plan[0])combined.plan=[1,prefs.track,prefs.goal];
+     if(!combined.plan[0])combined.plan=[1,tracks30.includes(prefs?.track)?prefs.track:'beginner',[1,2,3].includes(prefs?.goal)?prefs.goal:1];
      if(JSON.stringify(merge(rem.state))!==JSON.stringify(combined)||!rem.revision){
       const response=await api('practice51','PUT',{expectedUser:id,revision:rem.revision,state:combined});
       if(me?.id!==id)return false;if(response.conflict)continue
