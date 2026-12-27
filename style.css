@@ -14,3 +14,25 @@ fieldset{border:1px solid var(--border);border-radius:12px;padding:15px;margin:1
 .nav{overflow:auto;scrollbar-width:thin}.nav button{min-height:44px}.hero{background:linear-gradient(125deg,#0a1a3f 12%,#183967 100%);box-shadow:0 12px 30px #102f6220}.card{transition:box-shadow .16s ease}.lesson-card:hover{box-shadow:0 8px 26px #142b5710}.example .button{margin-top:8px;align-self:start}.dictionary-actions{display:flex;flex-wrap:wrap;gap:6px;grid-column:2;grid-row:1/span 3}.admin-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:16px 0}.admin-controls label{flex:1;min-width:145px;display:grid;gap:5px;font-weight:600}.admin-controls select{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:white;color:var(--navy)}progress{width:100%;height:8px;accent-color:var(--blue)}.quiz .options{margin:18px 0}
 @media(max-width:850px){.mobile-nav{padding-bottom:max(8px,env(safe-area-inset-bottom))}.mobile-nav button{min-height:54px}.dictionary-actions{display:flex;grid-row:auto;grid-column:auto}.admin-controls{display:grid;grid-template-columns:1fr 1fr}.admin-controls label:first-child{grid-column:1/-1}.admin-controls .button{grid-column:1/-1}.hero h1{overflow-wrap:anywhere}}
 @media(max-width:400px){.mobile-nav button{font-size:.68rem}.admin-controls{grid-template-columns:1fr}.admin-controls label{grid-column:1/-1}}
+
+/* Czechly 3.3 visual refinement */
+:root{--surface-soft:#edf3ff;--shadow:0 6px 24px #0a1a3f08}
+.card{box-shadow:var(--shadow);border-radius:18px}
+aside{overflow:auto;gap:14px}.nav{gap:2px}.nav button{padding:10px 12px}
+.hero{background:linear-gradient(125deg,#0a1a3f,#173a72);box-shadow:0 12px 30px #0a1a3f22}
+.stat33 strong{display:block;font-size:clamp(28px,4vw,40px);font-weight:750;letter-spacing:-.04em}
+.stat33 p{margin:6px 0;color:var(--muted)}
+.dashboard33{margin:18px 0}.practice33{margin:18px 0}.practice33 li{margin:8px 0}
+.certificate33{text-align:center;padding:32px}.certificate33 img{border-radius:50%}
+progress{width:100%;height:12px;accent-color:var(--blue)}
+html[data-theme=dark]{color-scheme:dark;--navy:#e8efff;--blue:#8eb8ff;--red:#e30f1e;--ice:#10192a;--muted:#a9b8cf;--border:#344259;--white:#1a293e;--surface-soft:#263954;--shadow:0 6px 24px #0003}
+html[data-theme=dark] :is(aside,.topbar,.card,.lang,.option,.field,input,textarea,select,.mobile-nav,.worksheet,.tutor-form,.tutor-chat){background-color:var(--white);color:var(--navy);border-color:var(--border)}
+html[data-theme=dark] :is(.notice,.example,.feedback,.tutor-reply,.button.outline,.button.ghost,.nav button.active,.nav button:hover,.option.selected,.progressbar,.label){background:var(--surface-soft);color:var(--navy);border-color:var(--border)}
+html[data-theme=dark] .button:not(.outline):not(.ghost){background:#2459ac;color:white}
+html[data-theme=dark] .button.red{background:#b91c30}
+html[data-theme=dark] .nav button{color:var(--muted)}
+html[data-theme=dark] .hero{color:white}
+html[data-theme=dark] .tutor-user{background:#2459ac;color:white}
+html[data-theme=dark] .muted{color:var(--muted)}
+@media(max-width:700px){.top-actions{gap:5px}.top-actions .button{padding:7px 10px}.dashboard33{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard33 .card{min-width:0}.content{padding-bottom:105px}}
+@media print{html[data-theme=dark]{color-scheme:light;--navy:#0a1a3f;--white:white;--muted:#44536b}.certificate33{border:2px solid #0a1a3f;box-shadow:none}.no-print{display:none!important}}

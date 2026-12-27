@@ -14,10 +14,10 @@ test('90 new lessons, 900 exercises, 150 distinct phrases, full four-language co
  for(const k of tracks){const track=data.filter(l=>l.track===k);assert.equal(track.length,50);const scheduled=track.filter(l=>l.publishAt).map(l=>l.publishAt);assert.equal(new Set(scheduled.map(x=>x.slice(0,10))).size,scheduled.length);assert.ok(scheduled.every(x=>x.includes('T06:00:00+01:00')))}
 });
 function runtime(){const root={innerHTML:'',addEventListener(){}};const ctx=vm.createContext({document:{querySelector:()=>root,documentElement:{}},window:{addEventListener(){}},location:{hostname:'localhost',search:'?lang=en'},URLSearchParams,localStorage:{getItem(){return null},setItem(){}},data,console});vm.runInContext(code.slice(0,code.lastIndexOf('\n(async()=>')),ctx);const run=s=>vm.runInContext(s,ctx);run('lessons=data;original=data');return {run,root}}
-test('placement, listening, mobile navigation, calendar, dictionary and worksheet work',()=>{
+test('placement, disabled listening, mobile navigation, calendar, dictionary and worksheet work',()=>{
  const {run,root}=runtime();assert.match(run('placementPage32()'),/18 short grammar questions/);
  assert.equal(run('placementResult32(placement32.map(q=>q[3])).last'),'C2');
- assert.equal(run('placementResult32([]).last'),'A1');run('listenStart32("beginner")');assert.equal(run('listen32.rounds.length'),10);assert.match(run('listeningPage32()'),/Play sentence/);
+ assert.equal(run('placementResult32([]).last'),'A1');assert.equal(run('routeList.some(x=>x[0]==="listening")'),false);assert.equal(run('speakButton("test")'),'');
  assert.match(run('dictionaryResults("pracovat z domova")'),/work from home/);
  assert.match(run('current=data.find(l=>l.id==="v32-beginner-01");worksheetPage()'),/Answer key/);
  assert.match(run('morePage32()'),/Install Czechly/);

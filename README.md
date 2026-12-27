@@ -1,7 +1,7 @@
 <div align="center">
   <img src="apps/web/public/logo.webp" alt="Czechly – Čeština každý den" width="160">
 
-  # Czechly 3.2
+  # Czechly 3.3
 
   **Čeština každý den · Чеська мова щодня · Чешский каждый день · Czech every day**
 
@@ -49,6 +49,21 @@ Lekce obsahují pravidla, příklady, překlady a úlohy s okamžitou zpětnou v
 - Slovník s vyhledáváním českých výrazů a příkladových vět.
 - Pracovní listy propojené s lekcemi a knihovnu PDF materiálů; pracovní list lze vytisknout nebo uložit do PDF.
 - Studijní profil, přehled výsledků a pokroku po přihlášení.
+
+## Co přináší Czechly 3.3
+
+- Modernizovaný vzhled, světlý a tmavý režim, navigace v češtině, ukrajinštině, ruštině a angličtině.
+- Studentský přehled podle úrovně, denního cíle a posledních pokusů. Stávající online výsledky se nadále ukládají do Supabase.
+- Osobní slovník s opakováním v časových intervalech, oddělený podle přihlášeného uživatele/hosta v tomto prohlížeči (bez synchronizace).
+- Skládání vět, překlady, deset textových dialogů, závěrečný cvičný test na každé ze tří úrovní (20 otázek, 80 % pro tisk neověřeného osvědčení).
+- Ke všem zobrazeným lekcím přibyl praktický úkol a rozbor vzoru z jejich vlastního obsahu. Počet lekcí a otázek zůstává 150 / 1 500; neproběhla ruční jazyková revize všech 150 lekcí.
+- Administrace: kontrola nedokončeného obsahu, stávající plán publikování, export lekcí do JSON, práce s PDF a správa výsledků studentů.
+- Sdílení: kopírování textu a odkazu na konkrétní lekci na hlavní doméně Vercel; Instagram se obsluhuje ručně, bez API nebo sledování.
+- PWA: cache pouze statického veřejného balíčku po první úspěšné návštěvě. Offline není k dispozici účet ani aktuální obsah z databáze; výsledky v místním režimu nejsou synchronizované.
+- Poslech a syntéza hlasu zůstávají dočasně vypnuté. Online generativní AI není aktivována; původní asistent vyhledává v učivu.
+
+Hlavní web: https://czechly-sigma.vercel.app/ — GitHub Pages zůstává alternativní adresa.
+Podrobnosti: [CZECHLY-3.3](docs/CZECHLY-3.3.md).
 
 ## Co přináší Czechly 3.2
 
@@ -156,7 +171,7 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 - Zásady ochrany osobních údajů a podmínky na webu jsou transparentní pracovní návrhy; před definitivním zveřejněním je nutné prověřit identitu provozovatele, retenci, poskytovatele, export a smazání účtu a správu přístupů.
 - Pomocník vyhledává v připravených lekcích a dialogových scénářích; neodesílá studentův dotaz externímu generativnímu AI poskytovateli. Případná generativní AI vyžaduje samostatné bezpečnostní a věkové posouzení.
 
-## Czechly 3.2 – nové funkce
+## Czechly 3.2 – historické funkce
 
 - 90 tematických lekcí: každá pět příkladů a deset testových pozic (doplňování a výběr). Každá obsahuje čtyři jazykové verze výkladu a vysvětlení.
 - Rozřazovací test: 18 gramatických otázek. Výsledek je orientační doporučení, nikoliv certifikát CEFR ani úplné posouzení dovedností.
