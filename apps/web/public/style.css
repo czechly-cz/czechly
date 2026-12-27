@@ -36,3 +36,5 @@ html[data-theme=dark] .tutor-user{background:#2459ac;color:white}
 html[data-theme=dark] .muted{color:var(--muted)}
 @media(max-width:700px){.top-actions{gap:5px}.top-actions .button{padding:7px 10px}.dashboard33{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard33 .card{min-width:0}.content{padding-bottom:105px}}
 @media print{html[data-theme=dark]{color-scheme:light;--navy:#0a1a3f;--white:white;--muted:#44536b}.certificate33{border:2px solid #0a1a3f;box-shadow:none}.no-print{display:none!important}}
+
+html[data-theme=dark] .hero .bubble:not(.two){background:#fff;color:#0a1a3f}
