@@ -41,7 +41,7 @@ def download(voice, folder):
     if voice == "jirka":
         assert hashlib.sha256(model.read_bytes()).hexdigest() == "9bc0b76bb8f26e1d542bf7ed2ce8a6c764605a5f6edcc7663bd637d0b684c5d9"
     else:
-        assert model.stat().st_size == 63511038
+        assert hashlib.sha256(model.read_bytes()).hexdigest() == "09d08aa23691ed2d53fb3db242cfe82b189adf9c1812dd5fe928b5789ed76df7"
     print("Source", voice, "sha256", hashlib.sha256(model.read_bytes()).hexdigest(), flush=True)
     return model
 

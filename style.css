@@ -130,3 +130,45 @@ html[data-theme=dark]{--menu-accent:#a8c9ff;--menu-icon-bg:#263954;--menu-active
 .account-hero40{display:flex;align-items:center;gap:18px;margin:15px 0}.account-hero40 h2,.account-hero40 p{margin:4px 0}.avatar40{flex:none;display:grid;place-items:center;background:#0a1a3f;color:white;font-size:24px;font-weight:750;width:72px;height:72px;border-radius:50%}.panel>.card.form{margin-bottom:15px}
 .lex40{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}.lex40 h3{margin:7px 0}.lex40 p{margin:7px 0;line-height:1.65}.lex40 small{font-weight:750;color:var(--muted)}.lex-example40{font-weight:600}.recall40{margin:18px 0}.recall40 h3{margin-top:22px}.recall-row40{border-bottom:1px solid var(--border);padding:11px 0}.recall-row40 summary{cursor:pointer;line-height:1.5;font-weight:600}.recall-row40 p{margin:10px 0}.admin-preview40{border:2px solid var(--blue);background:var(--surface-soft)}.queue40 .item{flex-wrap:wrap}
 @media(max-width:600px){.study-hero40{padding:18px;gap:12px}.goal40{min-width:78px;padding:9px}.goal40 strong{font-size:25px}.plan-controls40,.dict-filter40{grid-template-columns:1fr}.dashboard40{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard40 .card{padding:14px}.plan-item40{flex-wrap:wrap}.lex40{grid-template-columns:1fr;gap:4px}.activity40{gap:4px}.activity40 small{font-size:10px}}
+
+/* Czech voice comparison and listening practice */
+.listen41{max-width:1000px;margin:0 auto}
+.listen41>h2{font-size:clamp(20px,2.1vw,25px);letter-spacing:-.025em;margin:28px 0 15px}
+.voice-panel41{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:25px;align-items:end;padding:clamp(20px,3vw,32px);border-radius:20px;background:linear-gradient(112deg,#0a1a3f 12%,#103876);color:white}
+.voice-panel41 p{font-size:14px;line-height:1.55;color:#d4e5ff;margin:0 0 10px;font-weight:600}
+.voice-panel41 h2{color:#fff;font-size:clamp(20px,2.1vw,28px);line-height:1.28;letter-spacing:-.025em;text-wrap:balance;margin:0 0 20px}
+.voice-picks41,.speed41>div{display:flex;gap:9px;flex-wrap:wrap}
+.voice-panel41 button{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;line-height:1.2;min-height:45px;padding:10px 18px;border:1px solid #ffffff60;background:#ffffff0a;border-radius:12px;color:#fff}
+.voice-panel41 button:hover{background:#ffffff22}
+.voice-panel41 button[aria-pressed=true]{background:white;color:#09285b;border-color:#fff}
+.voice-panel41 button:focus-visible{outline:3px solid #9ed5ff}
+.speed41>div{gap:0;align-items:center;background:#081e45;border:1px solid #ffffff52;border-radius:12px}
+.speed41 button{padding:10px 13px;border:0;min-height:43px;background:none;border-radius:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.pick41 i,.button.play41 i{display:inline-block;width:11px;height:12px;background:currentColor;clip-path:polygon(5% 0,100% 50%,5% 100%);flex:none}
+.pick41[aria-pressed=true] i{background:#d30d26}
+button.playing41 i{clip-path:inset(5% 0 round 2px)}
+button.loading41 i{clip-path:none;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;background:transparent!important;animation:rotate41 .8s linear infinite}
+@keyframes rotate41{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){button.loading41 i{animation:none}}
+.button.play41{gap:8px;min-height:39px;margin:6px 6px 6px 0}
+.listen41 .button.play41{min-height:44px}
+.listen41 .speech-error41,.speech-error41{margin:8px 0;font-size:14px;line-height:1.45;color:var(--navy);font-weight:600}
+.voice-panel41 .speech-error41{color:#ffdcde;flex-basis:100%}
+.credits41{margin:24px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.credits41 summary{cursor:pointer;min-height:35px;font-weight:600}
+.credits41 a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.sound-card41{display:flex;flex-direction:column;align-items:start}
+.sound-card41 h3{margin:0 0 4px;color:var(--blue)}
+.sound-card41 p{margin:6px 0;line-height:1.55}
+.sound-card41 p:last-of-type{margin-bottom:13px}
+.sound-card41 .button.play41{margin-top:auto;margin-bottom:0}
+@media(max-width:680px){
+ .voice-panel41{grid-template-columns:minmax(0,1fr);gap:18px}
+ .voice-panel41 button{min-width:0;flex:1;padding:10px 8px;min-height:44px}
+ .voice-panel41 h2{margin-bottom:15px}
+ .speed41 p{margin-bottom:6px}
+ .voice-picks41{gap:8px}
+ .voice-picks41 button{font-size:14px}
+ .speed41 button{font-size:14px}
+ .button.play41{min-height:44px}
+}

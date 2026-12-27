@@ -1,14 +1,57 @@
 'use strict';
 // Public assets only. Never cache requests to API, Supabase or OAuth callbacks.
-const CACHE='czechly-public-study-4.0', PDF_CACHE='czechly-pdf-mobile-1';
-const PUBLIC=['./','./index.html','./app.html','./app.js?v=study40','./style.css?v=study40','./cloud.js?v=study40','./manifest.webmanifest','./logo.webp','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./lessons.json','./lessons32-beginner.json','./lessons32-advanced.json','./lessons32-profi.json'];
+const CACHE='czechly-public-voice-4.1', PDF_CACHE='czechly-pdf-mobile-1';
+const PUBLIC=['./','./index.html','./app.html','./app.js?v=voice41','./style.css?v=voice41','./cloud.js?v=voice41','./clips-cs.js?v=voice41','./manifest.webmanifest','./logo.webp','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./lessons.json','./lessons32-beginner.json','./lessons32-advanced.json','./lessons32-profi.json'];
 const PDF=['beginner-ru','beginner-uk','beginner-en','advanced-ru','advanced-uk','advanced-en','practice24-ru','practice24-uk','practice24-en','v3-register','v3-motion','v3-gender'].map(x=>'./pdf/czechly-'+x+'.pdf');
 const publicUrls=new Set(PUBLIC.map(p=>new URL(p,self.registration.scope).href)),pdfUrls=new Set(PDF.map(p=>new URL(p,self.registration.scope).href));
+// Only the public, manifest-listed files get stored after first playback.
+// Fetch a complete short MP3 once, then serve byte ranges for mobile players.
+importScripts('./clips-cs.js?v=voice41');
+const speechIds41=new Set(Object.values(self.CzechlyClips));
+const speechRoot41=new URL('./audio/cs/',self.registration.scope).href;
+function publicClip41(url){
+ if(!url.startsWith(speechRoot41))return false;
+ const match=/^(?:kasandra|jirka)\/([a-f0-9]{20})\.mp3$/.exec(url.slice(speechRoot41.length));
+ return !!match&&speechIds41.has(match[1]);
+}
+const inFlight41=new Map();
+async function wholeClip41(url){
+ let store;
+ try{
+  store=await caches.open('czechly-speech-41');
+  const hit=await store.match(url);
+  if(hit)return hit;
+ }catch{}
+ const full=await fetch(url,{credentials:'omit',redirect:'error'});
+ if(full.status===200&&/^audio\/(mpeg|mp3)\b/i.test(full.headers.get('Content-Type')||'')){
+  try{if(store)await store.put(url,full.clone())}catch{}
+ }
+ return full;
+}
+async function playClip41(req){
+ const url=req.url;
+ if(!inFlight41.has(url))inFlight41.set(url,wholeClip41(url).finally(()=>inFlight41.delete(url)));
+ let res;
+ try{res=(await inFlight41.get(url)).clone()}catch{return new Response(null,{status:503})}
+ const spec=req.headers.get('Range');
+ if(!spec||res.status!==200)return res;
+ const m=/^bytes=(\d*)-(\d*)$/i.exec(spec);
+ if(!m||(!m[1]&&!m[2]))return res;
+ const bytes=await res.arrayBuffer(),n=bytes.byteLength;
+ const first=m[1]?Number(m[1]):Math.max(0,n-Number(m[2]));
+ const last=m[1]&&m[2]?Math.min(n-1,Number(m[2])):n-1;
+ if(first>last||first>=n)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
+ return new Response(bytes.slice(first,last+1),{status:206,headers:{
+  'Content-Range':'bytes '+first+'-'+last+'/'+n,'Content-Length':String(last-first+1),
+  'Content-Type':'audio/mpeg','Accept-Ranges':'bytes'
+ }});
+}
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(PUBLIC)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('czechly-public-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
  if(req.method!=='GET'||u.origin!==self.location.origin)return;
+ if(publicClip41(u.href)){event.respondWith(playClip41(req));return}
  if(req.mode==='navigate'&&(u.pathname===new URL(self.registration.scope).pathname||u.pathname===new URL('./index.html',self.registration.scope).pathname||u.pathname===new URL('./app.html',self.registration.scope).pathname)){
   if(u.searchParams.has('code')||u.searchParams.has('error')||u.searchParams.has('token'))return;
   event.respondWith(fetch(req).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));return;

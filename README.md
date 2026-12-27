@@ -16,11 +16,20 @@
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
 
+## České hlasy v poslechu
+
+[Poslech a výslovnost](https://czechly-sigma.vercel.app/#pronunciation) nabízí dvě syntetické nahrávky pro každou z 967 položek. Porovnejte [Kasandru](https://czechly-sigma.vercel.app/audio/cs/kasandra/5637227cba2ca514b89b.mp3) a [Jirku](https://czechly-sigma.vercel.app/audio/cs/jirka/5637227cba2ca514b89b.mp3) na stejné větě. Výchozí je Kasandra. Volba hlasu a rychlosti (0,75× / 1× / 1,15×) platí pro tento prohlížeč. PWA uchovává přehrané veřejné soubory v mezipaměti podle dostupného místa. Nevyžaduje mikrofon ani živé hlasové API. U nových textů bez MP3 může být k dispozici zvlášť označený hlas zařízení.
+
+- Generátor [Piper](https://github.com/OHF-Voice/piper1-gpl), [Piper Voices](https://huggingface.co/rhasspy/piper-voices). České modely medium (22 050 Hz) se na telefon nestahují.
+- [Kasandra](https://huggingface.co/rhasspy/piper-voices/tree/main/cs/cs_CZ/kasandra/medium) © Ondřej Šimek, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Jirka](https://huggingface.co/rhasspy/piper-voices/blob/main/cs/cs_CZ/jirka/medium/MODEL_CARD) využívá dataset CC0. Modely zůstaly beze změny. Výstup prošel úpravou tempa, vložením pauz u dvojic slov, normalizací a převodem do MP3.
+- Zdrojové věty pocházejí z veřejného učiva v repozitáři. Při úpravě zdrojů spusťte `node scripts/voice-lines.mjs` a pro přegenerování nahrávek spusťte ručně workflow **Build Czech listening audio** na aktualizované větvi `audio/czech-voices-v1`. Zkontrolujte nové nahrávky a změny před sloučením. Nahrávky pro nové položky v editoru Supabase se samy negenerují.
+- Kontroly `node scripts/voice-lines.mjs --check` a `python3 scripts/voice-build.py check` ověřují shodu katalogu a souborů. `tests/smoke_voice41.py` přehrává obě ukázky i po vypnutí sítě.
+
 ## Czechly 4.0
 - Můj profil: nastavení uživatelského jména, cíle a úrovně studia; žádný veřejný profil.
 - Studijní plán doporučuje nejslabší již dokončené lekce a následně nové lekce; statistiky vycházejí z posledních výsledků, nikoli kompletní historie.
 - Přihlášené dokončené testy se ukládají do místní fronty podle účtu a po připojení odesílají přes zabezpečenou SQL funkci `supabase/study-40.sql`. Hosté mají jen místní výsledky; nezaložená nebo neověřená relace není obnovována offline.
-- Slovník, doplňující procvičování a náhled obsahu pro editory. Výslovnost: textová cvičení a pouze dostupný místní český hlas; bez externí služby.
+- Slovník, doplňující procvičování a náhled obsahu pro editory. Výslovnost doplňují předem vytvořené české nahrávky.
 - Mobilní start vykresluje rozhraní před načítáním lekcí a Supabase; požadavky mají časový limit. PWA nadále ukládá jen veřejné soubory do cache.
 
 ## O projektu
@@ -67,7 +76,7 @@ Lekce obsahují pravidla, příklady, překlady a úlohy s okamžitou zpětnou v
 - Administrace: kontrola nedokončeného obsahu, stávající plán publikování, export lekcí do JSON, práce s PDF a správa výsledků studentů.
 - Sdílení: kopírování textu a odkazu na konkrétní lekci na hlavní doméně Vercel; Instagram se obsluhuje ručně, bez API nebo sledování.
 - PWA: veřejné vestavěné lekce po první úspěšné návštěvě, volitelný balíček 12 PDF. Slovník účtu se synchronizuje po připojení; offline výsledky cvičení zůstávají místní.
-- Poslech a syntéza hlasu zůstávají dočasně vypnuté. Online generativní AI není aktivována; původní asistent vyhledává v učivu.
+- Online generativní AI není aktivována; původní asistent vyhledává v učivu.
 
 Hlavní web: https://czechly-sigma.vercel.app/ — GitHub Pages zůstává alternativní adresa.
 Podrobnosti: [CZECHLY-3.3](docs/CZECHLY-3.3.md).
@@ -191,7 +200,7 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 ## Další vývoj
 
 - [x] 150 lekcí a 1 500 testových položek
-- [x] Orientační rozřazovací test, poslech přes místní český hlas, kalendář správce a mobilní navigace
+- [x] Orientační rozřazovací test, poslech přes dva předem vytvořené české hlasy, kalendář správce a mobilní navigace
 - [ ] Generativní online AI (posouzení poskytovatele, bez platební metody nebo placené služby)
 - [x] Tři výukové úrovně, čtyři jazykové verze
 - [x] Slovník, knihovna materiálů a pracovní listy

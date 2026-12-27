@@ -1,11 +1,5 @@
 name: Build Czech listening audio
 on:
-  push:
-    branches: [audio/czech-voices-v1]
-    paths:
-      - .github/workflows/voices.yml
-      - scripts/voice-build.py
-      - apps/web/public/clips-cs.js
   workflow_dispatch:
 permissions:
   contents: read
