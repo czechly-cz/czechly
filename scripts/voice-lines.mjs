@@ -20,6 +20,9 @@ for(const file of ['lessons.json','lessons32-beginner.json','lessons32-advanced.
   for(const [text] of [...lesson.examples,...(lesson.vocabulary||[])])lines.add(text);
  }
 }
+vm.runInContext(fs.readFileSync(base+"en/course.js","utf8"),ctx);
+for(const r of ctx.FirstCzech.letters)lines.add(r[1]);
+for(const lesson of ctx.FirstCzech.lessons)for(const r of lesson.slice(3,6))lines.add(r[0]);
 const index={};
 for(const line of lines){
  if(typeof line!=='string'||!line.trim()||line.length>300)throw Error('Invalid public speech line');

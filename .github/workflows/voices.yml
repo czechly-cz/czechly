@@ -6,6 +6,7 @@ on:
     paths:
       - 'apps/web/public/lessons*.json'
       - 'apps/web/public/scenes.js'
+      - 'apps/web/public/en/course.js'
       - 'apps/web/public/app.js'
       - 'scripts/voice-*'
       - '.github/workflows/voices.yml'
