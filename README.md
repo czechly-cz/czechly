@@ -1,28 +1,38 @@
 <div align="center">
   <img src="apps/web/public/logo.webp" alt="Czechly – Čeština každý den" width="160">
 
-  # Czechly 4.0 · Mobile PWA
+  # Czechly 5.0 · Konverzace a diktáty
 
   **Čeština každý den · Чеська мова щодня · Чешский каждый день · Czech every day**
 
   Bezplatný vzdělávací projekt pro všechny, kteří se učí česky jako cizí jazyk.
 
-  [Otevřít Czechly – GitHub Pages](https://czechly-cz.github.io/czechly/) ·
-  [Vercel](https://czechly-sigma.vercel.app/) ·
-  [Lekce](https://czechly-cz.github.io/czechly/#beginner) ·
-  [Slovník](https://czechly-cz.github.io/czechly/#dictionary) ·
-  [Materiály](https://czechly-cz.github.io/czechly/#materials)
+  [Otevřít Czechly](https://czechly-sigma.vercel.app/) ·
+  [Mluv nahlas](https://czechly-sigma.vercel.app/?lang=cs#conversation) ·
+  [Lekce](https://czechly-sigma.vercel.app/#beginner) ·
+  [Slovník](https://czechly-sigma.vercel.app/#dictionary) ·
+  [Materiály](https://czechly-sigma.vercel.app/#materials)
 
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
 
+## Vyzkoušej Czechly 5.0
+
+- V [Konverzacích](https://czechly-sigma.vercel.app/?lang=cs#conversation) vyber jednu z devíti situací od kavárny po veřejnou debatu. Každá obsahuje tři otázky, vzory, přijímané varianty a vysvětlení ve čtyřech jazycích. Zůstává i původních deset krátkých dialogů s výběrem odpovědi.
+- Zkus třeba odpověď „Já chtít jednu kávu“. Porovnej ji se vzorem a zopakuj větu. Aplikace porovnává text s připravenými variantami. Další formulace mohou být správné. Výslovnost s ukázkou porovnáváš sám.
+- Mikrofon je dobrovolný. Nahrávka zůstává v paměti stránky nejvýše po dobu dané otázky. Jedna nahrávka trvá maximálně 20 sekund. Místní přepis je volitelný a závisí na podpoře češtiny v zařízení. Bez něj napiš odpověď. Aplikace nespouští vzdálené rozpoznávání řeči.
+- V [Poslechu](https://czechly-sigma.vercel.app/?lang=cs#pronunciation) zkus diktát z pěti vět na jedné ze tří úrovní A1–A2, B1–B2 nebo C1–C2. Velikost písmen a běžná interpunkce nerozhodují, diakritika ano.
+- [Profil](https://czechly-sigma.vercel.app/?lang=cs#account) nabízí denní výzvu, odznaky, body, opakování chyb a soubor pro denní připomínku v kalendáři zařízení. Každá správná úloha má jednou denně hodnotu 10 XP. Den se mění o pražské půlnoci. Herní pokrok je vázaný na prohlížeč a účet nebo hosta. Při odstranění dat webu se ztratí. Výsledky dokončených lekcí a slovník mají vlastní synchronizaci.
+- [Pomocník](https://czechly-sigma.vercel.app/?lang=cs#ai) nabízí vysvětlení z publikovaného učiva, vybrané opravy a volitelnou online klasifikaci tématu. Vlastní funkce Vercel `api/coach.js` dostane jen číselné příznaky vybraných slov, z nichž lze odvodit téma. Nepřijímá nahrávky. Bez připojení běží stejné porovnání v prohlížeči. Generativní model není zapnutý.
+- Administrátor uvidí počty profilů, posledních výsledků, aktivních studentů a souhrnnou úspěšnost. Statistiky návštěv zahrnují pouze účty, které v profilu zapnou sdílení data. Vypnutí záznam odstraní. SQL změna je v `supabase/stats-50.sql`. Funkce používají oprávnění volajícího a databázová pravidla přístupu.
+
 ## České hlasy v poslechu
 
-[Poslech a výslovnost](https://czechly-sigma.vercel.app/#pronunciation) nabízí dvě syntetické nahrávky pro každou z 967 položek. Porovnejte [Kasandru](https://czechly-sigma.vercel.app/audio/cs/kasandra/5637227cba2ca514b89b.mp3) a [Jirku](https://czechly-sigma.vercel.app/audio/cs/jirka/5637227cba2ca514b89b.mp3) na stejné větě. Výchozí je Kasandra. Volba hlasu a rychlosti (0,75× / 1× / 1,15×) platí pro tento prohlížeč. PWA uchovává přehrané veřejné soubory v mezipaměti podle dostupného místa. Nevyžaduje mikrofon ani živé hlasové API. U nových textů bez MP3 může být k dispozici zvlášť označený hlas zařízení.
+[Poslech a výslovnost](https://czechly-sigma.vercel.app/#pronunciation) nabízí dvě syntetické nahrávky pro každou z 1 000 položek. Porovnejte [Kasandru](https://czechly-sigma.vercel.app/audio/cs/kasandra/5637227cba2ca514b89b.mp3) a [Jirku](https://czechly-sigma.vercel.app/audio/cs/jirka/5637227cba2ca514b89b.mp3) na stejné větě. Výchozí je Kasandra. Volba hlasu a rychlosti (0,75× / 1× / 1,15×) platí pro tento prohlížeč. PWA uchovává přehrané veřejné soubory v mezipaměti podle dostupného místa. Nevyžaduje mikrofon ani živé hlasové API. U nových textů bez MP3 může být k dispozici zvlášť označený hlas zařízení.
 
 - Generátor [Piper](https://github.com/OHF-Voice/piper1-gpl), [Piper Voices](https://huggingface.co/rhasspy/piper-voices). České modely medium (22 050 Hz) se na telefon nestahují.
 - [Kasandra](https://huggingface.co/rhasspy/piper-voices/tree/main/cs/cs_CZ/kasandra/medium) © Ondřej Šimek, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Jirka](https://huggingface.co/rhasspy/piper-voices/blob/main/cs/cs_CZ/jirka/medium/MODEL_CARD) využívá dataset CC0. Modely zůstaly beze změny. Výstup prošel úpravou tempa, vložením pauz u dvojic slov, normalizací a převodem do MP3.
-- Zdrojové věty pocházejí z veřejného učiva v repozitáři. Při úpravě zdrojů spusťte `node scripts/voice-lines.mjs` a pro přegenerování nahrávek spusťte ručně workflow **Build Czech listening audio** na aktualizované větvi `audio/czech-voices-v1`. Zkontrolujte nové nahrávky a změny před sloučením. Nahrávky pro nové položky v editoru Supabase se samy negenerují.
+- Zdrojové věty pocházejí z veřejného učiva v repozitáři. Po změně veřejných lekcí nebo dialogů v hlavní větvi spustí GitHub Actions úlohu **Build Czech listening audio**. Doplní chybějící MP3 a index do větve `audio/generated-<run_id>` ke kontrole. Větev `audio/czech-voices-v1` lze použít k přípravě a ověření nahrávek už před vydáním. Pro publikaci je třeba sloučit index a nahrávky společně. Nahrávky pro nové položky v editoru Supabase se samy negenerují.
 - Kontroly `node scripts/voice-lines.mjs --check` a `python3 scripts/voice-build.py check` ověřují shodu katalogu a souborů. `tests/smoke_voice41.py` přehrává obě ukázky i po vypnutí sítě.
 
 ## Czechly 4.0
@@ -52,9 +62,9 @@ Czechly pomáhá studentům osvojit si praktickou češtinu: porozumět gramatic
 
 | Úroveň | Lekce | Zaměření |
 |---|---:|---|
-| [Začátečníci – A1–A2](https://czechly-cz.github.io/czechly/#beginner) | 50 | Základní slovní zásoba, slovesa, skloňování a každodenní situace. |
-| [Pokročilí – B1–B2](https://czechly-cz.github.io/czechly/#advanced) | 50 | Souvětí, slovesný vid, pády a přirozená komunikace. |
-| [Profi – C1–C2](https://czechly-cz.github.io/czechly/#profi) | 50 | Stylistika, argumentace, odborné a formální vyjadřování. |
+| [Začátečníci – A1–A2](https://czechly-sigma.vercel.app/#beginner) | 50 | Základní slovní zásoba, slovesa, skloňování a každodenní situace. |
+| [Pokročilí – B1–B2](https://czechly-sigma.vercel.app/#advanced) | 50 | Souvětí, slovesný vid, pády a přirozená komunikace. |
+| [Profi – C1–C2](https://czechly-sigma.vercel.app/#profi) | 50 | Stylistika, argumentace, odborné a formální vyjadřování. |
 
 Lekce obsahují pravidla, příklady, překlady a úlohy s okamžitou zpětnou vazbou. Nové lekce kombinují pět doplňovacích úloh a pět úloh na rozpoznání správné formy.
 
@@ -100,7 +110,7 @@ Pracovní list a slovník se zobrazují podle dostupných publikovaných lekcí.
 
 | Služba | Stav |
 |---|---|
-| GitHub Pages | **Aktivní** – hlavní veřejný web |
+| GitHub Pages | Alternativní statická adresa |
 | Supabase (EU) | **Aktivní** – databáze, Auth, role, pokrok a publikační plán |
 | Google OAuth | Podporováno; dostupnost podle konfigurace Auth. Celý přihlašovací tok ověřit autorizovaným testovacím účtem. |
 | E-mail a heslo | Podporováno v Supabase Auth |
@@ -111,9 +121,9 @@ Pracovní list a slovník se zobrazují podle dostupných publikovaných lekcí.
 
 Přihlášení, registrace a obnova hesla závisejí na skutečném nastavení Supabase Auth, ověření e-mailu a doručování zpráv. Před veřejným oznámením těchto funkcí je nutné ověřit kompletní uživatelský tok. Správce má přístup k editorské administraci podle přidělené role; nová registrace roli správce automaticky nezískává.
 
-### Vercel – druhý hosting
+### Hlavní web na Vercelu
 
-Soubor [vercel.json](vercel.json) připravuje statické nasazení z `apps/web/public`. **Účet Vercel Hobby a projekt Czechly jsou založeny. První produkční statické nasazení z větve `main` má stav READY. Git nasazování je v konfiguraci povoleno pouze pro větev `main`; jiné větve se automaticky nenasazují.** Nebyla objednána žádná doména ani placená služba.
+Soubor [vercel.json](vercel.json) publikuje `apps/web/public` a funkci `api/coach.js`. **Účet Vercel Hobby a projekt Czechly jsou založeny. První produkční statické nasazení z větve `main` má stav READY. Git nasazování je v konfiguraci povoleno pouze pro větev `main`; jiné větve se automaticky nenasazují.** Nebyla objednána žádná doména ani placená služba.
 
 Přidělená a ověřená adresa je [czechly-sigma.vercel.app](https://czechly-sigma.vercel.app/). Server vrací HTTP 200. Adresa `czechly.vercel.app` nebyla ověřena. Cloudový režim je vyhrazen pouze pro oba přesné HTTPS originy. OAuth návratová adresa se vybírá podle aktuálního originu; Supabase musí povolit obě přesné URL. Uživatelé mají společný účet a uložený pokrok, na každém originu se ale přihlašují zvlášť. Skutečné přihlášení a obnovu hesla musí ještě ověřit oprávněný uživatel.
 
@@ -122,7 +132,7 @@ Přidělená a ověřená adresa je [czechly-sigma.vercel.app](https://czechly-s
 - **Frontend:** statické HTML, CSS a JavaScript; doplňkový projekt Next.js.
 - **Produkční backend:** Supabase (PostgreSQL, Auth, RLS a Edge Function).
 - **Alternativní lokální vývoj:** NestJS, Prisma, PostgreSQL, Node.js 22.
-- **Nasazení a kontroly:** GitHub Pages a GitHub Actions.
+- **Nasazení a kontroly:** GitHub Actions a Vercel.
 
     apps/web/public/     frontend, lekce, logo a PDF
     apps/api/            lokální NestJS API a Prisma migrace
@@ -172,7 +182,9 @@ npm run build -w apps/api
 npm run build -w apps/web
 node --check apps/web/public/app.js
 node --check apps/web/public/cloud.js
-node --test tests/cloud-auth.test.mjs tests/english.test.mjs tests/features32.test.mjs
+node --test tests/{cloud-auth,english,features32,features33,mobile10,start40,voice41,studio50}.test.mjs
+node scripts/voice-lines.mjs --check
+python3 scripts/voice-build.py check
 ```
 
 GitHub Actions navíc ověřuje migrace a seed v PostgreSQL, API, oprávnění, administraci a základní výuku v Chromium. Mock testy Auth nenahrazují end-to-end ověření skutečného přihlášení.
@@ -198,6 +210,9 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 - Online generativní AI je záměrně neaktivní. Vercel Gateway nabízí kredity zdarma, ale jejich aktivace vyžaduje platnou platební metodu; žádná nebyla přidána. Dosavadní pomocník používá obsah lekcí.
 
 ## Další vývoj
+
+- [x] Konverzace, diktáty, automatická příprava chybějících MP3 pro veřejné zdroje, opakování chyb a odznaky
+- [x] Volitelné statistiky návštěv a přehled výsledků pro správce
 
 - [x] 150 lekcí a 1 500 testových položek
 - [x] Orientační rozřazovací test, poslech přes dva předem vytvořené české hlasy, kalendář správce a mobilní navigace
