@@ -81,6 +81,19 @@ globalThis.CzechlyCloud=(()=>{
   if(path==='auth/register'){if(!registration)throw Error('Registration not yet open');if(!data.age15)throw Error('15+');if(data.password.length<8)throw Error('Password must have at least 8 characters');let s=await request('/auth/v1/signup?redirect_to='+enc(redirect),'POST',{email:data.email,password:data.password,data:{age15:true}},{},false);if(s.access_token){persist(null);throw Error('Email verification must be enabled in Supabase')}return {pending:true}}
   if(path==='auth/logout'){try{await request('/auth/v1/logout','POST')}finally{persist(null)}return {}}
   if(path==='lessons'||path==='admin/lessons'&&method==='GET'){let arr=await rows('lessons','select=id,payload,published,publish_at&order=id'+(path==='lessons'?'&published=eq.true&or=(publish_at.is.null,publish_at.lte.'+enc(new Date().toISOString())+')':''));return arr.map(r=>({...r.payload,id:r.id,published:r.published,publishAt:r.publish_at}))}
+  if(path==='practice51'){
+   const u=await user();if(!u?.ageConfirmed||data?.expectedUser!==u.id)throw Error('Account changed');
+   const path51='/rest/v1/czechly_practice_51',filter='user_id=eq.'+enc(u.id);
+   if(method==='GET'){const rows=await request(path51+'?select=state,revision&'+filter);return rows[0]||{state:{},revision:null}}
+   if(method!=='PUT'||!data.state||data.state.v!==51||!Array.isArray(data.state.scenes)||JSON.stringify(data.state).length>510000)throw Error('Invalid snapshot');
+   const revision=crypto.randomUUID(),state=data.state;let result;
+   if(data.revision===null)result=await request(path51+'?on_conflict=user_id','POST',{user_id:u.id,state,revision},{Prefer:'resolution=ignore-duplicates,return=representation'});
+   else {
+    if(!/^[a-f0-9-]{36}$/i.test(data.revision||''))throw Error('Revision needed');
+    result=await request(path51+'?'+filter+'&revision=eq.'+enc(data.revision),'PATCH',{state,revision},{Prefer:'return=representation'});
+   }
+   return result?.[0]||{conflict:true};
+  }
   if(path==='vocabulary'){
    const u=await user();if(!u?.ageConfirmed||data?.expectedUser!==u.id)throw Error('Account changed or profile incomplete');
    const filter='user_id=eq.'+enc(u.id);
