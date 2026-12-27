@@ -1,7 +1,7 @@
 'use strict';
 // Created before the app boots. The functions below read the active user and language at render time.
 globalThis.createStudio50=()=>{
- let session=null,rec=null,url='',note='',ownPlaying=null,stats=null,visit=null,visitPending=false,visitOwner=null;
+ let transcribe=false,session=null,rec=null,url='',note='',ownPlaying=null,stats=null,visit=null,visitPending=false,visitOwner=null;
  const scenes=globalThis.Scenes50||[];
  const at=a=>a[transIndex()]||a[0];
  const labels={
@@ -93,7 +93,7 @@ globalThis.createStudio50=()=>{
  function topRender(){render();window.scrollTo(0,0)}
  function reset(){cancelMic();discard();stop41();session=null;note=''}
  function page(){
-  if(session?.owner!==key())reset();
+  if(session&&session.owner!==key())reset();
   if(!session)return hub();
   const s=session,r=s.rows[s.i],name=s.kind==='review'?labels.review():s.kind==='dict'?labels.dict():at(s.rows[0].place);
   const title='<div class="head50">'+btn('‹ '+t('conversation'),'xClose','ghost small')+'<b>'+esc(name)+'</b><span>'+Math.min(s.i+1,s.rows.length)+' / '+s.rows.length+'</span></div>';
@@ -130,10 +130,12 @@ globalThis.createStudio50=()=>{
   topRender()
  }
  function micPanel(){
+  const optional=typeof globalThis.SpeechRecognition?.available==='function'&&'processLocally' in SpeechRecognition.prototype;
+  const toggle=optional?'<label class="online50"><input type="checkbox" id="localAsr50" '+(transcribe?'checked':'')+' '+(rec?'disabled':'')+'> '+esc(L('Zkusit místní přepis češtiny v tomto zařízení','Попробовать расшифровку чешского на устройстве','Спробувати розпізнавання чеської на пристрої','Try on-device Czech transcription'))+'</label>':'';
   const allowed=!!globalThis.navigator?.mediaDevices?.getUserMedia&&!!globalThis.MediaRecorder;
   const label=rec?.starting?L('Čekám na mikrofon…','Ожидаю микрофон…','Очікую на мікрофон…','Waiting for microphone…'):rec?L('Zastavit','Остановить','Зупинити','Stop'):L('Nahrát odpověď','Записать ответ','Записати відповідь','Record answer');
   const help=L('Až 20 sekund. Zvuk zůstane v zařízení do další otázky. Pokud chybí místní přepis, napiš svou odpověď.','До 20 секунд. Запись хранится на устройстве до следующего вопроса. Если нет локальной расшифровки, введи ответ.','До 20 секунд. Запис залишається на пристрої до наступного запитання. Без локальної транскрипції введи відповідь.','Up to 20 seconds. Audio stays on this device until the next question. Type your answer if local transcription is unavailable.');
-  return '<div id="mic50">'+(allowed&&!session.feedback?'<button class="button '+(rec?'red':'outline')+'" data-act="xMic">'+icon('mic')+esc(label)+'</button><small>'+esc(help)+'</small>':!allowed?'<small>'+esc(L('Mikrofon není dostupný. Odpověď můžeš napsat.','Микрофон недоступен. Напиши ответ.','Мікрофон недоступний. Напиши відповідь.','Microphone unavailable. Type your reply.'))+'</small>':'')+(url?'<audio id="myAudio50" aria-label="'+labels.answer()+'" controls controlslist="nodownload" src="'+esc(url)+'"></audio>'+btn(L('Smazat nahrávku','Удалить запись','Видалити запис','Delete recording'),'xDelete','ghost small'):'')+'<small role="status">'+esc(note)+'</small></div>'
+  return '<div id="mic50">'+(allowed&&!session.feedback?'<button class="button '+(rec?'red':'outline')+'" data-act="xMic">'+icon('mic')+esc(label)+'</button><small>'+esc(help)+'</small>'+toggle:!allowed?'<small>'+esc(L('Mikrofon není dostupný. Odpověď můžeš napsat.','Микрофон недоступен. Напиши ответ.','Мікрофон недоступний. Напиши відповідь.','Microphone unavailable. Type your reply.'))+'</small>':'')+(url?'<audio id="myAudio50" aria-label="'+labels.answer()+'" controls controlslist="nodownload" src="'+esc(url)+'"></audio>'+btn(L('Smazat nahrávku','Удалить запись','Видалити запис','Delete recording'),'xDelete','ghost small'):'')+'<small role="status">'+esc(note)+'</small></div>'
  }
  function paintMic(){const el=$('#mic50');if(el&&session)el.outerHTML=micPanel()}
  function discard(){ownPlaying?.pause();ownPlaying=null;if(url)URL.revokeObjectURL(url);url=''}
@@ -153,7 +155,7 @@ globalThis.createStudio50=()=>{
   stop41();discard();note='';
   const job=rec={starting:true,parts:[],initial:session.draft};paintMic();
   try{
-   const engine=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition;
+   const engine=transcribe?globalThis.SpeechRecognition:null;
    const local=engine&&'processLocally' in engine.prototype&&typeof engine.available==='function'
     ?Promise.resolve().then(()=>engine.available({langs:['cs-CZ'],processLocally:true})).catch(()=>null):null;
    job.stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
@@ -170,7 +172,7 @@ globalThis.createStudio50=()=>{
     else job.finalTimer=setTimeout(()=>finishMic(job),1300)
    };
    mr.start();job.starting=false;job.timer=setTimeout(()=>stopMic(job),20000);paintMic();
-   if(await local!=='available'||rec!==job||job.stopping)return;
+   if((await local)!=='available'||rec!==job||job.stopping)return;
    try{
     const asr=job.asr=new engine();asr.lang='cs-CZ';asr.processLocally=true;
     if(asr.processLocally!==true){job.asr=null;return}
@@ -259,7 +261,7 @@ globalThis.createStudio50=()=>{
   return '<label class="online50"><input id="online50" type="checkbox" '+(network?'checked':'')+'> '+esc(L('Rozpoznat téma online na Czechly. Odešlou se jen číselné příznaky tématu.','Определить тему онлайн на Czechly. Передаются только числовые признаки темы.','Визначити тему онлайн на Czechly. Передаються лише числові ознаки теми.','Identify the topic online on Czechly. Only numerical topic features are sent.'))+'</label>'
  }
  let network=false,seq=0;
- root.addEventListener('change',e=>{if(e.target.id==='online50')network=e.target.checked});
+ root.addEventListener('change',e=>{if(e.target.id==='online50')network=e.target.checked;if(e.target.id==='localAsr50')transcribe=e.target.checked});
  function correction(input){
   const q=clean(input);
   const known=scenes.flatMap(sceneRows).find(r=>[r.model,...r.variants].some(x=>clean(x)===q));
@@ -312,8 +314,8 @@ globalThis.createStudio50=()=>{
   }
  }
  function beforeAudio(){if(rec){cancelMic();paintMic()}ownPlaying?.pause()}
- function leave(){reset();seq++;network=false}
- let visitDate="";function onAccount(){const date=me?.id+today();if(date!==visitDate){visitDate=date;return visits()}}
+ function leave(){reset();seq++;network=false;transcribe=false}
+ let visitDate="";function onAccount(){if(visitPending)return;const date=me?.id+today();if(date!==visitDate){visitDate=date;return visits()}}
  return {onAccount,page,dictMenu,personal,prefs,admin,loadStats,visits,privacy,action,check,reset,leave,dailyBox,tech,ask,beforeAudio,
    active:()=>!!session,clearChat:()=>{seq++},mark,calendar,streak,correction,sceneRows,findRow,data}
 };
