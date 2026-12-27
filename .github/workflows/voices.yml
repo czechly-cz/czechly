@@ -1,0 +1,63 @@
+name: Build Czech listening audio
+on:
+  push:
+    branches: [audio/czech-voices-v1]
+    paths:
+      - .github/workflows/voices.yml
+      - scripts/voice-build.py
+      - apps/web/public/clips-cs.js
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.repository == 'czechly-cz/czechly' && github.ref == 'refs/heads/audio/czech-voices-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [jirka, kasandra]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: piper-tts==1.9.2 lameenc==1.8.1 mutagen==1.47.0
+      - run: python scripts/voice-build.py "${{ matrix.voice }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ matrix.voice }}
+          path: voice-out/${{ matrix.voice }}/*.mp3
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+  stage-audio:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-jirka
+          path: apps/web/public/audio/cs/jirka
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-kasandra
+          path: apps/web/public/audio/cs/kasandra
+      - name: Validate and stage only MP3 clips on the audio branch
+        run: |
+          python3 scripts/voice-build.py check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- 'apps/web/public/audio/cs/jirka/*.mp3' 'apps/web/public/audio/cs/kasandra/*.mp3'
+          if ! git diff --cached --quiet; then
+            git commit -qm "Generate Czechly study audio with Piper Jirka and Kasandra"
+            git push origin HEAD:refs/heads/audio/czech-voices-v1
+          fi
+          git rev-parse HEAD
