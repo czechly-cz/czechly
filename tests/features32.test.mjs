@@ -20,7 +20,7 @@ test('placement, disabled listening, mobile navigation, calendar, dictionary and
  assert.equal(run('placementResult32([]).last'),'A1');assert.equal(run('routeList.some(x=>x[0]==="listening")'),false);assert.equal(run('speakButton("test")'),'');
  assert.match(run('dictionaryResults("pracovat z domova")'),/work from home/);
  assert.match(run('current=data.find(l=>l.id==="v32-beginner-01");worksheetPage()'),/Answer key/);
- assert.match(run('morePage32()'),/Install Czechly/);
+ assert.match(run('morePage32()'),/Mobile app &amp; offline/);
  run('online=true;me={role:"admin"};adminItems=data;admin32.track="profi";admin32.state="scheduled"');
  assert.ok(run('adminList32().every(l=>l.track==="profi"&&!due(l))'));
  assert.match(run('calendarPage32()'),/Publishing calendar/);

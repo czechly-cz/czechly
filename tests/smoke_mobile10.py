@@ -12,6 +12,21 @@ with sync_playwright() as p:
     page.get_by_role('heading',name='Mobile app & offline').wait_for()
     assert page.locator('.mobile-nav button').count()==5
     assert page.locator('.mobile-nav [data-act="go:saved"]').is_visible()
+    page.locator('.mobile-nav [data-act="go:more"]').click()
+    page.get_by_role('heading',name='More',exact=True).wait_for()
+    assert page.locator('.menu-grid11 .menu-section11').count()==4
+    for route in ['home','practice','saved','profile','more']:
+        assert page.locator('.menu-grid11 [data-act="go:'+route+'"]').count()==0
+    assert not page.locator('aside').is_visible()
+    page.set_viewport_size({'width':800,'height':812})
+    assert not page.locator('aside').is_visible()
+    assert page.locator('.mobile-nav').is_visible()
+    page.set_viewport_size({'width':1024,'height':812})
+    assert page.locator('aside').is_visible()
+    assert not page.locator('.mobile-nav').is_visible()
+    page.set_viewport_size({'width':375,'height':812})
+    page.locator('.menu-grid11 [data-act="go:mobile"]').click()
+    page.get_by_role('heading',name='Mobile app & offline').wait_for()
     page.evaluate('navigator.serviceWorker.ready')
     page.wait_for_function('navigator.serviceWorker.controller !== null')
     page.get_by_role('button',name='Download PDF pack').click()

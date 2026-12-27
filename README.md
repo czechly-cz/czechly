@@ -216,7 +216,7 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 ## Czechly Mobile 1.0
 
 - [Mobilní aplikace a offline](https://czechly-sigma.vercel.app/#mobile): iOS Safari → Sdílet → Přidat na plochu; Android Chrome → Instalovat aplikaci / Přidat na plochu.
-- Spodní navigace: studium, cvičení, uložené fráze, pokrok a další nástroje; stejné logo a doména.
+- Navigace: na desktopu čtyři skupiny (výuka, trénink a testy, studijní pomůcky, účet a projekt). Na mobilu pět spodních karet a sekce Více bez opakovaných hlavních odkazů. Administrace se v produkčním menu zobrazuje pouze oprávněným účtům.
 - Offline: první úspěšná návštěva uloží veřejné soubory a vestavěný obsah, 12 PDF se stahuje na vyžádání. Soukromé API odpovědi a přihlašovací callbacky nejsou v cache.
 - Supabase: migrace `supabase/mobile-10.sql` přidává osobní slovník s RLS a revizemi. Účet vyžaduje ověřenou relaci a potvrzený věk. Změny slovníku čekají na zařízení během výpadku; při offline startu bez ověřené relace se používá host. Výsledky offline cvičení se neodesílají.
 - Žádná nová placená služba. Prohlížeč může offline cache odstranit. Pokrok dokončený online nadále ukládá stávající Supabase.
