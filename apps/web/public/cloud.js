@@ -17,13 +17,17 @@ globalThis.CzechlyCloud=(()=>{
  function persist(s){session=s;try{s?localStorage.setItem(storage,JSON.stringify(s)):localStorage.removeItem(storage)}catch{}}
  async function request(path,method='GET',body,extra={},auth=true){
   if(auth&&session?.refresh_token&&session.expires_at<Date.now()/1000+60&&path!='/auth/v1/token?grant_type=refresh_token'){
-   try{let s=await request('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:session.refresh_token},{},false);setSession(s)}catch{persist(null)}
+   try{let s=await request('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:session.refresh_token},{},false);setSession(s)}catch(e){if([400,401,403].includes(e.status))persist(null);else throw e}
   }
   const headers={apikey:key,'Content-Type':'application/json',...extra};
   if(auth&&session?.access_token)headers.Authorization='Bearer '+session.access_token;
-  const r=await fetch(url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body)});
-  if(!r.ok){let e=await r.json().catch(()=>({}));throw Error(e.msg||e.message||e.error_description||('HTTP '+r.status))}
-  if(r.status===204)return null;const payload=await r.text();return payload.trim()?JSON.parse(payload):null;
+  const ctl=typeof AbortController==='function'?new AbortController():null;
+  const timer=ctl?setTimeout(()=>ctl.abort(),12000):null;
+  try{
+   const r=await fetch(url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),...(ctl?{signal:ctl.signal}:{})});
+   if(!r.ok){let e=await r.json().catch(()=>({}));const error=Error(e.msg||e.message||e.error_description||('HTTP '+r.status));error.status=r.status;throw error}
+   if(r.status===204)return null;const payload=await r.text();return payload.trim()?JSON.parse(payload):null;
+  }finally{if(timer!==null)clearTimeout(timer)}
  }
  function setSession(s){if(s?.access_token)persist({...s,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600)});}
  let onboarding=false,callbackMessage='';
@@ -92,6 +96,11 @@ globalThis.CzechlyCloud=(()=>{
     result=await request('/rest/v1/czechly_vocab?'+filter+'&revision=eq.'+enc(data.revision),'PATCH',{entries,revision},{Prefer:'return=representation'});
    }
    return result?.[0]||{conflict:true};
+  }
+  if(path==='progress/sync'&&method==='POST'){
+   const u=await user();if(!u?.ageConfirmed||data?.expectedUser!==u.id)throw Error('Account changed or profile incomplete');
+   if(typeof data.lessonId!=='string'||data.lessonId.length>150||!Array.isArray(data.answers)||!Array.isArray(data.prompts)||data.answers.length!==data.prompts.length||data.answers.length>200||data.answers.some(x=>typeof x!=='string'||x.length>2000)||!Number.isFinite(Date.parse(data.completedAt)))throw Error('Invalid attempt');
+   return request('/rest/v1/rpc/czechly_sync_attempt','POST',{p_lesson:data.lessonId,p_answers:data.answers,p_prompts:data.prompts,p_completed:data.completedAt});
   }
   if(path==='progress'){const u=await user();if(!u)return [];let arr=await rows('progress','select=*&user_id=eq.'+u.id);return arr.map(p=>({lessonId:p.lesson_id,score:p.score,maxScore:p.max_score,updatedAt:p.updated_at}))}
   if(path==='materials'){let arr=await rows('materials','select=*&order=created_at.desc');return arr.map(m=>({...m,href:url+'/storage/v1/object/public/czechly-pdf/'+encodeURIComponent(m.path)}))}

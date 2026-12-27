@@ -31,6 +31,8 @@ with sync_playwright() as p:
     page.get_by_role('heading',name='Sentence structure').wait_for()
     assert page.locator('.practice33').count()==1
     page.goto(url+'?lang=en#listening')
+    page.get_by_role('heading',name='Listening & pronunciation').wait_for()
+    page.goto(url+'?lang=en#home')
     page.get_by_role('heading',name='Speak Czech. Without fear.').wait_for()
     assert not page.locator('[data-act="go:listening"]').count()
     page.evaluate('navigator.serviceWorker.ready')
@@ -42,5 +44,5 @@ with sync_playwright() as p:
     page.locator('[data-act="lesson:sentence"]').wait_for()
     assert not errors, errors
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    print('PASS: dark theme, saved vocabulary, review, games, exam, direct share link, listening disabled, public offline app.')
+    print('PASS: dark theme, saved vocabulary, review, games, exam, direct share link, pronunciation route, public offline app.')
     browser.close()

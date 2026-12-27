@@ -1,7 +1,7 @@
 'use strict';
 // Public assets only. Never cache requests to API, Supabase or OAuth callbacks.
-const CACHE='czechly-public-mobile-1.1-nav', PDF_CACHE='czechly-pdf-mobile-1';
-const PUBLIC=['./','./index.html','./app.html','./app.js?v=nav11','./style.css?v=nav11','./cloud.js?v=nav11','./manifest.webmanifest','./logo.webp','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./lessons.json','./lessons32-beginner.json','./lessons32-advanced.json','./lessons32-profi.json'];
+const CACHE='czechly-public-study-4.0', PDF_CACHE='czechly-pdf-mobile-1';
+const PUBLIC=['./','./index.html','./app.html','./app.js?v=study40','./style.css?v=study40','./cloud.js?v=study40','./manifest.webmanifest','./logo.webp','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./lessons.json','./lessons32-beginner.json','./lessons32-advanced.json','./lessons32-profi.json'];
 const PDF=['beginner-ru','beginner-uk','beginner-en','advanced-ru','advanced-uk','advanced-en','practice24-ru','practice24-uk','practice24-en','v3-register','v3-motion','v3-gender'].map(x=>'./pdf/czechly-'+x+'.pdf');
 const publicUrls=new Set(PUBLIC.map(p=>new URL(p,self.registration.scope).href)),pdfUrls=new Set(PDF.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(PUBLIC)).then(()=>self.skipWaiting())));

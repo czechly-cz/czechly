@@ -1,7 +1,7 @@
 <div align="center">
   <img src="apps/web/public/logo.webp" alt="Czechly – Čeština každý den" width="160">
 
-  # Czechly 3.3 · Mobile 1.0
+  # Czechly 4.0 · Mobile PWA
 
   **Čeština každý den · Чеська мова щодня · Чешский каждый день · Czech every day**
 
@@ -15,6 +15,13 @@
 
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
+
+## Czechly 4.0
+- Můj profil: nastavení uživatelského jména, cíle a úrovně studia; žádný veřejný profil.
+- Studijní plán doporučuje nejslabší již dokončené lekce a následně nové lekce; statistiky vycházejí z posledních výsledků, nikoli kompletní historie.
+- Přihlášené dokončené testy se ukládají do místní fronty podle účtu a po připojení odesílají přes zabezpečenou SQL funkci `supabase/study-40.sql`. Hosté mají jen místní výsledky; nezaložená nebo neověřená relace není obnovována offline.
+- Slovník, doplňující procvičování a náhled obsahu pro editory. Výslovnost: textová cvičení a pouze dostupný místní český hlas; bez externí služby.
+- Mobilní start vykresluje rozhraní před načítáním lekcí a Supabase; požadavky mají časový limit. PWA nadále ukládá jen veřejné soubory do cache.
 
 ## O projektu
 
