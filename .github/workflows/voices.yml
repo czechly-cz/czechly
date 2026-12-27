@@ -1,36 +1,57 @@
 name: Build Czech listening audio
 on:
   workflow_dispatch:
+  push:
+    branches: [main, audio/czech-voices-v1]
+    paths:
+      - 'apps/web/public/lessons*.json'
+      - 'apps/web/public/scenes.js'
+      - 'apps/web/public/app.js'
+      - 'scripts/voice-*'
+      - '.github/workflows/voices.yml'
 permissions:
   contents: read
+concurrency:
+  group: speech-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   render:
-    if: github.repository == 'czechly-cz/czechly' && github.ref == 'refs/heads/audio/czech-voices-v1'
+    if: github.repository == 'czechly-cz/czechly' && (github.ref == 'refs/heads/audio/czech-voices-v1' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        voice: [jirka, kasandra]
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - run: node scripts/voice-lines.mjs
+      - id: diff
+        run: |
+          if ! git diff --quiet -- apps/web/public/clips-cs.js || ! python3 scripts/voice-build.py check; then
+            echo changed=yes >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.diff.outputs.changed == 'yes'
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
+      - if: steps.diff.outputs.changed == 'yes'
+        run: |
           python -m pip install --only-binary=:all: piper-tts==1.9.2 lameenc==1.8.1 mutagen==1.47.0
-      - run: python scripts/voice-build.py "${{ matrix.voice }}"
-      - uses: actions/upload-artifact@v4
+          python scripts/voice-build.py jirka
+          python scripts/voice-build.py kasandra
+          cp clips-cs.js voice-out/
+      - if: steps.diff.outputs.changed == 'yes'
+        uses: actions/upload-artifact@v4
         with:
-          name: voice-${{ matrix.voice }}
-          path: voice-out/${{ matrix.voice }}/*.mp3
+          name: voice-delta
+          path: voice-out/
           compression-level: 0
           retention-days: 1
           if-no-files-found: error
   stage-audio:
     needs: render
+    if: needs.render.outputs.changed == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -39,20 +60,26 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: voice-jirka
-          path: apps/web/public/audio/cs/jirka
-      - uses: actions/download-artifact@v4
-        with:
-          name: voice-kasandra
-          path: apps/web/public/audio/cs/kasandra
-      - name: Validate and stage only MP3 clips on the audio branch
+          name: voice-delta
+          path: voice-out
+      - name: Validate recordings and stage for review
         run: |
+          node scripts/voice-lines.mjs
+          cmp clips-cs.js voice-out/clips-cs.js
+          for name in jirka kasandra; do
+            if [ -d "voice-out/$name" ]; then
+              cp voice-out/"$name"/*.mp3 "apps/web/public/audio/cs/$name/"
+            fi
+          done
           python3 scripts/voice-build.py check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- 'apps/web/public/audio/cs/jirka/*.mp3' 'apps/web/public/audio/cs/kasandra/*.mp3'
+          git add -- clips-cs.js apps/web/public/clips-cs.js 'apps/web/public/audio/cs/jirka/*.mp3' 'apps/web/public/audio/cs/kasandra/*.mp3'
           if ! git diff --cached --quiet; then
-            git commit -qm "Generate Czechly study audio with Piper Jirka and Kasandra"
-            git push origin HEAD:refs/heads/audio/czech-voices-v1
+            target="audio/generated-${GITHUB_RUN_ID}"
+            if [ "$GITHUB_REF" = refs/heads/audio/czech-voices-v1 ]; then target=audio/czech-voices-v1; fi
+            git commit -qm "Generate missing Czechly recordings and index"
+            git push origin "HEAD:refs/heads/$target"
+            echo "Review $target before publishing" >> "$GITHUB_STEP_SUMMARY"
           fi
           git rev-parse HEAD

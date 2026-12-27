@@ -12,6 +12,8 @@ vm.runInContext(source.slice(0,stop),ctx);
 const lines=new Set(['Příští středu pojedu vlakem do Brna.']);
 const extra=vm.runInContext('[...lex40.flatMap(x=>[x[0],x[6]]),...dictionaryWords30.map(x=>x[1]),...pronunciation40().map(x=>x[1]),...dialogues.flatMap(d=>[d.prompt,d.options[d.answer],d.reply])]',ctx);
 for(const line of extra)lines.add(line);
+vm.runInContext(fs.readFileSync(base+'scenes.js','utf8'),ctx);
+for(const scene of ctx.Scenes50)for(const [cue,response] of scene[3]){lines.add(cue);lines.add(response)}
 for(const file of ['lessons.json','lessons32-beginner.json','lessons32-advanced.json','lessons32-profi.json']){
  for(const lesson of JSON.parse(fs.readFileSync(base+file,'utf8'))){
   if(!lesson.published)continue;

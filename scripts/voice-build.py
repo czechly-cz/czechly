@@ -86,17 +86,21 @@ def synthesize(model, line):
 def render(name, target):
     from piper_tts import PiperVoice
     index = read_index()
+    missing = {line:key for line,key in index.items() if not (VOICE_PATH / name / (key + ".mp3")).is_file()}
     target.mkdir(parents=True, exist_ok=True)
+    if not missing:
+        print("All recordings are present")
+        return
     with tempfile.TemporaryDirectory() as tmp:
         model = PiperVoice.load(str(download(name, Path(tmp))))
         seconds = 0
-        for n, (line, key) in enumerate(index.items(), 1):
+        for n, (line, key) in enumerate(missing.items(), 1):
             audio, duration = synthesize(model, line)
             (target / (key + ".mp3")).write_bytes(audio)
             seconds += duration
             if n % 100 == 0:
                 print(f"{name}: {n}/{len(index)}", flush=True)
-        print(f"{name}: {len(index)} validated MP3 clips, {seconds:.1f} seconds", flush=True)
+        print(f"{name}: {len(missing)} validated MP3 clips, {seconds:.1f} seconds", flush=True)
 
 
 def check():
@@ -105,7 +109,7 @@ def check():
     for name in VOICES:
         folder = VOICE_PATH / name
         assert folder.is_dir() and not folder.is_symlink()
-        assert {file.name for file in folder.iterdir()} == expected
+        assert expected.issubset({file.name for file in folder.iterdir()})
         for file in folder.iterdir():
             assert not file.is_symlink() and file.is_file() and re.fullmatch(r"[a-f0-9]{20}\.mp3", file.name)
             assert 1800 <= file.stat().st_size <= 405000
