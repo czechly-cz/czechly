@@ -1,7 +1,7 @@
 <div align="center">
   <img src="apps/web/public/logo.webp" alt="Czechly – Čeština každý den" width="160">
 
-  # Czechly 3.3
+  # Czechly 3.3 · Mobile 1.0
 
   **Čeština každý den · Чеська мова щодня · Чешский каждый день · Czech every day**
 
@@ -54,12 +54,12 @@ Lekce obsahují pravidla, příklady, překlady a úlohy s okamžitou zpětnou v
 
 - Modernizovaný vzhled, světlý a tmavý režim, navigace v češtině, ukrajinštině, ruštině a angličtině.
 - Studentský přehled podle úrovně, denního cíle a posledních pokusů. Stávající online výsledky se nadále ukládají do Supabase.
-- Osobní slovník s opakováním v časových intervalech, oddělený podle přihlášeného uživatele/hosta v tomto prohlížeči (bez synchronizace).
+- Osobní slovník s opakováním v časových intervalech, oddělený podle přihlášeného uživatele/hosta v tomto prohlížeči (synchronizace s účtem v Mobile 1.0).
 - Skládání vět, překlady, deset textových dialogů, závěrečný cvičný test na každé ze tří úrovní (20 otázek, 80 % pro tisk neověřeného osvědčení).
 - Ke všem zobrazeným lekcím přibyl praktický úkol a rozbor vzoru z jejich vlastního obsahu. Počet lekcí a otázek zůstává 150 / 1 500; neproběhla ruční jazyková revize všech 150 lekcí.
 - Administrace: kontrola nedokončeného obsahu, stávající plán publikování, export lekcí do JSON, práce s PDF a správa výsledků studentů.
 - Sdílení: kopírování textu a odkazu na konkrétní lekci na hlavní doméně Vercel; Instagram se obsluhuje ručně, bez API nebo sledování.
-- PWA: cache pouze statického veřejného balíčku po první úspěšné návštěvě. Offline není k dispozici účet ani aktuální obsah z databáze; výsledky v místním režimu nejsou synchronizované.
+- PWA: veřejné vestavěné lekce po první úspěšné návštěvě, volitelný balíček 12 PDF. Slovník účtu se synchronizuje po připojení; offline výsledky cvičení zůstávají místní.
 - Poslech a syntéza hlasu zůstávají dočasně vypnuté. Online generativní AI není aktivována; původní asistent vyhledává v učivu.
 
 Hlavní web: https://czechly-sigma.vercel.app/ — GitHub Pages zůstává alternativní adresa.
@@ -178,7 +178,7 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 - Poslech: místní česká syntéza řeči, pokud ji prohlížeč a zařízení nabízejí. Nejde o nahrávky rodilého mluvčího; zvuk ani mikrofon se neodesílá externě.
 - Slovník: 150 tematických frází, postupně dostupných společně s lekcemi. Pracovní listy lze tisknout nebo uložit jako PDF; původních 12 PDF zůstává.
 - Administrace: filtry podle úrovně a stavu, vyhledávání a kalendář budoucích publikací. Stávající databázová oprávnění zůstávají.
-- Mobilní web: přístup k nástrojům a manifest pro přidání na plochu podporovaného zařízení; nejde o aplikaci z obchodu ani offline režim.
+- Mobilní web: instalovatelná PWA s offline vestavěnými lekcemi a volitelným PDF balíčkem; nejde o aplikaci z obchodu.
 - Online generativní AI je záměrně neaktivní. Vercel Gateway nabízí kredity zdarma, ale jejich aktivace vyžaduje platnou platební metodu; žádná nebyla přidána. Dosavadní pomocník používá obsah lekcí.
 
 ## Další vývoj
@@ -212,3 +212,12 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 <div align="center">
   <strong>Czechly · Čeština každý den</strong>
 </div>
+
+## Czechly Mobile 1.0
+
+- [Mobilní aplikace a offline](https://czechly-sigma.vercel.app/#mobile): iOS Safari → Sdílet → Přidat na plochu; Android Chrome → Instalovat aplikaci / Přidat na plochu.
+- Spodní navigace: studium, cvičení, uložené fráze, pokrok a další nástroje; stejné logo a doména.
+- Offline: první úspěšná návštěva uloží veřejné soubory a vestavěný obsah, 12 PDF se stahuje na vyžádání. Soukromé API odpovědi a přihlašovací callbacky nejsou v cache.
+- Supabase: migrace `supabase/mobile-10.sql` přidává osobní slovník s RLS a revizemi. Účet vyžaduje ověřenou relaci a potvrzený věk. Změny slovníku čekají na zařízení během výpadku; při offline startu bez ověřené relace se používá host. Výsledky offline cvičení se neodesílají.
+- Žádná nová placená služba. Prohlížeč může offline cache odstranit. Pokrok dokončený online nadále ukládá stávající Supabase.
+- Testy: `node --test tests/mobile10.test.mjs tests/cloud-auth.test.mjs`, browser smoke `tests/smoke_mobile10.py`.

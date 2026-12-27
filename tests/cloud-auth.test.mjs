@@ -8,7 +8,7 @@ function boot(settings={disable_signup:false,external:{email:true,google:false}}
  const calls=[],store=new Map(),sessionStore=new Map(Object.entries(opts.session||{})),locations=[];
  const ctx={URLSearchParams,encodeURIComponent,Date,JSON,console,crypto:webcrypto,TextEncoder,Uint8Array,btoa,location:{origin:opts.origin??'https://czechly-cz.github.io',hash:'',search:opts.search||'',pathname:opts.pathname??'/czechly/',assign:v=>locations.push(v)},history:{replaceState:(_,__,v)=>locations.push(v)},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},sessionStorage:{getItem:k=>sessionStore.get(k),setItem:(k,v)=>sessionStore.set(k,v),removeItem:k=>sessionStore.delete(k)},fetch:async(url,options)=>{
   calls.push({url,options});
-  let value=url.endsWith('/settings')?settings:url.includes('/czechly_lessons?')?[]:url.includes('grant_type=password')||url.includes('grant_type=pkce')||url.includes('username-login')?{access_token:'test',refresh_token:'refresh',expires_in:3600}:url.endsWith('/user')?{id:'00000000-0000-0000-0000-000000000001'}:url.includes('/czechly_roles?')?(opts.role?[{role:opts.role}]:[]):url.includes('/czechly_profiles?')?[]:{user:{id:'test'}};
+  let value=url.endsWith('/settings')?settings:url.includes('/czechly_lessons?')?[]:url.includes('grant_type=password')||url.includes('grant_type=pkce')||url.includes('username-login')?{access_token:'test',refresh_token:'refresh',expires_in:3600}:url.endsWith('/user')?{id:'00000000-0000-0000-0000-000000000001'}:url.includes('/czechly_roles?')?(opts.role?[{role:opts.role}]:[]):url.includes('/czechly_profiles?')?(opts.ageConfirmed?[{age_confirmed:true}]:[]):url.includes('/czechly_vocab?')?(opts.vocab||[]):{user:{id:'test'}};
   return {ok:true,status:options.method==='POST'&&url.includes('/rest/v1/czechly_profiles?')?201:200,json:async()=>value,text:async()=>options.method==='POST'&&url.includes('/rest/v1/czechly_profiles?')?'':JSON.stringify(value)};
  }};
  vm.createContext(ctx);vm.runInContext(code,ctx);
@@ -93,4 +93,16 @@ test('unrelated Vercel deployments and GitHub Pages origins cannot initiate clou
 test('Vercel PKCE callback stays at the root on the same origin',async()=>{
  const {c,locations}=boot(undefined,{origin:'https://czechly-sigma.vercel.app',pathname:'/',search:'?code=example',session:{'czechly:pkce':'example-verifier'}});
  await c.api('health');assert.equal(locations.at(-1),'/#profile');
+});
+
+test('vocabulary uses verified account, revision check, and never accepts a different account',async()=>{
+ const id='00000000-0000-0000-0000-000000000001',revision='00000000-0000-0000-0000-000000000002';
+ const {c,calls}=boot(undefined,{ageConfirmed:true,vocab:[{entries:{},revision}]});
+ await assert.rejects(c.api('vocabulary','GET',{expectedUser:id}),/Account changed/);
+ await c.api('auth/login','POST',{email:'test@example.invalid',password:'example-password'});
+ await assert.rejects(c.api('vocabulary','GET',{expectedUser:'other'}),/Account changed/);
+ assert.equal((await c.api('vocabulary','GET',{expectedUser:id})).revision,revision);
+ await c.api('vocabulary','PUT',{expectedUser:id,entries:{test:{due:123,stage:1}},revision});
+ const call=calls.at(-1);assert.equal(call.options.method,'PATCH');assert.match(call.url,/user_id=eq\./);assert.match(call.url,/revision=eq\./);
+ await assert.rejects(c.api('vocabulary','PUT',{expectedUser:id,entries:{test:{due:123,stage:99}},revision}),/Invalid vocabulary entries/);
 });

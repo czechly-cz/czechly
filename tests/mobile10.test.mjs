@@ -1,0 +1,30 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const base='apps/web/public/';
+const source=fs.readFileSync(base+'app.js','utf8');
+function env(){
+ const memory=new Map(),root={innerHTML:'',addEventListener(){}};
+ let row={entries:{server:{due:100,stage:2}},revision:'one'},calls=0;
+ const ctx=vm.createContext({document:{querySelector:s=>s==='#app'?root:null,documentElement:{dataset:{}}},window:{addEventListener(){}},location:{hostname:'localhost',search:'?lang=en'},URLSearchParams,localStorage:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},navigator:{onLine:true},CzechlyCloud:{trustedOrigin:true,async api(path,method,data){assert.equal(path,'vocabulary');assert.equal(data.expectedUser,'account-a');if(method==='GET')return structuredClone(row);calls++;if(calls===1){row.entries.other={due:200,stage:1};row.revision='two';return {conflict:true}}assert.equal(data.revision,row.revision);row={entries:structuredClone(data.entries),revision:'three'};return structuredClone(row)}},console});
+ vm.runInContext(source.slice(0,source.lastIndexOf('\n(async()=>')),ctx);
+ const run=s=>vm.runInContext(s,ctx);return {run,row:()=>row,calls:()=>calls};
+}
+test('mobile menu, manifest, offline PDFs and versioned public assets',()=>{
+ const {run}=env();assert.match(run('nav(true)'),/go:saved/);assert.match(run('mobilePage10()'),/Czechly Mobile 1.0/);assert.match(run('mobilePage10()'),/Offline exercises remain on-device/);
+ const m=JSON.parse(fs.readFileSync(base+'manifest.webmanifest','utf8'));assert.equal(m.display,'standalone');assert.equal(m.scope,'./');assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);for(const i of m.icons)assert.ok(fs.existsSync(base+i.src));
+ assert.equal(run('pack10.length'),12);for(const p of JSON.parse(run('JSON.stringify(pack10)')))assert.ok(fs.existsSync(base+p.slice(2)));
+ const sw=fs.readFileSync(base+'sw.js','utf8');assert.match(sw,/pdfUrls.has/);assert.match(sw,/publicUrls.has/);assert.match(sw,/searchParams.has\('code'\)/);
+ for(const name of ['app.js','cloud.js','style.css'])assert.ok(sw.includes(name+'?v=mobile10'));
+});
+test('offline queue is per account, retries conflict without overwriting other device, removal syncs',async()=>{
+ const {run,row,calls}=env();run('me={id:"account-a",ageConfirmed:true};online=false;saveVocab10({local:{due:123,stage:1}},"local")');assert.equal(run('pending10("account-a").local.stage'),1);
+ run('me={id:"account-b",ageConfirmed:true}');assert.equal(run('Object.keys(saved33()).length'),0);assert.equal(run('Object.keys(pending10("account-b")).length'),0);
+ run('me={id:"account-a",ageConfirmed:true};online=true');assert.equal(await run('syncVocab10()'),true);assert.equal(calls(),2);assert.equal(row().entries.local.stage,1);assert.equal(row().entries.other.stage,1);assert.equal(row().entries.server.stage,2);assert.equal(run('Object.keys(pending10("account-a")).length'),0);
+ run('online=false;const v10=saved33();delete v10.local;saveVocab10(v10,"local");online=true');assert.equal(await run('syncVocab10()'),true);assert.equal(Object.hasOwn(row().entries,'local'),false);assert.equal(Object.keys(row().entries).length,2);
+});
+test('migration grants only owner access; no service key or private caching',()=>{
+ const sql=fs.readFileSync('supabase/mobile-10.sql','utf8');assert.match(sql,/enable row level security/);assert.match(sql,/revoke all .* anon, authenticated/);assert.equal((sql.match(/user_id=\(select auth.uid\(\)\)/g)||[]).length,8);
+ assert.doesNotMatch(fs.readFileSync(base+'sw.js','utf8'),/c\.put\(/);
+});

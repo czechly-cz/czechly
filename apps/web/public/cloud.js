@@ -77,6 +77,22 @@ globalThis.CzechlyCloud=(()=>{
   if(path==='auth/register'){if(!registration)throw Error('Registration not yet open');if(!data.age15)throw Error('15+');if(data.password.length<8)throw Error('Password must have at least 8 characters');let s=await request('/auth/v1/signup?redirect_to='+enc(redirect),'POST',{email:data.email,password:data.password,data:{age15:true}},{},false);if(s.access_token){persist(null);throw Error('Email verification must be enabled in Supabase')}return {pending:true}}
   if(path==='auth/logout'){try{await request('/auth/v1/logout','POST')}finally{persist(null)}return {}}
   if(path==='lessons'||path==='admin/lessons'&&method==='GET'){let arr=await rows('lessons','select=id,payload,published,publish_at&order=id'+(path==='lessons'?'&published=eq.true&or=(publish_at.is.null,publish_at.lte.'+enc(new Date().toISOString())+')':''));return arr.map(r=>({...r.payload,id:r.id,published:r.published,publishAt:r.publish_at}))}
+  if(path==='vocabulary'){
+   const u=await user();if(!u?.ageConfirmed||data?.expectedUser!==u.id)throw Error('Account changed or profile incomplete');
+   const filter='user_id=eq.'+enc(u.id);
+   if(method==='GET'){const a=await rows('vocab','select=entries,revision&'+filter);return a[0]||{entries:{},revision:null}}
+   if(method!=='PUT'||!data.entries||Array.isArray(data.entries)||typeof data.entries!=='object')throw Error('Invalid vocabulary');
+   const items=Object.entries(data.entries);
+   if(items.length>500||items.some(([k,v])=>!k||k.length>400||!v||!Number.isSafeInteger(v.due)||v.due<0||!Number.isInteger(v.stage)||v.stage<0||v.stage>5))throw Error('Invalid vocabulary entries');
+   const entries=Object.fromEntries(items.map(([k,v])=>[k,{due:v.due,stage:v.stage}]));
+   const revision=crypto.randomUUID();let result;
+   if(data.revision===null)result=await request('/rest/v1/czechly_vocab?on_conflict=user_id','POST',{user_id:u.id,entries,revision},{Prefer:'resolution=ignore-duplicates,return=representation'});
+   else {
+    if(!/^[a-f0-9-]{36}$/i.test(data.revision||''))throw Error('Invalid revision');
+    result=await request('/rest/v1/czechly_vocab?'+filter+'&revision=eq.'+enc(data.revision),'PATCH',{entries,revision},{Prefer:'return=representation'});
+   }
+   return result?.[0]||{conflict:true};
+  }
   if(path==='progress'){const u=await user();if(!u)return [];let arr=await rows('progress','select=*&user_id=eq.'+u.id);return arr.map(p=>({lessonId:p.lesson_id,score:p.score,maxScore:p.max_score,updatedAt:p.updated_at}))}
   if(path==='materials'){let arr=await rows('materials','select=*&order=created_at.desc');return arr.map(m=>({...m,href:url+'/storage/v1/object/public/czechly-pdf/'+encodeURIComponent(m.path)}))}
   if(path.startsWith('lessons/')&&(path.endsWith('/check')||path.endsWith('/complete'))){
