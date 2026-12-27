@@ -113,6 +113,15 @@ globalThis.CzechlyCloud=(()=>{
    await request('/rest/v1/czechly_progress?on_conflict=user_id,lesson_id','POST',{user_id:u.id,lesson_id:id,score,max_score:l.questions.length,updated_at:new Date().toISOString()},{Prefer:'resolution=merge-duplicates'});return {score};
   }
   if(path==='profile/setup'){let u=await user();if(!u||!data.age15)throw Error('15+');await request('/rest/v1/czechly_profiles?on_conflict=user_id','POST',{user_id:u.id,username:String(data.username).toLowerCase(),age_confirmed:true},{Prefer:'resolution=merge-duplicates'});return user()}
+  if(path==='admin/stats'){
+   const u=await user();if(u?.role!=='admin')throw Error('Forbidden');
+   return request('/rest/v1/rpc/czechly_admin_stats_50','POST',{});
+  }
+  if(path==='stats/visit'){
+   const u=await user();
+   if(!u?.ageConfirmed||data?.expectedUser!==u.id||!['open','join','leave'].includes(data.action))throw Error('Forbidden');
+   return request('/rest/v1/rpc/czechly_visit_50','POST',{action:data.action});
+  }
   if(path==='admin/users'){
    let u=await user();if(u?.role!=='admin')throw Error('Forbidden');
    let page=Number(data?.page||0),search=String(data?.search||'').trim().toLowerCase();

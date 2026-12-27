@@ -106,3 +106,17 @@ test('vocabulary uses verified account, revision check, and never accepts a diff
  const call=calls.at(-1);assert.equal(call.options.method,'PATCH');assert.match(call.url,/user_id=eq\./);assert.match(call.url,/revision=eq\./);
  await assert.rejects(c.api('vocabulary','PUT',{expectedUser:id,entries:{test:{due:123,stage:99}},revision}),/Invalid vocabulary entries/);
 });
+test('statistics require admin, visits require matching confirmed account',async()=>{
+ const id='00000000-0000-0000-0000-000000000001';
+ const {c,calls}=boot(undefined,{ageConfirmed:true});
+ await c.api('auth/login','POST',{email:'test@example.invalid',password:'example-password'});
+ await assert.rejects(c.api('admin/stats'),/Forbidden/);
+ await assert.rejects(c.api('stats/visit','POST',{expectedUser:'other',action:'join'}),/Forbidden/);
+ await assert.rejects(c.api('stats/visit','POST',{expectedUser:id,action:'other'}),/Forbidden/);
+ await c.api('stats/visit','POST',{expectedUser:id,action:'leave'});
+ assert.equal(calls.at(-1).options.body,'{"action":"leave"}');
+ const admin=boot(undefined,{role:'admin'});
+ await admin.c.api('auth/login','POST',{email:'test@example.invalid',password:'example-password'});
+ await admin.c.api('admin/stats');
+ assert.match(admin.calls.at(-1).url,/rpc\/czechly_admin_stats_50$/);
+});

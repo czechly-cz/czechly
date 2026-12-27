@@ -1,12 +1,12 @@
 'use strict';
 // Public assets only. Never cache requests to API, Supabase or OAuth callbacks.
-const CACHE='czechly-public-voice-4.1', PDF_CACHE='czechly-pdf-mobile-1';
-const PUBLIC=['./','./index.html','./app.html','./app.js?v=voice41','./style.css?v=voice41','./cloud.js?v=voice41','./clips-cs.js?v=voice41','./manifest.webmanifest','./logo.webp','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./lessons.json','./lessons32-beginner.json','./lessons32-advanced.json','./lessons32-profi.json'];
+const CACHE='czechly-public-studio-5.0', PDF_CACHE='czechly-pdf-mobile-1';
+const PUBLIC=['./','./index.html','./app.html','./app.js?v=studio50','./style.css?v=studio50','./cloud.js?v=studio50','./clips-cs.js?v=studio50','./studio.js?v=studio50','./scenes.js?v=studio50','./coach.js?v=studio50','./manifest.webmanifest','./logo.webp','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./lessons.json','./lessons32-beginner.json','./lessons32-advanced.json','./lessons32-profi.json'];
 const PDF=['beginner-ru','beginner-uk','beginner-en','advanced-ru','advanced-uk','advanced-en','practice24-ru','practice24-uk','practice24-en','v3-register','v3-motion','v3-gender'].map(x=>'./pdf/czechly-'+x+'.pdf');
 const publicUrls=new Set(PUBLIC.map(p=>new URL(p,self.registration.scope).href)),pdfUrls=new Set(PDF.map(p=>new URL(p,self.registration.scope).href));
 // Only the public, manifest-listed files get stored after first playback.
 // Fetch a complete short MP3 once, then serve byte ranges for mobile players.
-importScripts('./clips-cs.js?v=voice41');
+importScripts('./clips-cs.js?v=studio50');
 const speechIds41=new Set(Object.values(self.CzechlyClips));
 const speechRoot41=new URL('./audio/cs/',self.registration.scope).href;
 function publicClip41(url){
