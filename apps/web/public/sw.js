@@ -1,12 +1,12 @@
 'use strict';
 // Public assets only. Never cache requests to API, Supabase or OAuth callbacks.
-const CACHE='czechly-public-studio-6.0.1', PDF_CACHE='czechly-pdf-mobile-1';
-const PUBLIC=['./','./index.html','./app.html','./app.js?v=studio60','./style.css?v=studio60','./cloud.js?v=studio60','./clips-cs.js?v=studio60','./studio.js?v=studio60','./scenes.js?v=studio60','./coach.js?v=studio60','./sync51.js?v=studio60','./extra51.js?v=studio60','./wordbank.js?v=studio60','./en/index.html','./en/learn.css?v=51','./en/learn.js?v=51','./en/course.js?v=51','./manifest.webmanifest','./logo.webp','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./journey60.js?v=studio60','./journey60.css?v=studio60','./reels60/qr-cs.json','./reels60/qr-ru.json','./reels60/qr-uk.json','./reels60/qr-en.json','./reels60/city.webp','./reels60/cafe.webp','./reels60/train.webp','./reels60/interview.webp','./lessons.json','./lessons32-beginner.json','./lessons32-advanced.json','./lessons32-profi.json'];
+const CACHE='czechly-public-studio-6.0.2', PDF_CACHE='czechly-pdf-mobile-1';
+const PUBLIC=['./','./index.html','./app.html','./app.js?v=studio61','./style.css?v=studio61','./cloud.js?v=studio61','./clips-cs.js?v=studio61','./studio.js?v=studio61','./scenes.js?v=studio61','./coach.js?v=studio61','./sync51.js?v=studio61','./extra51.js?v=studio61','./wordbank.js?v=studio61','./en/index.html','./en/learn.css?v=51','./en/learn.js?v=51','./en/course.js?v=51','./manifest.webmanifest','./logo.webp','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./journey60.js?v=studio61','./journey60.css?v=studio61','./reels60/qr-cs.json','./reels60/qr-ru.json','./reels60/qr-uk.json','./reels60/qr-en.json','./reels60/city.webp','./reels60/cafe.webp','./reels60/train.webp','./reels60/interview.webp','./lessons.json','./lessons32-beginner.json','./lessons32-advanced.json','./lessons32-profi.json'];
 const PDF=['beginner-ru','beginner-uk','beginner-en','advanced-ru','advanced-uk','advanced-en','practice24-ru','practice24-uk','practice24-en','v3-register','v3-motion','v3-gender','life-office','life-doctor','life-work','life-flat','life-phone','life-school','life-casual','life-extra'].map(x=>'./pdf/czechly-'+x+'.pdf');
 const publicUrls=new Set(PUBLIC.map(p=>new URL(p,self.registration.scope).href)),pdfUrls=new Set(PDF.map(p=>new URL(p,self.registration.scope).href));
 // Only the public, manifest-listed files get stored after first playback.
 // Fetch a complete short MP3 once, then serve byte ranges for mobile players.
-importScripts('./clips-cs.js?v=studio60');
+importScripts('./clips-cs.js?v=studio61');
 const speechIds41=new Set(Object.values(self.CzechlyClips));
 const speechRoot41=new URL(self.location.hostname==='czechly-cz.github.io'?'./apps/web/public/audio/cs/':'./audio/cs/',self.registration.scope).href;
 function publicClip41(url){

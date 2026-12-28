@@ -17,6 +17,7 @@ with sync_playwright() as p:
     assert page.locator('.mobile-nav button').count()==5
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.locator('.mobile-nav [data-act="go:more"]').click()
+    page.locator('.menu-grid11 [data-fold="personal"]').click()
     page.locator('.menu-grid11 [data-act="go:account"]').click()
     page.get_by_role('heading',name='My profile',exact=True).wait_for(timeout=3000)
     assert not errors,errors

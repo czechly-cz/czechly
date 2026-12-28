@@ -16,7 +16,7 @@ test('mobile menu, manifest, offline PDFs and versioned public assets',()=>{
  const m=JSON.parse(fs.readFileSync(base+'manifest.webmanifest','utf8'));assert.equal(m.display,'standalone');assert.equal(m.scope,'./');assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);for(const i of m.icons)assert.ok(fs.existsSync(base+i.src));
  assert.equal(run('pack10.length'),20);for(const p of JSON.parse(run('JSON.stringify(pack10)')))assert.ok(fs.existsSync(base+p.slice(2)));
  const sw=fs.readFileSync(base+'sw.js','utf8');assert.match(sw,/pdfUrls.has/);assert.match(sw,/publicUrls.has/);assert.match(sw,/searchParams.has\('code'\)/);
- for(const name of ['app.js','cloud.js','style.css','scenes.js','studio.js','coach.js'])assert.ok(sw.includes(name+'?v=studio60'));
+ for(const name of ['app.js','cloud.js','style.css','scenes.js','studio.js','coach.js'])assert.ok(sw.includes(name+'?v=studio61'));
 });
 test('offline queue is per account, retries conflict without overwriting other device, removal syncs',async()=>{
  const {run,row,calls}=env();run('me={id:"account-a",ageConfirmed:true};online=false;saveVocab10({local:{due:123,stage:1}},"local")');assert.equal(run('pending10("account-a").local.stage'),1);
@@ -44,4 +44,34 @@ test('navigation groups cover every destination once; mobile More excludes the p
  run('me={role:"admin"}');assert.ok(routes(run('nav()')).includes('admin'));assert.ok(routes(run('morePage32()')).includes('admin'));
  run('me=null;screen="dictionary"');assert.match(run('nav(true)'),/class="active" data-act="go:more" aria-current="location"/);
  run('screen="beginner"');assert.match(run('nav(true)'),/class="active" data-act="go:home" aria-current="location"/);
+});
+test('compact menu keeps just one branch open, with direct access to the project and exercise',()=>{
+ const {run}=env();
+ const expanded=s=>[...s.matchAll(/data-fold="(\w+)" aria-controls="[^"]+" aria-expanded="true"/g)].map(m=>m[1]);
+ for(const [route,wanted] of [['home',[]],['beginner',['courses']],['life',['courses']],['exam',['train']],['account',['personal']],['dictionary',['resources']],['conversation',[]],['about',[]]]){
+  run('screen='+JSON.stringify(route));
+  assert.deepEqual(expanded(run('nav()')),wanted);
+ }
+ run('screen="home"');
+ assert.equal(run('nav()').match(/class="toggle61"/g).length,4);
+ assert.equal(run('nav()').match(/class="menu-list11" id="desktop-\w+" hidden/g).length,4);
+ assert.doesNotMatch(run('nav()'),/d="undefined"/);
+ run('screen="more"');
+ assert.equal(run('morePage32()').match(/class="menu-list11" id="more-\w+" hidden/g).length,4);
+ assert.match(run('morePage32()'),/id="menuSearch61"/);
+ assert.equal(run('filterText61("  PŘÍSPĚVKY ")'),'prispevky');
+});
+test('four localized About pages credit the creator and lead to actionable exercises',()=>{
+ const {run}=env();
+ for(const [lang,prompt] of [['cs','Kde chceš začít?'],['en','Where would you like to start?'],['uk','З чого хочеш почати?'],['ru','С чего хочешь начать?']]){
+  run("lang='"+lang+"'");
+  const about=run('about61()');
+  assert.ok(about.includes(prompt));
+  assert.match(about,/Oleksandr Kukushkin/);
+  assert.match(about,/mailto:czechly.cz@gmail.com/);
+  assert.match(about,/href="#conversation\/cafe"/);
+  assert.match(about,/href="#placement"/);
+  assert.match(about,/href=".\/en\/"/);
+  assert.doesNotMatch(about,/undefined|\[object Object\]/);
+ }
 });

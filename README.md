@@ -18,6 +18,8 @@
 
 ## Czechly 6.0
 
+**Autor projektu** · Oleksandr Kukushkin · [O projektu](https://czechly-sigma.vercel.app/?lang=cs#about) · [Про проєкт](https://czechly-sigma.vercel.app/?lang=uk#about) · [О проекте](https://czechly-sigma.vercel.app/?lang=ru#about) · [About Czechly](https://czechly-sigma.vercel.app/?lang=en#about)
+
 **Česky** · Bezplatná interaktivní platforma pro výuku češtiny. Vyber si lekci, zkus odpovědět vlastní větou a vrať se k tomu, co ti dělá potíže.
 
 **Українською** · Безплатна платформа для вивчення чеської. Відкрий [уроки](https://czechly-sigma.vercel.app/?lang=uk#beginner) або спробуй [діалоги з повсякденного життя](https://czechly-sigma.vercel.app/?lang=uk#life).
@@ -284,7 +286,7 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 ## Czechly Mobile 1.0
 
 - [Mobilní aplikace a offline](https://czechly-sigma.vercel.app/#mobile): iOS Safari → Sdílet → Přidat na plochu; Android Chrome → Instalovat aplikaci / Přidat na plochu.
-- Navigace: na desktopu čtyři skupiny (výuka, trénink a testy, studijní pomůcky, účet a projekt). Na mobilu pět spodních karet a sekce Více bez opakovaných hlavních odkazů. Administrace se v produkčním menu zobrazuje pouze oprávněným účtům.
+- Na počítači má menu čtyři přímé odkazy a čtyři rozbalovací skupiny. Otevřená zůstane vždy jen jedna. Na mobilu je dole pět karet. Ostatní odkazy najdeš pod Více, kde lze hledat i bez diakritiky. Administrace se v produkčním menu zobrazuje pouze oprávněným účtům.
 - Offline: první úspěšná návštěva uloží veřejné soubory a vestavěný obsah, 20 PDF se stahuje na vyžádání. Soukromé API odpovědi a přihlašovací callbacky nejsou v cache.
 - Supabase: migrace `supabase/mobile-10.sql` přidává osobní slovník s RLS a revizemi. Účet vyžaduje ověřenou relaci a potvrzený věk. Změny slovníku čekají na zařízení během výpadku; při offline startu bez ověřené relace se používá host. Výsledky offline cvičení se neodesílají.
 - Žádná nová placená služba. Prohlížeč může offline cache odstranit. Pokrok dokončený online nadále ukládá stávající Supabase.

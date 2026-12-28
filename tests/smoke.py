@@ -11,7 +11,15 @@ with sync_playwright() as p:
     page.select_option('#lang','cs')
     page.get_by_role('heading',name='Mluv česky. Bez strachu.').wait_for()
     page.screenshot(path='/tmp/czechly-desktop.png',full_page=True)
-    page.locator('button[data-act="go:beginner"]').first.click()
+    nav=page.locator('.nav11')
+    assert nav.locator('.menu-list11:visible').count()==0
+    assert nav.locator('button:visible').count()==8
+    nav.locator('[data-fold="resources"]').click()
+    nav.locator('[data-act="go:dictionary"]').wait_for()
+    nav.locator('[data-fold="courses"]').click()
+    assert nav.locator('.menu-list11:visible').count()==1
+    assert not nav.locator('[data-act="go:dictionary"]').is_visible()
+    nav.locator('[data-act="go:beginner"]').click()
     page.locator('button[data-act="lesson:sentence"]').click()
     for word in ['Dnes','pracuji','doma']:
         page.locator('.options button').filter(has_text=word).last.click()
@@ -28,7 +36,8 @@ with sync_playwright() as p:
     page.locator('[data-act=tutorReset]').click();assert page.locator('.chat-answer').count()==0
     page.locator('[data-act="go:privacy"]').first.click();page.get_by_role('heading',name='Zásady zpracování a ochrany osobních údajů').wait_for()
     page.locator('[data-act="go:terms"]').first.click();page.get_by_role('heading',name='Obchodní podmínky / podmínky používání').wait_for()
-    page.locator('button[data-act="go:practice"]').first.click()
+    nav.locator('[data-fold="train"]').click()
+    nav.locator('[data-act="go:practice"]').click()
     page.locator('[data-act="go:game"]').click()
     page.locator('[data-act="gameStart:beginner"]').click()
     for i in range(10):
@@ -36,7 +45,8 @@ with sync_playwright() as p:
         page.locator('[data-act="gameNext"]').click()
     page.locator('[data-act="gameReset"]').wait_for()
     assert '/ 10' in page.locator('main').inner_text()
-    page.locator('button[data-act="go:admin"]').first.click();page.locator('[data-act=demoAdmin]').click();page.locator('[data-act="edit:byt"]').click();page.locator('input[name=title]').fill('Být – test editace');page.locator('#editor button[type=submit]').click();page.get_by_text('Být – test editace',exact=True).wait_for()
+    nav.locator('[data-fold="personal"]').click()
+    nav.locator('[data-act="go:admin"]').click();page.locator('[data-act=demoAdmin]').click();page.locator('[data-act="edit:byt"]').click();page.locator('input[name=title]').fill('Být – test editace');page.locator('#editor button[type=submit]').click();page.get_by_text('Být – test editace',exact=True).wait_for()
     page.locator('[data-act=new]').click();page.locator('[data-act=addQuestion]').click();assert page.locator('#questionRows fieldset').count()==2
     page.select_option('#lang','ru');page.get_by_role('heading',name='Администрирование').wait_for()
     page.goto(url+'#home');page.get_by_role('heading',name='Говори по-чешски. Без страха.').wait_for()
