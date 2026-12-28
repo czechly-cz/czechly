@@ -54,7 +54,8 @@ globalThis.createCzechly60=()=>{
  }
  function help(r,f){
   const id=r.id.split('/')[1];if(!r.id.startsWith('s/')||!clips.includes(id)||!r.id.endsWith('/0'))return '';
-  return (f?'<div class="guideRow60">'+avatar()+'<p>'+esc(expl[id]())+'</p></div>':'')+player(id)
+  const tip=id==='train'?L('Po předložce do použij 2. pád. Brno → do Brna, Praha → do Prahy.','После do нужен родительный падеж. Brno → do Brna, Praha → do Prahy.','Після do потрібен родовий відмінок. Brno → do Brna, Praha → do Prahy.','Use the genitive after do. Brno → do Brna, Praha → do Prahy.'):id==='cafe'?L('Změň objednávku. Co řekneš, když chceš čaj? „Chtěl bych jeden čaj, prosím.“','А если заказать чай? Вместо «jednu kávu» скажи «jeden čaj».','А якщо замовити чай? Замість «jednu kávu» скажи «jeden čaj».','What if you want tea? Swap “jednu kávu” for “jeden čaj”.'):expl[id]();
+  return (f?'<div class="guideRow60">'+avatar()+'<p>'+esc(tip)+'</p></div>':'')+player(id)
  }
  function pause(except){root.querySelectorAll?.('.movie60 video').forEach(v=>{if(v!==except)v.pause()})}
  root.addEventListener('play',e=>{if(e.target.matches?.('.movie60 video')){stop41();lab50.beforeAudio();pause(e.target)}},true);
@@ -85,13 +86,23 @@ globalThis.createCzechly60=()=>{
  const ready=()=>staff()&&owner===me.id&&loaded;
  function edit(){
   const row=ready()?records.find(r=>r.scene===selected):null;
-  return '<label>'+esc(L('Odkaz na cvičení','Ссылка на задание','Посилання на вправу','Exercise link'))+'<input class="field" id="url60" readonly value="'+esc(direct(selected))+'"></label><div class="links60">'+btn(L('Kopírovat','Копировать','Копіювати','Copy'),'jCopy','outline small')+link(selected,actionLabel())+'</div>'+
+  return '<label>'+esc(L('Odkaz na cvičení','Ссылка на задание','Посилання на вправу','Exercise link'))+'<input class="field" id="url60" readonly value="'+esc(direct(selected))+'"></label><div class="links60">'+btn(L('Kopírovat','Копировать','Копіювати','Copy'),'jCopy','outline small')+btn(L('Stáhnout QR kód','Скачать QR-код','Завантажити QR-код','Download QR code'),'jQR','outline small')+link(selected,actionLabel())+'</div>'+
   (ready()?'<label>Instagram Reel<input class="field" id="post60" type="url" placeholder="https://www.instagram.com/reel/…" value="'+(row?esc(instagram(row.code)):'')+'"></label><label><input id="show60" type="checkbox" '+(row?.visible?'checked':'')+'> '+esc(L('Zobrazit v příspěvcích','Показать в публикациях','Показати в дописах','Show in Posts'))+'</label>'+btn(t('save'),'jSave','small'):'<p>'+esc(L('Ukládání odkazů na Instagram není dostupné.','Сохранение ссылок Instagram недоступно.','Збереження посилань Instagram недоступне.','Saving Instagram links is unavailable.'))+'</p>')+'<div role="status" id="status60"></div>'
  }
  function admin(){
   return '<details class="card manager60"><summary>'+esc(L('Rozhovory a videa','Диалоги и видео','Діалоги та відео','Dialogues and videos'))+'</summary><label>'+esc(t('conversation'))+'<select id="scene60" class="field">'+catalog.map(s=>'<option value="'+s[0]+'" '+(selected===s[0]?'selected':'')+'>'+s[1]+' · '+esc(name(s))+(ready()&&records.some(r=>r.scene===s[0]&&r.visible)?' ✓':'')+'</option>').join('')+'</select></label><div id="edit60">'+edit()+'</div></details>'
  }
  root.addEventListener('change',e=>{if(e.target.id==='scene60'&&scene(e.target.value)){selected=e.target.value;$('#edit60').innerHTML=edit()}});
+ function drawQR([n,encoded],canvas){
+  const bits=atob(encoded),size=24;
+  if(!Number.isInteger(n)||n<21||n>177||bits.length!==Math.ceil(n*n/8))throw Error('Invalid QR');
+  canvas.width=canvas.height=(n+8)*size;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#071a3e';
+  for(let i=0;i<n*n;i++)if(bits.charCodeAt(i>>3)&(1<<(i%8)))ctx.fillRect(((i%n)+4)*size,(Math.floor(i/n)+4)*size,size,size);
+  return canvas
+ }
  async function action(op,id,b){
   if(op==='jPick'||op==='jClear'){
    const f=$('#draft50');if(!f||f.readOnly)return;
@@ -99,6 +110,19 @@ globalThis.createCzechly60=()=>{
   }
   if(op==='jExplain'&&clips.includes(id)){
    $('#tip60').innerHTML='<div class="card"><p>'+esc(expl[id]())+'</p>'+link(id,actionLabel())+'</div>';return
+  }
+  if(op==='jQR'){
+   const key=selected,locale=lang,status=$('#status60');
+   b.disabled=true;
+   try{
+    const response=await fetch('./reels60/qr-'+locale+'.json',{credentials:'omit'});
+    if(!response.ok)throw Error('QR unavailable');
+    const matrix=(await response.json())[key];
+    if(!b.isConnected||key!==selected||lang!==locale)return;
+    const a=document.createElement('a');a.download='Czechly-'+key+'-'+locale+'.png';
+    a.href=drawQR(matrix,document.createElement('canvas')).toDataURL('image/png');a.click()
+   }catch{status.textContent=L('QR kód se nepodařilo načíst. Zkopíruj odkaz.','Не удалось загрузить QR-код. Скопируй ссылку.','Не вдалося завантажити QR-код. Скопіюй посилання.','QR code unavailable. Copy the link.')}finally{b.disabled=false}
+   return
   }
   if(op==='jCopy'){const f=$('#url60');if(!f)return;f.select();try{await navigator.clipboard.writeText(f.value);$('#status60').textContent=L('Zkopírováno','Скопировано','Скопійовано','Copied')}catch{f.focus();f.select()}return}
   if(op==='jSave'&&ready()){
@@ -109,5 +133,5 @@ globalThis.createCzechly60=()=>{
    catch{status.textContent=L('Změny se neuložily.','Не удалось сохранить.','Не вдалося зберегти.','Changes were not saved.')}finally{b.disabled=false}
   }
  }
- return {shelf,plan,player,help,builder,tutor,action,pause,shortcode,load,admin,publicList,direct,syncTokens}
+ return {shelf,plan,drawQR,player,help,builder,tutor,action,pause,shortcode,load,admin,publicList,direct,syncTokens}
 };

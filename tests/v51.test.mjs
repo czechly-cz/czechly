@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const dir='apps/web/public/',read=f=>fs.readFileSync(dir+f,'utf8');
 function boot(cloud=false){
  const root={addEventListener(){}},mem=new Map(),env=vm.createContext({
-  location:{origin:'https://czechly-sigma.vercel.app',hostname:'localhost',search:'?lang=cs'},URLSearchParams,
+  atob,location:{origin:'https://czechly-sigma.vercel.app',hostname:'localhost',search:'?lang=cs'},URLSearchParams,
   window:{addEventListener(){},scrollTo(){}},document:{documentElement:{},querySelector:s=>s==='#app'?root:null},
   localStorage:{getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)},CzechlyCloud:{trustedOrigin:cloud},
   data:JSON.parse(read('lessons.json')),console
@@ -155,4 +155,19 @@ test('the guide follows the selected level, prioritizes a missed turn, and separ
  assert.doesNotMatch(root.innerHTML,/Chyba|result50/);
  assert.equal(run('lab50.data().miss.length'),0);
  assert.equal(run('lab50.correction("zaměstnání")'),null);
+});
+test('admin QR export covers every exercise and language with a quiet zone',()=>{
+ const {env,run}=boot();
+ for(const lang of ['ru','uk','cs','en']){
+  const matrices=JSON.parse(read('reels60/qr-'+lang+'.json'));
+  assert.equal(Object.keys(matrices).length,60);
+  for(const [id] of [...env.Scenes50,...env.Scenes51]){
+   let rects=[];
+   env.sheet={getContext:()=>({fillRect:(...args)=>rects.push(args)})};
+   env.qr=matrices[id];run('six.drawQR(qr,sheet)');
+   assert.equal(env.sheet.width,env.sheet.height);
+   assert.ok(rects.length>200);
+   assert.ok(rects.slice(1).every(([x,y,w,h])=>x>=96&&y>=96&&x+w<=env.sheet.width-96&&y+h<=env.sheet.height-96));
+  }
+ }
 });
