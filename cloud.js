@@ -69,6 +69,13 @@ globalThis.CzechlyCloud=(()=>{
  function rows(table,query=''){return request('/rest/v1/czechly_'+table+'?'+query)}
  async function user(){if(!session)return null;let u=await request('/auth/v1/user');let roles=await rows('roles','select=role&user_id=eq.'+u.id);let p=await rows('profiles','select=*&user_id=eq.'+u.id);return {id:u.id,role:roles[0]?.role||'student',username:p[0]?.username||'',ageConfirmed:p[0]?.age_confirmed===true}}
  async function api(path,method='GET',data){
+  if(path==='reels60'&&method==='GET')return rows('reels_60','select=scene,code&visible=eq.true&order=scene');
+  if(path==='admin/reels60'){
+   const u=await user();if(!['admin','editor'].includes(u?.role))throw Error('Forbidden');
+   if(method==='GET')return rows('reels_60','select=scene,code,visible');
+   if(method!=='POST'||typeof data?.scene!=='string'||typeof data.code!=='string'||!/^[a-zA-Z0-9_-]{1,50}$/.test(data.scene)||!/^[a-zA-Z0-9_-]{5,30}$/.test(data.code)||typeof data.visible!=='boolean')throw Error('Invalid video');
+   return request('/rest/v1/czechly_reels_60?on_conflict=scene','POST',{scene:data.scene,code:data.code,visible:data.visible},{Prefer:'resolution=merge-duplicates,return=representation'})
+  }
   if(path==='health'){await authSettings();await finishOAuth();await rows('lessons','select=id&limit=1');return {ok:true,aiEnabled:false}}
   if(path==='me'){let u=await user();if(!u)throw Error('Not signed in');return u}
   if(path==='auth/password'){if(!session||!onboarding)throw Error('No invitation session');await request('/auth/v1/user','PUT',{password:data.password});onboarding=false;return user()}

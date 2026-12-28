@@ -1,12 +1,12 @@
 'use strict';
 // Public assets only. Never cache requests to API, Supabase or OAuth callbacks.
-const CACHE='czechly-public-studio-5.1', PDF_CACHE='czechly-pdf-mobile-1';
-const PUBLIC=['./','./index.html','./app.html','./app.js?v=studio51','./style.css?v=studio51','./cloud.js?v=studio51','./clips-cs.js?v=studio51','./studio.js?v=studio51','./scenes.js?v=studio51','./coach.js?v=studio51','./sync51.js?v=studio51','./extra51.js?v=studio51','./wordbank.js?v=studio51','./en/index.html','./en/learn.css?v=51','./en/learn.js?v=51','./en/course.js?v=51','./manifest.webmanifest','./logo.webp','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./lessons.json','./lessons32-beginner.json','./lessons32-advanced.json','./lessons32-profi.json'];
+const CACHE='czechly-public-studio-6.0', PDF_CACHE='czechly-pdf-mobile-1';
+const PUBLIC=['./','./index.html','./app.html','./app.js?v=studio60','./style.css?v=studio60','./cloud.js?v=studio60','./clips-cs.js?v=studio60','./studio.js?v=studio60','./scenes.js?v=studio60','./coach.js?v=studio60','./sync51.js?v=studio60','./extra51.js?v=studio60','./wordbank.js?v=studio60','./en/index.html','./en/learn.css?v=51','./en/learn.js?v=51','./en/course.js?v=51','./manifest.webmanifest','./logo.webp','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./journey60.js?v=studio60','./journey60.css?v=studio60','./reels60/city.webp','./reels60/cafe.webp','./reels60/train.webp','./reels60/interview.webp','./lessons.json','./lessons32-beginner.json','./lessons32-advanced.json','./lessons32-profi.json'];
 const PDF=['beginner-ru','beginner-uk','beginner-en','advanced-ru','advanced-uk','advanced-en','practice24-ru','practice24-uk','practice24-en','v3-register','v3-motion','v3-gender','life-office','life-doctor','life-work','life-flat','life-phone','life-school','life-casual','life-extra'].map(x=>'./pdf/czechly-'+x+'.pdf');
 const publicUrls=new Set(PUBLIC.map(p=>new URL(p,self.registration.scope).href)),pdfUrls=new Set(PDF.map(p=>new URL(p,self.registration.scope).href));
 // Only the public, manifest-listed files get stored after first playback.
 // Fetch a complete short MP3 once, then serve byte ranges for mobile players.
-importScripts('./clips-cs.js?v=studio51');
+importScripts('./clips-cs.js?v=studio60');
 const speechIds41=new Set(Object.values(self.CzechlyClips));
 const speechRoot41=new URL(self.location.hostname==='czechly-cz.github.io'?'./apps/web/public/audio/cs/':'./audio/cs/',self.registration.scope).href;
 function publicClip41(url){
@@ -14,16 +14,17 @@ function publicClip41(url){
  const match=/^(?:kasandra|jirka)\/([a-f0-9]{20})\.mp3$/.exec(url.slice(speechRoot41.length));
  return !!match&&speechIds41.has(match[1]);
 }
+const video60=new Set(['cafe','train','interview'].map(id=>new URL('./reels60/'+id+'.mp4',self.registration.scope).href));
 const inFlight41=new Map();
 async function wholeClip41(url){
  let store;
  try{
-  store=await caches.open('czechly-speech-41');
+  store=await caches.open(video60.has(url)?CACHE:'czechly-speech-41');
   const hit=await store.match(url);
   if(hit)return hit;
  }catch{}
  const full=await fetch(url,{credentials:'omit',redirect:'error'});
- if(full.status===200&&/^audio\/(mpeg|mp3)\b/i.test(full.headers.get('Content-Type')||'')){
+ if(full.status===200&&(video60.has(url)?/^video\/mp4\b/i:/^audio\/(mpeg|mp3)\b/i).test(full.headers.get('Content-Type')||'')){
   try{if(store)await store.put(url,full.clone())}catch{}
  }
  return full;
@@ -43,7 +44,7 @@ async function playClip41(req){
  if(first>last||first>=n)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
  return new Response(bytes.slice(first,last+1),{status:206,headers:{
   'Content-Range':'bytes '+first+'-'+last+'/'+n,'Content-Length':String(last-first+1),
-  'Content-Type':'audio/mpeg','Accept-Ranges':'bytes'
+  'Content-Type':video60.has(url)?'video/mp4':'audio/mpeg','Accept-Ranges':'bytes'
  }});
 }
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(PUBLIC)).then(()=>self.skipWaiting())));
@@ -52,7 +53,7 @@ self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
  if(req.method!=='GET'||u.origin!==self.location.origin)return;
  if(req.mode==='navigate'&&['./en/','./en/index.html','./en'].some(x=>u.pathname===new URL(x,self.registration.scope).pathname)&&!u.search){event.respondWith(fetch(req).catch(()=>caches.open(CACHE).then(c=>c.match('./en/index.html'))));return}
- if(publicClip41(u.href)){event.respondWith(playClip41(req));return}
+ if(publicClip41(u.href)||video60.has(u.href)){event.respondWith(playClip41(req));return}
  if(req.mode==='navigate'&&(u.pathname===new URL(self.registration.scope).pathname||u.pathname===new URL('./index.html',self.registration.scope).pathname||u.pathname===new URL('./app.html',self.registration.scope).pathname)){
   if(u.searchParams.has('code')||u.searchParams.has('error')||u.searchParams.has('token'))return;
   event.respondWith(fetch(req).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));return;

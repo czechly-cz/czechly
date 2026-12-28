@@ -93,16 +93,21 @@ globalThis.createStudio50=()=>{
   const list=tracks30.filter(k=>listenEntries41(k).length>=3);
   return list.length?'<section class="dict50"><div><h2>'+labels.dict()+'</h2><p>'+esc(L('Poslechni si pět vět a zapiš je i s diakritikou.','Запиши пять фраз со всеми чешскими знаками.','Запиши п’ять фраз з усіма чеськими знаками.','Listen and type five sentences, including Czech accents.'))+'</p></div><div class="row">'+list.map(k=>btn(levelName(k),'xDict:'+k,'outline')).join('')+'</div></section>':''
  }
- function start(rows,kind,id){
+ function start(rows,kind,id,linked=false){
   if(!rows.length){let item=$('.unavailable50');if(item)item.remove();$('#content')?.insertAdjacentHTML('afterbegin','<p class="notice unavailable50" role="alert">'+esc(L('Počkej na načtení lekcí nebo se připoj k internetu.','Дождись загрузки уроков или подключись к интернету.','Зачекай на завантаження уроків або підключися до інтернету.','Wait for the lessons to load or go online.'))+'</p>');return}
-  reset();session={rows,kind,id,i:0,results:[],draft:'',feedback:null,owner:key()};
+  reset();session={rows,kind,id,i:0,results:[],draft:'',feedback:null,owner:key(),linked};
+  if(linked)return;
   if(screen!=='conversation'){screen='conversation';location.hash='conversation'}
   topRender()
  }
  function topRender(){render();window.scrollTo(0,0)}
  function reset(){cancelMic();discard();stop41();session=null;note=''}
+ function startLink(id){
+  const scene=scenes.find(s=>s[0]===id);if(!scene)return false;
+  start(sceneRows(scene),'talk',id,true);return true
+ }
  function page(){
-  if(session&&session.owner!==key())reset();
+  if(session&&session.owner!==key()){if(session.linked)startLink(session.id);else reset()}
   if(!session)return hub();
   const s=session,r=s.rows[s.i],name=s.kind==='review'?labels.review():s.kind==='dict'?labels.dict():at(s.rows[0].place);
   const title='<div class="head50">'+(extra51?.origin(s.id)||btn('‹ '+t('conversation'),'xClose','ghost small'))+'<b>'+esc(name)+'</b><span>'+Math.min(s.i+1,s.rows.length)+' / '+s.rows.length+'</span></div>';
@@ -117,8 +122,9 @@ globalThis.createStudio50=()=>{
   const f=s.feedback;
   const feedback=!f?'':'<section class="result50 '+(f.ok?'right50':'')+'" role="status"><strong>'+esc(f.ok?t('correct'):f.accent?L('Zkontroluj délky a háčky.','Проверь диакритику.','Перевір діакритику.','Check your accents.'):talk?L('Porovnej svou větu se vzorem. Jiná odpověď může být také správně.','Сравни с образцом. Другие варианты тоже могут быть верными.','Порівняй зі зразком. Інші варіанти теж можуть бути правильними.','Compare with the example. Other answers may also work.'):t('incorrect'))+'</strong><p>'+labels.model()+'</p><b lang="cs">'+esc(r.model)+'</b> '+speakButton(r.model,labels.play())+'<p>'+esc(hint||'')+'</p></section>';
   return '<div class="play50">'+title+'<progress max="'+s.rows.length+'" value="'+(s.i+(f?1:0))+'"></progress><section class="cue50"><small>'+esc(r.level+' · '+(talk?at(r.place):dict?labels.dict():t('quiz')))+'</small><h2>'+esc(prompt)+'</h2>'+((talk||dict)&&!r.id.startsWith('w/')?'<div class="controls50"><button type="button" class="button play41" data-act="xHear"><i aria-hidden="true"></i>'+labels.play()+'</button><span>'+voices41[preferred41]+'</span>'+rates41.map(rate=>'<button class="tempo50" aria-pressed="'+(rate===rate41)+'" data-act="rate41:'+rate+'">'+rate.toLocaleString(lang)+'×</button>').join('')+'</div>':'')+'</section><div class="card reply50"><p>'+esc(goal)+'</p>'+(talk&&!r.id.startsWith('w/')?micPanel():'')+
-   '<form id="answer50"><label for="draft50">'+labels.answer()+'</label><textarea class="field" rows="2" lang="cs" spellcheck="false" autocorrect="off" autocomplete="off" maxlength="400" id="draft50" name="draft" required '+(f?'readonly':'')+'>'+esc(s.draft)+'</textarea>'+(!f?'<button type="submit" class="button">'+esc(t('check'))+'</button>':'')+'</form>'+feedback+
-   (f?'<div class="row">'+(!f.ok?btn(labels.try(),'xAgain','outline'):'')+btn(t(s.i===s.rows.length-1?'finish':'next'),'xNext')+'</div>':'')+'</div></div>'
+   (talk&&!f?six?.builder(r)||'':'')+
+   '<form id="answer50" ><label for="draft50">'+labels.answer()+'</label><textarea class="field" rows="2" lang="cs" spellcheck="false" autocorrect="off" autocomplete="off" maxlength="400" id="draft50" name="draft" required '+(f?'readonly':'')+'>'+esc(s.draft)+'</textarea>'+(!f?'<button type="submit" class="button">'+esc(t('check'))+'</button>':'')+'</form>'+feedback+
+   (f?'<div class="row">'+(!f.ok?btn(labels.try(),'xAgain','outline'):'')+btn(t(s.i===s.rows.length-1?'finish':'next'),'xNext')+'</div>':'')+(talk?six?.help(r,f)||'':'')+'</div></div>'
  }
  function check(val){
   const s=session,r=s?.rows[s.i];
@@ -205,16 +211,19 @@ globalThis.createStudio50=()=>{
   if(rec!==job)return;
   cancelMic();
   if(job.text&&session.draft===job.initial){
-   session.draft=job.text;const box=$('#draft50');if(box)box.value=job.text;
+   session.draft=job.text;const box=$('#draft50');if(box){box.value=job.text;six?.syncTokens()}
    note=L('Ověř přepis před kontrolou.','Проверь расшифровку.','Перевір транскрипцію.','Check the transcript before submitting.')
   }else note=L('Přehraj si nahrávku a přepiš svou odpověď.','Прослушай запись и напиши свой ответ.','Прослухай запис і напиши відповідь.','Listen back and type your reply.');
   paintMic()
  }
  function handleAway(){if(rec){cancelMic();paintMic()}ownPlaying?.pause()}
  window.addEventListener('pagehide',()=>{reset()});
- window.addEventListener('pageshow',e=>{if(e.persisted&&screen==='conversation')render()});
+ window.addEventListener('pageshow',e=>{if(e.persisted&&screen==='conversation'){
+   if(location.hash.startsWith('#conversation/'))startLink(location.hash.slice(14));
+   render()
+  }});
  document.addEventListener?.('visibilitychange',()=>{if(document.hidden)handleAway()});
- root.addEventListener('play',e=>{if(e.target.id==='myAudio50'){stop41();ownPlaying=e.target}},true);
+ root.addEventListener('play',e=>{if(e.target.id==='myAudio50'){six?.pause();stop41();ownPlaying=e.target}},true);
  root.addEventListener('input',e=>{if(e.target.id==='draft50'&&session)session.draft=e.target.value});
  function personal(){
   const p=data(),n=streak(p);
@@ -273,7 +282,7 @@ globalThis.createStudio50=()=>{
  root.addEventListener('change',e=>{if(e.target.id==='online50')network=e.target.checked;if(e.target.id==='localAsr50')transcribe=e.target.checked});
  function correction(input){
   const q=clean(input);
-  const known=scenes.slice(0,9).flatMap(sceneRows).find(r=>[r.model,...r.variants].some(x=>clean(x)===q));
+  const known=q&&scenes.flatMap(sceneRows).find(r=>[r.model,...(r.variants.length===1?[]:r.variants)].some(x=>clean(x)===q));
   const row=known||(/^((já|ja) )?(chtít|chtit|chci|chtěl bych|chtěla bych) (jedn[au] )?(káv[ua]|kav[ua])$/.test(q)?sceneRows(scenes[0])[0]:/^(já )?(jedu v brně|jsem do brna)$/.test(q)?sceneRows(scenes[2])[0]:null);
   if(!row)return null;
   return {text:(known?t('correct')+'\n':'')+labels.model()+'\n'+row.model+'\n\n'+at(row.hint),id:null}
@@ -308,12 +317,12 @@ globalThis.createStudio50=()=>{
    start(pool.slice(0,5).map(({x,l})=>entry(l,l.examples.indexOf(x),'d')),'dict',id)
   }
   if(op==='xReview')start(data().miss.map(findRow).filter(Boolean).slice(0,10),'review');
-  if(op==='xClose'){reset();topRender()}
-  if(op==='xRepeat'&&s)start(s.rows,s.kind,s.id);
+  if(op==='xClose'){reset();if(location.hash?.startsWith('#conversation/'))return go('conversation');topRender()}
+  if(op==='xRepeat'&&s){start(s.rows,s.kind,s.id);session.linked=s.linked}
   if(op==='xRetryAll'&&s)start(s.rows.filter((_,i)=>!s.results[i]),'review');
   if(op==='xAgain'&&s){s.feedback=null;s.draft='';discard();note='';stop41();render();$('#draft50')?.focus()}
   if(op==='xHear'&&s){const r=s.rows[s.i];beforeAudio();speak32(r.cue||r.model,button)}
-  if(op==='xMic')return rec?stopMic(rec):startMic();
+  if(op==='xMic'){six?.pause();return rec?stopMic(rec):startMic()}
   if(op==='xDelete'){discard();note='';paintMic()}
   if(op==='xNext')next();
   if(op==='xVisit')return visits(true);
@@ -327,5 +336,5 @@ globalThis.createStudio50=()=>{
  function leave(){reset();seq++;network=false;transcribe=false}
  let visitDate="";function onAccount(){if(visitPending)return;const date=me?.id+today();if(date!==visitDate){visitDate=date;return visits()}}
  return {onAccount,page,dictMenu,personal,prefs,admin,loadStats,visits,privacy,action,check,reset,leave,dailyBox,tech,ask,beforeAudio,
-   active:()=>!!session,clearChat:()=>{seq++},mark,calendar,streak,correction,sceneRows,findRow,data}
+   startLink,linked:()=>session?.linked?session.id:null,changedOwner:()=>session&&session.owner!==key(),active:()=>!!session,clearChat:()=>{seq++},mark,calendar,streak,correction,sceneRows,findRow,data}
 };

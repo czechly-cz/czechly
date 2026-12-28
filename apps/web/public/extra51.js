@@ -51,7 +51,7 @@ globalThis.createExtra51=()=>{
    ['DhbfBxlAADJ','Aa','Jak postavit českou větu',L('Pořadí slov ve větě','Порядок слов в предложении','Порядок слів у реченні','Czech word order')],
    ['DhafBXCA01G','!','Ahoj! = Привет!',L('Neformální pozdrav','Неформальное приветствие','Неформальне привітання','An informal greeting')]
   ];
-  return '<header class="strip51"><h1>'+esc(t('posts'))+'</h1><a href="'+profile+'" target="_blank" rel="noopener noreferrer" class="button outline">@czechly.cz ↗</a></header><div class="grid3">'+items.map(([id,mark,title,note])=>'<a class="card post51" href="'+profile+'p/'+id+'/" target="_blank" rel="noopener noreferrer"><div aria-hidden="true">'+mark+'</div><small>26. 12. 2026 &nbsp; · &nbsp; RU</small><h2>'+esc(title)+'</h2><p>'+esc(note)+'</p><b>Instagram ↗</b></a>').join('')+'</div>'
+  return '<header class="strip51"><h1>'+esc(t('posts'))+'</h1><a href="'+profile+'" target="_blank" rel="noopener noreferrer" class="button outline">@czechly.cz ↗</a></header>'+(globalThis.createCzechly60?six.shelf(true):'')+'<div id="public60"></div><div class="grid3">'+items.map(([id,mark,title,note])=>'<a class="card post51" href="'+profile+'p/'+id+'/" target="_blank" rel="noopener noreferrer"><div aria-hidden="true">'+mark+'</div><small>26. 12. 2026 &nbsp; · &nbsp; RU</small><h2>'+esc(title)+'</h2><p>'+esc(note)+'</p><b>Instagram ↗</b></a>').join('')+'</div>'
  }
  const legacy=new Set(lex40.map(x=>x[0]));
  const bank=WordBank51.filter(x=>!legacy.has(x[0])).map(w=>[w,strip40(w.slice(0,4).join(' '))]);

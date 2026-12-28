@@ -16,7 +16,7 @@
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
 
-## Czechly 5.1
+## Czechly 6.0
 
 **Česky** · Bezplatná interaktivní platforma pro výuku češtiny. Vyber si lekci, zkus odpovědět vlastní větou a vrať se k tomu, co ti dělá potíže.
 
@@ -24,15 +24,28 @@
 
 **English** · Start with [Czech from zero](https://czechly-sigma.vercel.app/en/). Listen to a word for each letter, hear how a long vowel changes meaning, then build your first Czech sentences. Each of the ten lessons ends with three quick checks.
 
+### Od videa k vlastní odpovědi
+
+Vyber si [kavárnu A1](https://czechly-sigma.vercel.app/?lang=cs#conversation/cafe), [nádraží A2](https://czechly-sigma.vercel.app/?lang=cs#conversation/train) nebo [pohovor B2](https://czechly-sigma.vercel.app/?lang=cs#conversation/interview). Poslechni si otázku, sestav odpověď ze slov nebo napiš vlastní větu. Ukázky s českým zvukem a ruskými titulky se přehrávají přímo na webu. Po prvním přehrání je může prohlížeč uložit pro práci offline.
+
+- **Українською** · [Склади відповідь зі слів на вокзалі](https://czechly-sigma.vercel.app/?lang=uk#conversation/train). У розділі «Мій прогрес» знайдеш підказку, що повторити далі.
+- **По-русски** · [Попробуй заказать кофе](https://czechly-sigma.vercel.app/?lang=ru#conversation/cafe). После ответа сравни свою фразу с примером.
+- **English** · [Try a job interview](https://czechly-sigma.vercel.app/?lang=en#conversation/interview). Type your answer or use the word tiles. The separate [English course](https://czechly-sigma.vercel.app/en/) still starts with the alphabet.
+
+Všech 60 rozhovorů má vlastní odkaz ve tvaru `?lang=cs#conversation/train`. Po chybě průvodce Čenda doporučí opakování. Jinak vybírá nedokončené situace podle studijního plánu. Pracuje s připravenými výklady a odpověďmi. Týdenní rekord v XP se počítá od pondělí podle pražského času z vlastní historie. Jména a výsledky ostatních studentů se nezobrazují.
+
 ### Co si vyzkoušet
 
 - [Život v Česku](https://czechly-sigma.vercel.app/?lang=cs#life) přidává 51 rozhovorů s celkem 153 odpověďmi, osm krátkých zpráv a osm pracovních listů s řešením. Třeba [na úřadě](https://czechly-sigma.vercel.app/?lang=cs#life/office) si nacvičíš, jak požádat o kopii nebo se domluvit na termínu.
 - [Hry](https://czechly-sigma.vercel.app/?lang=cs#games) mají dvě nové sady pěti otázek na doplňování a poslech. V [testech](https://czechly-sigma.vercel.app/?lang=cs#exam) najdeš sady A2, B1 a B2 po deseti otázkách s následným úkolem pro psaní a mluvení. Slouží pro trénink bez oficiálního hodnocení.
 - [Slovník](https://czechly-sigma.vercel.app/?lang=cs#dictionary) umí hledat ve 3 000 heslech podle českého slova i překladu. Každé heslo uvádí vybraný význam, další kontext může vyžadovat jiný překlad.
-- [Příspěvky](https://czechly-sigma.vercel.app/?lang=cs#posts) odkazují na [@czechly.cz](https://www.instagram.com/czechly.cz/). Seznam se doplňuje ručně ve funkci `posts` v `extra51.js`. Instagram se otevře až po kliknutí. Web nic neposílá na profil.
+- [Příspěvky](https://czechly-sigma.vercel.app/?lang=cs#posts) odkazují na [@czechly.cz](https://www.instagram.com/czechly.cz/). V administraci otevři **Rozhovory a videa**, vyber rozhovor, zkopíruj jeho odkaz nebo vlož URL zveřejněného Reelu. Zaškrtni viditelnost a ulož. Zrušením zaškrtnutí a uložením odkaz skryješ. Pro každý rozhovor lze uložit jeden Reel. Tři starší příspěvky zůstávají v `extra51.js`. Instagram se otevře až po kliknutí. Web nic neposílá na profil.
 - [Můj pokrok](https://czechly-sigma.vercel.app/?lang=cs#profile) ukazuje trénink za 30 dní a osobní výzvu překonat posledních sedm dní. Výsledky nejsou veřejné.
 
 ### Technické poznámky
+
+- [Databázová migrace pro Reels](supabase/reels-60.sql) přidává tabulku s ID rozhovoru, kódem příspěvku a viditelností. V novém projektu ji použij jednou po založení tabulky `czechly_roles`. Čtenáři vidí pouze zveřejněné položky. Role editor a admin mohou odkazy měnit. Instagramové přihlašovací údaje nejsou potřeba.
+- Videa a náhledy v `reels60/` mají stejnou kopii v `apps/web/public/reels60/`. Výukové klipy využívají upravený zvuk hlasů Kasandra a Jirka. Zdroje a licence jsou uvedené níže a v metadatech videa. Při změně klipů zvyš verzi mezipaměti v `sw.js`.
 
 - Samostatná stránka `apps/web/public/en/` používá stávající přihlášení. Hlavní studovna podporuje starší odkazy s `?lang=en`. Volba English z jiného jazyka otevře nový kurz.
 - Soubor [practice-51.sql](supabase/practice-51.sql) definuje soukromou tabulku pro synchronizaci procvičování. Záznam je přes RLS přístupný pouze přihlášenému majiteli s potvrzeným věkem. Odznaky vycházejí z výsledků. Souběžné zápisy chrání revize. Při sloučení starších dat se zachová nejvyšší doložitelný historický základ XP. Původní verze neukládala jednotlivé pokusy ze všech předchozích dnů.

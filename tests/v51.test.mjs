@@ -11,7 +11,7 @@ function boot(cloud=false){
   data:JSON.parse(read('lessons.json')),console
  });
  const run=s=>vm.runInContext(s,env);
- for(const f of ['en/course.js','clips-cs.js','scenes.js','wordbank.js','sync51.js','extra51.js','coach.js','studio.js'])run(read(f));
+ for(const f of ['en/course.js','clips-cs.js','scenes.js','wordbank.js','sync51.js','extra51.js','coach.js','studio.js','journey60.js'])run(read(f));
  run(read('app.js').split('\n(async()=>')[0]);
  run("lessons=data;original=data;screen='conversation'");
  return {run,env,root}
@@ -92,4 +92,67 @@ test('XP merges across devices, resolves retries, transfers legacy data and isol
  for(const [k,l] of [['beginner','A'],['advanced','B'],['profi','C']]){
   assert.match(run("write(deviceKey33('plan40'),{track:'"+k+"',goal:1});lab50.dailyBox()"),new RegExp('· '+l+'[12]'))
  }
+});
+test('60 deep links resolve and all 180 model answers reach the result screen',async()=>{
+ const {env,run,root}=boot();
+ const all=[...env.Scenes50,...env.Scenes51];
+ assert.equal(new Set(all.map(s=>s[0])).size,60);
+ for(const [id,,,lines] of all){
+  await run("go('conversation/"+id+"')");
+  assert.equal(run('lab50.linked()'),id);
+  for(const [q,a] of lines){
+   assert.ok(root.innerHTML.includes(q),id+' / '+q);
+   if(a.trim().includes(' '))assert.match(root.innerHTML,/class="build60"/);
+   run("lab50.check("+JSON.stringify(a)+")");
+   assert.match(root.innerHTML,/result50 right50/);
+   await run("act('xNext')");
+  }
+  assert.match(root.innerHTML,/end50/);
+ }
+ assert.equal(run('lab50.data().scenes.length'),60);
+ assert.match(run('six.plan()'),/3 \/ 3/);
+ await run("go('conversation/train');lab50.action('xClose')");
+ assert.equal(run('lab50.active()'),false);
+ await run("go('conversation/<img>')");
+ assert.doesNotMatch(root.innerHTML,/conversation\/<img>/);
+ assert.equal(run('lab50.active()'),false);
+});
+test('video entries, guidance and authenticated links are available in all interface languages',async()=>{
+ const {run,root}=boot();
+ for(const lang of ['ru','uk','cs','en']){
+  run("lang='"+lang+"'");
+  for(const page of ['home','profile','posts','ai','conversation/train','conversation/interview','conversation/cafe']){
+   await run("go('"+page+"')");
+   assert.doesNotMatch(root.innerHTML,/\[object Object\]|>undefined</);
+   if(page==='home')assert.equal(root.innerHTML.match(/class="watch60"/g).length,3);
+   if(page==='posts')assert.equal(root.innerHTML.match(/<video controls playsinline preload="none"/g).length,3);
+   if(page==='ai')assert.equal(root.innerHTML.match(/jExplain:/g).length,3);
+   if(page.startsWith('conversation/')){
+    assert.ok(root.innerHTML.includes('reels60/'+page.slice(13)+'.mp4'));
+    assert.equal(run("six.direct('"+page.slice(13)+"')"),'https://czechly-sigma.vercel.app/?lang='+lang+'#'+page);
+   }
+  }
+ }
+ assert.equal(run('six.admin().match(/<option /g).length'),60);
+ assert.equal(run("six.shortcode('https://www.instagram.com/reel/CZ_12-x/?igsh=abc')"),'CZ_12-x');
+ for(const url of ['https://instagram.com.evil.invalid/reel/CZ_12-x/','javascript:alert(1)','https://example.org','https://instagram.com/reel/../x','https://www.instagram.com/reel/a?igsh=aaa'])assert.equal(run('six.shortcode('+JSON.stringify(url)+')'),'');
+ for(const f of ['journey60.css','journey60.js',...fs.readdirSync('reels60').map(f=>'reels60/'+f)]){
+  assert.ok(fs.readFileSync(f).equals(fs.readFileSync(dir+f)),f);
+  if(!f.endsWith('.mp4'))assert.ok(read('sw.js').includes(f))
+ }
+});
+test('the guide follows the selected level, prioritizes a missed turn, and separates accounts',async()=>{
+ const {run,root}=boot();
+ run("write(deviceKey33('plan40'),{track:'profi',goal:1})");
+ assert.match(run('six.plan()'),/conversation\/[a-z0-9]+/);
+ const id=run("six.plan().match(/conversation\\/([a-z0-9]+)/)[1]");
+ assert.equal(run("[...Scenes50,...Scenes51].find(s=>s[0]==='"+id+"')[1][0]"),'C');
+ await run("go('conversation/train')");
+ run("lab50.check('Chyba')");
+ assert.match(run('six.plan()'),/conversation\/train/);
+ run("me={id:'different'};paintStartup40()");
+ assert.equal(run('lab50.linked()'),'train');
+ assert.doesNotMatch(root.innerHTML,/Chyba|result50/);
+ assert.equal(run('lab50.data().miss.length'),0);
+ assert.equal(run('lab50.correction("zaměstnání")'),null);
 });

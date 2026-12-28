@@ -95,3 +95,22 @@ test('PWA caches only complete public recordings and serves Safari byte ranges o
  assert.equal((await fetchRange()).status,200);
  assert.equal(requests,1);
 });
+test('only the three public video previews can be cached and replayed offline with ranges',async()=>{
+ const scope='https://example.test/',cache=new Map(),env=vm.createContext({URL,Response,Request,console,
+  registration:{scope},location:{origin:new URL(scope).origin},addEventListener(){},
+  caches:{open:async()=>({match:async k=>cache.get(k)?.clone(),put:async(k,v)=>cache.set(k,v)})},
+  fetch:async url=>new Response(fs.readFileSync(base+new URL(url).pathname),{headers:{'Content-Type':'video/mp4'}}),
+  importScripts(){vm.runInContext(clips,env)}
+ });
+ env.self=env;vm.runInContext(fs.readFileSync(base+'sw.js','utf8'),env);
+ assert.equal(vm.runInContext('video60.size',env),3);
+ for(const id of ['train','cafe','interview']){
+  const url=scope+'reels60/'+id+'.mp4';
+  assert.equal(vm.runInContext('video60.has('+JSON.stringify(url)+')',env),true);
+  const response=await env.playClip41(new Request(url));
+  assert.equal(response.status,200);assert.ok(cache.has(url));
+ }
+ env.fetch=async()=>{throw Error('offline')};
+ const r=await env.playClip41(new Request(scope+'reels60/train.mp4',{headers:{Range:'bytes=4-7'}}));
+ assert.equal(r.status,206);assert.equal(r.headers.get('Content-Type'),'video/mp4');assert.equal(await r.text(),'ftyp');
+});

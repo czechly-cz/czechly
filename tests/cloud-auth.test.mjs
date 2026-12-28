@@ -120,3 +120,21 @@ test('statistics require admin, visits require matching confirmed account',async
  await admin.c.api('admin/stats');
  assert.match(admin.calls.at(-1).url,/rpc\/czechly_admin_stats_50$/);
 });
+test('public feed requests visible rows only, staff can link and hide a reel',async()=>{
+ const entry={scene:'train',code:'Demo_x7',visible:false};
+ for(const role of ['student','editor','admin']){
+  const {c,calls}=boot(undefined,{role});
+  await c.api('reels60');assert.match(calls.at(-1).url,/visible=eq.true/);
+  await assert.rejects(c.api('admin/reels60','POST',entry),/Forbidden/);
+  await c.api('auth/login','POST',{email:'test@example.invalid',password:'example-password'});
+  if(role==='student'){await assert.rejects(c.api('admin/reels60','POST',entry),/Forbidden/);continue}
+  for(const code of ['../foo','https://bad.invalid','<image>','',undefined])await assert.rejects(c.api('admin/reels60','POST',{...entry,code}),/Invalid video/);
+  for(const visible of [true,false]){
+   await c.api('admin/reels60','POST',{...entry,visible,owner:'discard'});
+   const last=calls.at(-1);
+   assert.match(last.url,/czechly_reels_60\?on_conflict=scene$/);
+   assert.deepEqual(JSON.parse(last.options.body),{...entry,visible});
+   assert.match(last.options.headers.Prefer,/merge-duplicates/);
+  }
+ }
+});
