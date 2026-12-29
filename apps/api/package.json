@@ -24,7 +24,7 @@
   "devDependencies": {
     "@types/cookie-parser": "^1.4.8",
     "@types/express": "^5.0.0",
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.12",
     "prisma": "^6.5.0",
     "typescript": "^5.8.0"
   }
