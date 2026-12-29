@@ -49,6 +49,8 @@ with sync_playwright() as p:
     panel.get_by_role('button',name='Nepovolit',exact=True).click()
     page.wait_for_function("localStorage.getItem('czechly:analytics-consent-v1')==='no' && !document.querySelector('script[src=\"/_vercel/insights/script.js\"]')")
     assert len(requests)==1
+    # Wait for in-flight mocked fetches before disposing their request context.
+    context.unroute_all(behavior="wait")
     context.close()
     en=browser.new_context(service_workers='block')
     def proxy_en(route):
@@ -64,5 +66,6 @@ with sync_playwright() as p:
     ep.goto(origin+'/?code=synthetic-test-secret#admin')
     ep.wait_for_timeout(500)
     assert len(requests)==1
+    en.unroute_all(behavior="wait")
     en.close();browser.close()
 print('PASS: consent, denial, withdrawal, OAuth and private-route exclusion, route redaction, English')
