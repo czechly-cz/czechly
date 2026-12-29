@@ -893,52 +893,106 @@ const contexts62=[
  ["najít řešení", "chybu", "odstranění závady"],
  ["začít nový kurz", "přihlášku", "studijní plán"]
 ];
-const transfer62={
- beginner:{
- chci:'Letos už nechci čekat. Já ___ začít hned.',
- můžeš:'Máš volno? Ty mi ___ pomoct.',
- musíme:'Zavírají v pět. My ___ odejít dřív.',
- umí:'Zeptej se Evy. Ona ___ vysvětlit pravidla.',
- máte:'Podle rozpisu ___ dnes zamknout vy.',
- chtějí:'Oni tady ___ zůstat až do večera.',
- potřebuji:'Já ___ zjistit, kdy začínáme.',
- chce:'Proč volá Petr? On ___ změnit termín.'
- },
- advanced:{
- mohl:'Kdybych dostal klíče, ___ bych otevřít sám.',
- kdybys:'Pomohlo by mi, ___ mi zítra zavolal. (ty)',
- zda:'Ptají se, ___ máme zájem o jiný termín.',
- abych:'Nastavil jsem si budík, ___ nezaspal.',
- 'o tom':'Přemýšlíme ___, kdo převezme službu.',
- toho:'Místo ___, abych jel autem, půjdu pěšky.',
- musel:'Minulý týden jsem ___ odjet sám.',
- potřebuji:'Ještě než nastoupím do vlaku, ___ si koupit vodu. (já)'
- },
- profi:{
- hlediska:'Z ___ bezpečnosti je rozumnější počkat.',
- na:'S ohledem ___ váš dotaz doplňujeme podrobnosti.',
- žádoucí:'Je ___ uvést i zdroj těchto údajů.',
- vyloučit:'Nelze ___, že bude nutná další kontrola.',
- předpokladu:'Za ___, že bude volno, otevřeme další kurz.',
- návaznosti:'V ___ na váš dopis zasílám přílohu.',
- unáhleného:'Namísto ___ rozhodnutí si vyžádejme další posudek.',
- zlepšení:'Za účelem ___ služeb přijímáme připomínky.'
- }
+const scenarios62=[
+ ["přesunout poradu", "domluvit termín", "Rozvrh směn", "směn", "nový rozpis směn", "organizace práce"],
+ ["porovnat ceny", "uschovat účtenku", "Vrácení zboží", "reklamací", "záruční podmínky", "péče o zákazníky"],
+ ["změnit rezervaci", "ověřit čas odjezdu", "Změna spoje", "přestupů", "náhradní autobus", "dopravního spojení"],
+ ["zkontrolovat smlouvu", "domluvit prohlídku", "Oprava bytu", "oprav", "výši nájmu", "stavu domu"],
+ ["dokončit referát", "zkontrolovat zadání", "Změna rozvrhu", "výuky", "náhradní termín", "výuky"],
+ ["upravit recept", "nakoupit suroviny", "Úprava jídelníčku", "alergenů", "složení pokrmů", "kvality jídel"],
+ ["naplánovat výlet", "najít vhodný termín", "Sobotní výlet", "volného času", "předpověď počasí", "programu pro děti"],
+ ["nastavit heslo", "zkontrolovat připojení", "Obnova připojení", "ochrany dat", "výpadky sítě", "pokrytí signálem"],
+ ["prodloužit výpůjčku", "zjistit otevírací dobu", "Nákup knih", "výpůjček", "čekací dobu", "dostupnosti knih"],
+ ["potvrdit návštěvu", "zavolat do ordinace", "Změna termínu", "objednávání", "ordinační dobu", "organizace návštěv"],
+ ["zarezervovat pokoj", "ověřit adresu", "Změna rezervace", "ubytování", "cenu ubytování", "služeb pro hosty"],
+ ["koupit vstupenky", "vybrat představení", "Páteční představení", "vstupného", "kapacitu sálu", "kulturní nabídky"],
+ ["zkontrolovat předpověď", "zavřít okna", "Přesun akce do haly", "bezpečnosti", "silný vítr", "přesnosti předpovědi"],
+ ["pozvat sousedy", "ztišit hudbu", "Domovní schůze", "nočního klidu", "stížnosti sousedů", "sousedských vztahů"],
+ ["objednat opravu", "popsat závadu", "Výměna zařízení", "záručních oprav", "délku opravy", "zákaznické podpory"],
+ ["podat žádost", "ověřit podpis", "Vyřízení žádosti", "správních lhůt", "chybějící údaje", "přehlednosti formuláře"],
+ ["zalít záhony", "připravit půdu", "Výsadba stromů", "údržby zeleně", "období sucha", "stavu parku"],
+ ["projít centrum", "najít nejbližší zastávku", "Uzavření náměstí", "pěší dopravy", "opravu chodníku", "orientace ve městě"],
+ ["položit otázku", "vysvětlit nejasnosti", "Společné jednání", "komunikace", "jazykovou bariéru", "vzájemného porozumění"],
+ ["změnit plán", "ověřit termín", "Přesun schůzky", "časových možností", "vaše časové možnosti", "plánování směn"],
+ ["opravit polici", "uklidit nářadí", "Oprava topení", "provozu domu", "spotřebu energie", "tepelné izolace"],
+ ["rezervovat hřiště", "zjistit cenu pronájmu", "Odpolední trénink", "sportovního vybavení", "stav hřiště", "podmínek pro trénink"],
+ ["poslat přílohu", "zkontrolovat adresu", "Rozeslání pozvánek", "ochrany osobních údajů", "velikost přílohy", "srozumitelnosti zprávy"],
+ ["připravit podklady", "určit vedoucího týmu", "Rozdělení práce", "týmové spolupráce", "počet členů týmu", "spolupráce mezi týmy"],
+ ["porovnat dva články", "najít původní zprávu", "Oprava článku", "přesnosti údajů", "nová zjištění", "kvality zpravodajství"],
+ ["šetřit vodou", "omezit množství odpadu", "Zavedení třídění", "ochrany přírody", "množství odpadu", "kvality ovzduší"],
+ ["vysvětlit výsledky", "vyzkoušet projektor", "Závěrečná prezentace", "čitelnosti grafů", "délku vystoupení", "názornosti výkladu"],
+ ["obhájit návrh", "uvést konkrétní příklad", "Hlasování o návrhu", "věcné správnosti", "předložené námitky", "kvality diskuse"],
+ ["ověřit postup", "odhalit příčinu chyby", "Změna postupu", "řízení rizik", "opakované chyby", "spolehlivosti systému"],
+ ["dokončit kurz", "stanovit další cíl", "Zahájení kurzu", "dalšího vzdělávání", "výsledky zkoušky", "studijních výsledků"]
+];
+// Alternate between two actions and a formal situation from the same topic.
+function transfer62(l,answer){
+ const index=Number(l.id.slice(-2))-1;
+ const scenario=scenarios62[index];
+ if(!scenario||!contexts62[index])return '';
+ const [a,b,event,area,factor,benefit]=scenario;
+ const [eventStart,...tail]=event;
+ const subject=eventStart.toLocaleLowerCase('cs')+tail.join('');
+ const prompts={
+  beginner:{
+   chci:'Už vím, co udělám. Já ___ '+a+'.',
+   můžeš:'Ty mi ___ pomoct. Zkus prosím '+b+'.',
+   musíme:'Máme málo času. My ___ '+a+' ještě dnes.',
+   umí:'Zeptej se Evy. Ona ___ '+b+'.',
+   máte:'Vy ___ za úkol '+a+'.',
+   chtějí:'Oni ___ nejdřív '+b+'. A co vy?',
+   potřebuji:'Já ještě ___ '+a+'. Pak můžeme jít.',
+   chce:'Petr má jiný plán. On ___ '+b+'.'
+  },
+  advanced:{
+   mohl:'Kdybych měl víc času, ___ bych ještě '+b+'. (já ♂)',
+   kdybys:'Pomohlo by mi, ___ zvládl '+a+'. (ty)',
+   zda:'Ptají se, ___ už můžeme '+b+'.',
+   abych:'Nechal jsem si půl hodiny, ___ stihl '+a+'.',
+   'o tom':'Přemýšlíme ___, jak nejlépe '+b+'.',
+   toho:'Místo ___, abych čekal na ostatní, zkusím '+a+'.',
+   musel:'Minulý týden jsem ___ '+b+' sám.',
+   potřebuji:'Ještě než začnu, ___ '+a+'. (já)'
+  },
+  profi:{
+   hlediska:'Z ___ '+area+' je tato změna zásadní.',
+   na:'S ohledem ___ '+factor+' navrhujeme změnu.',
+   žádoucí:'Je ___ předem '+b+'.',
+   vyloučit:'Nelze ___, že '+subject+' bude vyžadovat více času.',
+   předpokladu:'Za ___, že dostaneme souhlas, můžeme '+a+'.',
+   návaznosti:'V ___ na vaši zprávu navrhujeme '+b+'.',
+   unáhleného:'Namísto ___ rozhodnutí o dalším postupu doporučujeme '+a+'.',
+   zlepšení:'Za účelem ___ '+benefit+' navrhujeme nový postup.'
+  }
+ };
+ return prompts[l.track]?.[answer]||''
+}
+const cues62={
+ beginner:{chci:'chtít',můžeš:'moci',musíme:'muset',umí:'umět',máte:'mít',chtějí:'chtít',potřebuji:'potřebovat · -uji',chce:'chtít'},
+ advanced:{mohl:'moci · já ♂',kdybys:'kdyby + ty',zda:'z… · 3',abych:'aby + já','o tom':'o + to',toho:'to · 2. p.',musel:'muset · já ♂',potřebuji:'potřebovat · -uji'},
+ profi:{hlediska:'hledisko',na:'n… · 2',žádoucí:'žád…',vyloučit:'vylouč…',předpokladu:'předpoklad',návaznosti:'návaznost',unáhleného:'unáhlený',zlepšení:'zlepš…'}
 };
-function natural62(s){
- return s.replace(/^(Já|Ty|My|Ona|Vy|Oni|On) (\S+) (\S+) (si|se) /u,'$1 $4 $2 $3 ')
+function natural62(s,track){
+ if(track==='beginner')return s.replace(/^(Já|Ty|My|Ona|Vy|Oni|On) (\S+) (\S+) (si|se) /u,'$1 $4 $2 $3 ');
+ if(track==='advanced')return s
+  .replace(/(bych|abych|___) ((?:mohl )?\S+t) (si|se) /u,'$1 $3 $2 ')
+  .replace(/jak co nejlépe (\S+) (si|se) /u,'jak $2 co nejlépe $1 ')
+  .replace(/, potřebuji (\S+t) (si|se) /u,', potřebuji $2 $1 ');
+ return s.replace(/, lze (\S+) (si|se) /u,', lze $2 $1 ')
 }
 // Preserve question IDs, options, accepted answers and order for existing progress.
 function refine62(l){
  if(!/^v32-(beginner|advanced|profi)-\d\d$/.test(l.id)||l.questions?.length!==10)return l;
- const fix=s=>l.track==='beginner'?natural62(s):s;
+ const fix=s=>natural62(s,l.track);
  const examples=l.examples.map(([cz,...rest])=>[fix(cz),...rest]);
  const questions=l.questions.map((q,i)=>{
   const prior=l.questions[i-5],answer=q.answers?.[0];
   const replace=i>=5&&q.type==='choice'&&q.prompt===prior.prompt&&answer===prior.answers?.[0]&&q.prompt.replace('___',answer)===l.examples[i-5]?.[0];
-  const newer=replace&&transfer62[l.track]?.[answer];
+  const newer=replace&&transfer62(l,answer);
   if(newer)return {...q,prompt:newer,promptEn:newer,hintEn:''};
-  return {...q,prompt:fix(q.prompt),promptEn:q.promptEn&&fix(q.promptEn)}
+  const cue=q.type==='fill'&&i<5&&answer&&q.prompt.replace('___',answer)===l.examples[i]?.[0]&&cues62[l.track]?.[answer];
+  const note=cue?' ('+cue+')':'';
+  return {...q,prompt:fix(q.prompt)+note,promptEn:q.promptEn&&fix(q.promptEn)+note}
  });
  return {...l,examples,questions}
 }

@@ -191,8 +191,12 @@ test('6.2: 150 context checks in four languages preserve graded answers and publ
   assert.equal(run('JSON.stringify(refine62(sample).questions.map(x=>[x.options,x.answers]))'),JSON.stringify(l.questions.map(x=>[x.options,x.answers])));
   if(l.id.startsWith('v32-'))assert.equal(run('new Set(refine62(sample).questions.map(x=>x.prompt)).size'),10,l.id);
  }
+ assert.equal(run("new Set(ext.flatMap(l=>refine62(l).questions.map(q=>q.prompt))).size"),900);
+ assert.equal(run("ext.every(l=>refine62(l).questions.slice(0,5).every(q=>q.prompt.endsWith(')')))"),true);
+ assert.equal(run('ext.every(l=>JSON.stringify(refine62(l))===JSON.stringify(refine62(refine62(l))))'),true);
+ assert.equal(run("ext.every(l=>refine62(l).questions.slice(0,5).every((q,i)=>q.prompt.split(' (')[0].replace('___',q.answers[0])===refine62(l).examples[i][0]))"),true);
  assert.equal(run('refine62(ext[1]).examples[0][0]'),'Ty si můžeš vybrat zboží.');
- assert.equal(run('refine62(ext[1]).questions[0].prompt'),'Ty si ___ vybrat zboží.');
+ assert.equal(run('refine62(ext[1]).questions[0].prompt'),'Ty si ___ vybrat zboží. (moci)');
  assert.equal(run("lang='cs';lessons=data.filter(l=>due(l,Date.parse('2026-12-26T20:00:00Z')));resultRows62('practice',fresh62()).includes('v32-')"),false);
  assert.equal(run("lessons=data;resultRows62('practice',{...fresh62(),q:'Sloveso byt'}).includes('lesson:byt')"),true);
  assert.equal(run("sheetResults62('sloveso byt').includes('worksheet:byt')"),true);
