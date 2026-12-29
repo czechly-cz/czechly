@@ -8,71 +8,85 @@ let me=null,online=false;
 const deviceKey33=k=>k+':'+(me?.id||'guest'),cloudMode=CzechlyCloud.trustedOrigin,api=CzechlyCloud.api,net10=()=>navigator.onLine!==false;
 const planPrefs40=()=>read(deviceKey33('plan40'),{track:'beginner',goal:1});
 const screen='en',lab50=null,tracker=practice51();
-let letter=0,audio=null,pos=0,feedback=null,complete=false,rate=1;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const play=(text,lab='Listen')=>'<button class="play" data-say="'+esc(text)+'" aria-label="'+esc(lab+' to '+text)+'">▶ '+esc(lab)+'</button>';
+const groups=[{title:'First steps',label:'A0',from:0,to:10,description:'Letters, pronunciation, first sentences and everyday phrases.'},{title:'Build your Czech',label:'A1',from:10,to:16,description:'Verb endings, gender, locations, requests and tenses.'},{title:'Speak with confidence',label:'A2–B2',from:16,to:22,description:'Word order, cases, aspect, connected ideas and more formal speech.'}];
+const routeNames={start:'Study room',course:'All lessons',alphabet:'Alphabet & sounds',beginner:'Beginner',advanced:'Intermediate',practice:'Practice',listening:'Listening',dictionary:'Vocabulary',materials:'Materials',progress:'My progress'};
+const checkId=(i,j)=>'e/lesson'+i+'/'+j;
+const totalQuestions=lessons.reduce((n,l)=>n+l[6].length,0);
+let letter=0,audio=null,pos=0,feedback=null,complete=false,rate=1,round=[],mode='mix',limit71=30;
 function status(){$('#sync51').textContent=me?.ageConfirmed?tracker.notice():'Progress saved on this browser'}
-function done(i,scores){return [0,1,2].every(j=>scores['e/lesson'+i+'/'+j]>0)}
+function done(i,scores){return lessons[i][6].every((_,j)=>scores[checkId(i,j)]>0)}
 function current(){return Number(location.hash.match(/^#lesson-(\d+)$/)?.[1]||0)-1}
-const play=(text,lab='Listen')=>'<button class="play" data-say="'+text+'" aria-label="'+lab+' to '+text+'"><span aria-hidden="true">▶</span> '+lab+'</button>';
-function home(){
- const results=tracker.data().best,flags=lessons.map((_,i)=>done(i,results)),n=flags.filter(Boolean).length,idx=flags.indexOf(false);
- return '<section class="intro"><div><small>CZECH FOR ENGLISH SPEAKERS</small><h1>Your first words<br>in Czech.</h1><p>Start with the alphabet. Listen to one word at a time, then try three short questions. No prior Czech needed.</p><a class="cta" href="#lesson-'+(idx+1||1)+'">'+(idx<0?'Review the alphabet':n?'Continue lesson '+(idx+1):'Start with the alphabet')+' &nbsp; →</a></div><div class="tile"><b lang="cs">Č<span>č</span></b><strong lang="cs">čaj</strong>tea'+play('čaj')+'</div></section>'+
- '<section id="course"><div class="line"><h2>First steps</h2><strong>'+n+' / 10 complete</strong></div><progress max="10" value="'+n+'"></progress>'+
- lessons.map(([name],i)=>(i===0?'<h3>01 &nbsp; Letters and sounds</h3>':i===3?'<h3>02 &nbsp; Simple grammar and everyday talk</h3>':'')+'<a class="unit" href="#lesson-'+(i+1)+'"><span class="num '+(flags[i]?'ok':'')+'">'+(flags[i]?'✓':String(i+1).padStart(2,'0'))+'</span><strong>'+name+'</strong><span>→</span></a>').join('')+'</section><p class="end">Finished the course? <a href="../?lang=en#beginner">Continue to A1 lessons →</a></p>'
-}
-function detail(){const [a,w,g,h]=letters[letter];return '<div class="glyph" lang="cs">'+a+' '+a.toLocaleLowerCase('cs')+'</div><div><h2 lang="cs">'+w+' <span>· '+g+'</span></h2><p>'+h+'</p>'+play(w,'Replay')+'</div>'}
-function alphabet(){return '<section class="letters"><h2>The 42 letters</h2><p>Pick a letter to hear it in a word. The sound may be at the beginning, in the middle or at the end.</p><div class="keys">'+letters.map(([a],i)=>'<button data-letter="'+i+'" aria-pressed="'+(letter===i)+'">'+a+'</button>').join('')+'</div><div id="letter" aria-live="polite">'+detail()+'</div></section>'}
-let limit71=30;
-function date71(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function route(){const i=current();if(lessons[i])return 'lesson';const r=location.hash.slice(1);return Object.hasOwn(routeNames,r)?r:'start'}
+function level(i){return groups.find(g=>i>=g.from&&i<g.to)?.label||'A0'}
+function stats(){const scores=tracker.data().best;return {scores,n:lessons.filter((_,i)=>done(i,scores)).length,right:lessons.reduce((n,l,i)=>n+l[6].filter((_,j)=>scores[checkId(i,j)]>0).length,0),next:lessons.findIndex((_,i)=>!done(i,scores))}}
+const linkLesson=i=>'#lesson-'+(i+1);
+const section=(title,desc='')=>'<div class="section-title"><h2>'+esc(title)+'</h2>'+(desc?'<p>'+esc(desc)+'</p>':'')+'</div>';
+function metric(n,label){return '<div class="card"><span class="metric">'+n+'</span><p>'+esc(label)+'</p></div>'}
+function statsCards(){const s=stats();return '<div class="stat-grid">'+metric(s.n+'/'+lessons.length,'Lessons mastered')+metric(s.right+'/'+totalQuestions,'Correct checks')+metric(Math.round(100*s.right/totalQuestions)+'%','Course progress')+'</div>'}
+function unit(i,scores){const l=lessons[i],ok=done(i,scores);return '<a class="unit" href="'+linkLesson(i)+'"><span class="num '+(ok?'ok':'')+'">'+(ok?'✓':String(i+1).padStart(2,'0'))+'</span><strong>'+esc(l[0])+'</strong><span class="meta">'+l[6].length+' checks · '+level(i)+'</span><span aria-hidden="true">→</span></a>'}
+function catalog(which='course'){const s=stats(),visible=which==='beginner'?groups.slice(0,2):which==='advanced'?groups.slice(2):groups;return '<section id="course"><div class="line"><h2>'+esc(which==='course'?'Your course':routeNames[which])+'</h2><strong>'+s.n+' / '+lessons.length+' complete</strong></div><progress max="'+lessons.length+'" value="'+s.n+'"></progress>'+visible.map(g=>'<div class="course-group"><span class="badge">'+g.label+'</span><h2>'+esc(g.title)+'</h2><p class="muted">'+esc(g.description)+'</p>'+lessons.slice(g.from,g.to).map((_,j)=>unit(g.from+j,s.scores)).join('')+'</div>').join('')+'</section>'}
+function card(title,desc,href,label,badge='',cls=''){return '<article class="card '+cls+'">'+(badge?'<span class="badge">'+esc(badge)+'</span>':'')+'<h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p><a href="'+esc(href)+'">'+esc(label)+' →</a></article>'}
+function home(){const s=stats(),next=s.next<0?0:s.next;return '<section class="intro"><div><small>LEARN CZECH IN ENGLISH</small><h1>Speak Czech.<br>One step at a time.</h1><p>Start from zero and build real sentences. Clear explanations in English, recorded Czech pronunciation and practical exercises for everyday life.</p><a class="cta" href="'+linkLesson(next)+'">'+(s.next<0?'Review the alphabet':s.n?'Continue lesson '+(next+1):'Start with the alphabet')+' →</a></div><div class="tile"><b lang="cs">Č<span>č</span></b><strong lang="cs">čaj</strong>tea'+play('čaj')+'</div></section>'+statsCards()+
+ section('Choose your learning path')+'<div class="grid">'+card('Beginner','Alphabet, first sentences, grammar and everyday conversations. Start even if you know no Czech.','#beginner','Start learning','A0–A1','pro')+card('Intermediate','Word order, cases, verb aspect, polite requests and explaining opinions.','#advanced','Explore lessons','A2–B2','accent')+'</div>'+
+ section('Continue learning','Your next recommended lesson')+unit(next,s.scores)+
+ section('Train your skills')+'<div class="grid three">'+card('Practice','Mixed questions and a review of your mistakes.','#practice','Practice now')+card('Listening','Hear Czech and identify the correct meaning.','#listening','Listen now')+card('Vocabulary','Search Czech words with English meanings.','#dictionary','Find a word')+card('Materials','Download worksheets or use the grammar reference.','#materials','Open library')+card('My progress','Review completed lessons and difficult questions.','#progress','View progress')+card('More Czech practice','Explore the shared study platform for additional resources.','../?lang=en#home','Open full platform')+'</div>'+section('All lessons')+catalog()};
+function detail(){const [a,w,g,h]=letters[letter];return '<div class="glyph" lang="cs">'+esc(a)+' '+esc(a.toLocaleLowerCase('cs'))+'</div><div><h2 lang="cs">'+esc(w)+' <span>· '+esc(g)+'</span></h2><p>'+esc(h)+'</p>'+play(w,'Replay')+'</div>'}
+function alphabet(){return '<section class="letters"><h2>The 42 letters</h2><p>Pick a letter to hear it in a real Czech word. Ch counts as one letter. A long vowel is held longer, not automatically stressed.</p><div class="keys">'+letters.map(([a],i)=>'<button data-letter="'+i+'" aria-pressed="'+(letter===i)+'">'+esc(a)+'</button>').join('')+'</div><div id="letter" aria-live="polite">'+detail()+'</div></section>'}
+function date71(){return day33(Date.now())}
 function count71(){const v=read('guest71',{});return v?.date===date71()&&Number.isInteger(v.count)&&v.count>=0?v.count:0}
+function gated(){return cloudMode&&!me&&limit71>0&&count71()>=limit71}
 function gate71(){return '<h2>Daily trial limit reached</h2><p>Sign in for free or return tomorrow. Reading and listening remain available. Accounts are for ages 15+.</p><a class="cta" href="../?lang=en#login">Sign in or create an account →</a>'}
 function limitBar71(){return cloudMode&&!me&&limit71>0?'<p class="trial71">Guest practice · '+Math.min(count71(),limit71)+' / '+limit71+' answers today</p>':''}
-function quiz(i){
- if(cloudMode&&!me&&limit71>0&&count71()>=limit71&&feedback===null&&!complete)return gate71();
- if(complete)return '<h2>All three correct!</h2><p>You did it. Say one new sentence or word out loud before moving on.</p><a class="cta" href="'+(i===9?'#course':'#lesson-'+(i+2))+'">'+(i===9?'See your progress':'Next lesson →')+'</a>';
- const [q,a,b,c,h]=lessons[i][6][pos],order=[[b,a,c],[a,c,b],[c,b,a]][(pos+i)%3];
- return limitBar71()+'<small>QUICK CHECK &nbsp; '+(pos+1)+' / 3</small><h2>'+q+'</h2><div class="choices">'+order.map(x=>'<button data-answer="'+x+'" class="'+(feedback===x?x===a?'right':'retry':'')+'" '+(feedback===a?'disabled':'')+'>'+x+'</button>').join('')+'</div>'+(feedback?'<p role="status">'+(feedback===a?'Correct! ':'Try again. ')+h+'</p>'+(feedback===a?'<button class="cta" data-next>Continue →</button>':''):'')
+function countAnswer(){if(gated())return false;if(cloudMode&&!me&&limit71>0)write('guest71',{date:date71(),count:count71()+1});return true}
+function question(q,seed,length,idx,listen=''){const [prompt,a,b,c,h]=q,order=[[b,a,c],[a,c,b],[c,b,a]][seed%3];return limitBar71()+'<small>QUESTION '+(idx+1)+' / '+length+'</small><h2>'+esc(prompt)+'</h2>'+(listen?'<div class="listen-box">'+play(listen,'Play recording')+'</div>':'')+'<div class="choices">'+order.map(x=>'<button data-answer="'+esc(x)+'" class="'+(feedback===x?x===a?'right':'retry':'')+'" '+(feedback===a?'disabled':'')+'>'+esc(x)+'</button>').join('')+'</div>'+(feedback!==null?'<p role="status">'+(feedback===a?'Correct! ':'Try again. ')+esc(h)+'</p>'+(feedback===a?'<button class="cta" data-next>Continue →</button>':''):'')}
+function quiz(i){if(gated()&&feedback===null&&!complete)return gate71();const l=lessons[i],n=l[6].length;
+ if(complete)return '<h2>'+(n===3?'All three correct!':'All '+n+' correct!')+'</h2><p>Say a new sentence out loud before moving on.</p><a class="cta" href="'+(i===lessons.length-1?'#progress':linkLesson(i+1))+'">'+(i===lessons.length-1?'See your progress':'Next lesson →')+'</a>';
+ return question(l[6][pos],pos+i,n,pos)
 }
-function lesson(i){
- const row=lessons[i];return '<div class="line"><a href="#course">‹ All lessons</a><span>Lesson '+(i+1)+' of 10</span></div><h1>'+row[0]+'</h1><p class="lead">'+row[1]+'</p>'+(i===0?alphabet():'')+
- '<section class="guide"><small>HOW IT WORKS</small><p>'+row[2]+'</p></section><div class="line"><h2>Listen and repeat</h2><button id="speed">'+(rate===1?'Slow down':'Normal speed')+'</button></div>'+
- row.slice(3,6).map(([cs,en,tip])=>'<div class="example"><div><strong lang="cs">'+cs+'</strong><p>'+en+'</p><span>'+tip+'</span></div>'+play(cs)+'</div>').join('')+'<section class="check" id="quiz">'+quiz(i)+'</section>'
-}
-function render(){const i=current();root.innerHTML=(lessons[i]?lesson(i):home())+'<p id="warn" role="status"></p>';status()}
-function navigate(){audio?.pause();pos=0;feedback=null;complete=false;render();if(location.hash==='#course')$('#course').scrollIntoView();else window.scrollTo(0,0)}
-function say(t){
- const key=globalThis.CzechlyClips?.[t];audio?.pause();$('#warn').textContent='';
- if(!key){$('#warn').textContent='This example is unavailable. Reconnect and reload the page.';return}
- let v=read('voice41','kasandra')==='jirka'?'jirka':'kasandra';
- const a=audio=new Audio((location.hostname==='czechly-cz.github.io'?'../apps/web/public/':'../')+'audio/cs/'+v+'/'+key+'.mp3');a.playbackRate=rate;
- a.play().catch(()=>{if(audio===a){$('#warn').textContent='Connect to the internet to play this example for the first time.';$('#warn').scrollIntoView({block:'nearest'})}})
-}
-root.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- const d=b.dataset,i=current();
+function lesson(i){const row=lessons[i];return '<div class="line"><a href="#course">‹ All lessons</a><span>Lesson '+(i+1)+' of '+lessons.length+' · '+level(i)+'</span></div><h1>'+esc(row[0])+'</h1><p class="lead">'+esc(row[1])+'</p>'+(i===0?alphabet():'')+
+ '<section class="guide"><small>HOW IT WORKS</small><p>'+esc(row[2])+'</p></section><div class="line"><h2>Listen and repeat</h2><button id="speed">'+(rate===1?'Slow down':'Normal speed')+'</button></div>'+
+ row.slice(3,6).map(([cs,en,tip])=>'<div class="example"><div><strong lang="cs">'+esc(cs)+'</strong><p>'+esc(en)+'</p><span>'+esc(tip)+'</span></div>'+play(cs)+'</div>').join('')+'<section class="check" id="quiz">'+quiz(i)+'</section><div class="line lesson-nav">'+(i>0?'<a href="'+linkLesson(i-1)+'">← Previous lesson</a>':'<span></span>')+(i<lessons.length-1?'<a href="'+linkLesson(i+1)+'">Next lesson →</a>':'<a href="#progress">My progress →</a>')+'</div>'}
+const pool=lessons.flatMap((l,i)=>l[6].map((q,j)=>({q,i,j,id:checkId(i,j)})));
+const soundRows=[...new Map(lessons.flatMap(l=>l.slice(3,6)).map(x=>[x[0],x])).values()];
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function startRound(m){mode=m;pos=0;feedback=null;complete=false;
+ if(route()==='listening'){
+  round=shuffle(soundRows).slice(0,10).map(([cs,en],i)=>{const wrong=shuffle([...new Set(soundRows.map(x=>x[1]))].filter(x=>x!==en)).slice(0,2);return {q:['What does the recording mean?',en,...wrong,'The Czech sentence is: '+cs],audio:cs,id:'e/listen/'+soundRows.findIndex(x=>x[0]===cs)}})
+ }else{
+  const s=stats().scores,choices=m==='review'?pool.filter(x=>s[x.id]<0):m==='beginner'?pool.filter(x=>x.i<16):m==='advanced'?pool.filter(x=>x.i>=16):pool;round=shuffle(choices).slice(0,10)
+ }}
+function roundQuiz(){if(gated()&&feedback===null&&!complete)return gate71();if(!round.length)return '<h2>No mistakes to review yet</h2><p>Complete a practice session or lesson first.</p><button class="cta" data-mode="mix">Start mixed practice</button>';if(complete)return '<h2>Practice complete!</h2><p>You answered all '+round.length+' questions correctly. Keep practising a little every day.</p><button class="cta" data-mode="'+mode+'">Try another round</button>';const r=round[pos];return question(r.q,pos+1,round.length,pos,r.audio||'')}
+function practice(listen=false){return '<h1>'+ (listen?'Listening practice':'Practice your Czech')+'</h1><p class="lead">'+(listen?'Listen to a short recording. Choose its English meaning. You can replay it or slow it down.':'Train with 10 questions from your independent English course. Choose a level or review missed answers.')+'</p>'+(listen?'<div class="modebar"><button id="speed">'+(rate===1?'Slow down':'Normal speed')+'</button><button data-mode="mix">New listening round</button></div>':'<div class="modebar">'+[['mix','Mixed practice'],['beginner','Beginner'],['advanced','Intermediate'],['review','Review mistakes']].map(([m,t])=>'<button data-mode="'+m+'" aria-pressed="'+(mode===m)+'">'+t+'</button>').join('')+'</div>')+'<section class="check" id="quiz">'+roundQuiz()+'</section>'}
+const vocab=[...new Map(letters.map(([,cs,en,tip])=>[cs,[cs,en,tip]]).concat(soundRows.map(x=>[x[0],x]))).values()];
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function words(q=''){return vocab.filter(([cs,en])=>fold(cs+' '+en).includes(fold(q.trim()))).map(([cs,en])=>'<article class="word"><div><b lang="cs">'+esc(cs)+'</b><small>'+esc(en)+'</small></div>'+play(cs)+'</article>').join('')||'<p>No matching words. Try a different spelling.</p>'}
+function dictionary(){return '<h1>Vocabulary & phrasebook</h1><p class="lead">Search '+vocab.length+' recorded Czech words and phrases with English translations. You can search without Czech accents.</p><label for="vocabSearch" class="sr">Search vocabulary</label><input id="vocabSearch" class="search" type="search" placeholder="Search in Czech or English…"><div class="grid" id="words">'+words()+'</div>'}
+function materials(){return '<h1>Materials library</h1><p class="lead">Use worksheets alongside lessons. Download the PDFs to practise away from the screen.</p><div class="grid">'+[['Beginner worksheets','Grammar and first sentences','beginner-en'],['Advanced worksheets','Build more accurate sentences','advanced-en'],['Practice worksheets','Exercises for independent practice','practice24-en']].map(([title,desc,file])=>'<article class="sheet"><span class="badge">PDF · English</span><h3>'+title+'</h3><p>'+desc+'</p><a href="../pdf/czechly-'+file+'.pdf" target="_blank" rel="noopener">Open PDF ↗</a></article>').join('')+'</div>'+section('Grammar reference','Return to a lesson for explanations, examples and exercises.')+lessons.slice(10).map((_,i)=>unit(i+10,stats().scores)).join('')}
+function progressPage(){const s=stats();return '<h1>My progress</h1><p class="lead">A lesson is mastered when every check has been answered correctly. Listening questions are tracked separately.</p>'+statsCards()+'<div class="card"><h3>'+ (me?.ageConfirmed?'Your student account':'Keep your progress across devices')+'</h3><p>'+(me?.ageConfirmed?'Your progress uses the same account as the Czechly study platform.':'Sign in to sync your English course progress across devices. Guest progress stays on this browser.')+'</p><a href="../?lang=en#'+(me?'account':'login')+'">'+(me?'Manage account':'Sign in')+' →</a></div>'+section('Next steps')+(s.next>=0?unit(s.next,s.scores):'<p>All lessons mastered. Keep reviewing!</p>')+'<a class="cta" href="#practice">Review and practise →</a>'+section('Lesson progress')+catalog()}
+function render(){const i=current(),r=route();root.innerHTML=(r==='lesson'?lesson(i):r==='course'||r==='beginner'||r==='advanced'?'<h1>'+esc(routeNames[r])+'</h1>'+catalog(r):r==='alphabet'?'<h1>Alphabet & sounds</h1>'+alphabet()+'<a class="cta" href="#lesson-1">Start the first lesson →</a>':r==='practice'||r==='listening'?practice(r==='listening'):r==='dictionary'?dictionary():r==='materials'?materials():r==='progress'?progressPage():home())+'<p id="warn" role="status"></p>';const active=r==='lesson'?'course':r;$('#heading').textContent=r==='lesson'?'Lesson '+(i+1):routeNames[r];document.querySelectorAll('[data-nav]').forEach(a=>{const on=a.dataset.nav===active;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});status()}
+function menu(open){document.body.classList.toggle('menu-open',open);$('#scrim').hidden=!open;$('#menuToggle').setAttribute('aria-expanded',String(open));$('#more').setAttribute('aria-expanded',String(open))}
+function navigate(){audio?.pause();pos=0;feedback=null;complete=false;round=[];menu(false);if(['practice','listening'].includes(route()))startRound('mix');render();window.scrollTo(0,0)}
+function say(t){const key=globalThis.CzechlyClips?.[t];audio?.pause();$('#warn').textContent='';if(!key){$('#warn').textContent='Recording unavailable.';return}const v=read('voice41','kasandra')==='jirka'?'jirka':'kasandra';const a=audio=new Audio((location.hostname==='czechly-cz.github.io'?'../apps/web/public/':'../')+'audio/cs/'+v+'/'+key+'.mp3');a.playbackRate=rate;a.play().catch(()=>{if(audio===a){$('#warn').textContent='Connect to the internet to play this example for the first time.';$('#warn').scrollIntoView({block:'nearest'})}})}
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,i=current(),r=route();
  if(d.say)return say(d.say);
  if(b.id==='speed'){rate=rate===1?.75:1;b.textContent=rate===1?'Slow down':'Normal speed';if(audio)audio.playbackRate=rate;return}
  if(d.letter!==undefined){letter=Number(d.letter);document.querySelectorAll('[data-letter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#letter').innerHTML=detail();say(letters[letter][1]);$('#letter').scrollIntoView({block:'nearest'});return}
- if(d.answer!==undefined){if(cloudMode&&!me&&limit71>0){const count=count71();if(count>=limit71){$('#quiz').innerHTML=gate71();return}write('guest71',{date:date71(),count:count+1})}feedback=d.answer;tracker.mark('e/lesson'+i+'/'+pos,feedback===lessons[i][6][pos][1]);status()}
- else if(d.next!==undefined){pos++;complete=pos===3;feedback=null}
- else return;
- $('#quiz').innerHTML=quiz(i);$('#quiz').scrollIntoView({block:'nearest'});
+ if(d.mode!==undefined){startRound(d.mode);render();return}
+ const q=r==='lesson'?lessons[i]?.[6]?.[pos]:round[pos]?.q;if(!q)return;
+ if(d.answer!==undefined){if(feedback===q[1]||!q.slice(1,4).includes(d.answer))return;if(!countAnswer()){$('#quiz').innerHTML=gate71();return}feedback=d.answer;tracker.mark(r==='lesson'?checkId(i,pos):round[pos].id,feedback===q[1]);status()}
+ else if(d.next!==undefined&&feedback===q[1]){pos++;complete=pos===(r==='lesson'?lessons[i][6].length:round.length);feedback=null}else return;
+ $('#quiz').innerHTML=r==='lesson'?quiz(i):roundQuiz();$('#quiz').scrollIntoView({block:'nearest'})
 });
+root.addEventListener('input',e=>{if(e.target.id==='vocabSearch')$('#words').innerHTML=words(e.target.value)});
+$('#language').addEventListener('change',e=>{if(e.target.value!=='en')location.href='../?lang='+e.target.value});
+$('#theme').addEventListener('click',()=>{write('theme33',read('theme33','light')==='dark'?'light':'dark');applyTheme()});
+function applyTheme(){document.documentElement.dataset.theme=read('theme33','light')==='dark'?'dark':'light'}
+for(const id of ['menuToggle','more'])$('#'+id).addEventListener('click',()=>menu(!document.body.classList.contains('menu-open')));
+$('#scrim').addEventListener('click',()=>menu(false));$('#sidebar').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});window.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 window.addEventListener('hashchange',navigate);
-async function connect(){
- if(!cloudMode)return;
- try{
-  const [account,settings]=await Promise.all([api('me').catch(()=>null),api('site71').catch(()=>null)]);me=account;online=true;if(Number.isInteger(settings?.guest_limit)&&settings.guest_limit>=0&&settings.guest_limit<=150)limit71=settings.guest_limit;if(!account){render();return}
-  $('#login').href='../?lang=en#account';$('#login').textContent='My profile';
-  if(account.ageConfirmed)await tracker.sync();
-  if(current()<0)render();status()
- }catch{online=false;status()}
-}
-navigate();connect();window.addEventListener('online',connect);
-window.addEventListener('offline',()=>{online=false;status()});
-window.addEventListener('storage',e=>{
- if(e.key==='czechly:cloud-session'){
-  const uid=s=>{try{return JSON.parse(s)?.user?.id}catch{return null}};
-  if(!e.newValue||!e.oldValue||uid(e.newValue)!==uid(e.oldValue))location.reload()
- }
-});
+async function connect(){if(!cloudMode)return;try{const [account,settings]=await Promise.all([api('me').catch(()=>null),api('site71').catch(()=>null)]);me=account;online=true;if(Number.isInteger(settings?.guest_limit)&&settings.guest_limit>=0&&settings.guest_limit<=150)limit71=settings.guest_limit;if(account){$('#login').href='../?lang=en#account';$('#login').textContent='My profile';if(account.ageConfirmed)await tracker.sync()}if(!['lesson','listening','practice'].includes(route()))render();else if(feedback===null&&!complete&&gated())$('#quiz').innerHTML=gate71();status()}catch{online=false;status()}}
+applyTheme();navigate();connect();window.addEventListener('online',connect);window.addEventListener('offline',()=>{online=false;status()});
+window.addEventListener('storage',e=>{if(e.key==='czechly:theme33')applyTheme();if(e.key==='czechly:cloud-session'){const uid=s=>{try{return JSON.parse(s)?.user?.id}catch{return null}};if(!e.newValue||!e.oldValue||uid(e.newValue)!==uid(e.oldValue))location.reload()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});

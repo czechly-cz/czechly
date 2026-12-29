@@ -16,14 +16,15 @@ function boot(cloud=false){
  run("lessons=data;original=data;screen='conversation'");
  return {run,env,root}
 }
-test('English is a separate course, with 42 playable examples and 30 checks',()=>{
+test('English is a separate course, with 42 playable letters and 90 checks',()=>{
  const {env,run}=boot(),{letters,lessons}=env.FirstCzech;
  assert.equal(new Set(letters.map(x=>x[0])).size,42);
- assert.equal(lessons.length,10);
+ assert.equal(lessons.length,22);
+ assert.equal(lessons.reduce((n,l)=>n+l[6].length,0),90);
  for(const [,word] of letters)assert.ok(env.CzechlyClips[word],word);
- for(const l of lessons){
+ for(const [i,l] of lessons.entries()){ 
   for(const [text] of l.slice(3,6))assert.ok(env.CzechlyClips[text],text);
-  assert.equal(l[6].length,3);
+  assert.equal(l[6].length,i<10?3:5);
   for(const [q,a,b,c,h] of l[6]){assert.equal(new Set([a,b,c]).size,3);assert.ok(q&&h)}
  }
  for(const f of ['en/course.js','en/index.html','en/learn.css','en/learn.js','wordbank.js','extra51.js','sync51.js']){

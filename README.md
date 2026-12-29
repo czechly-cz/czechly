@@ -42,7 +42,7 @@
 
 **Українською** · Безплатна платформа для вивчення чеської. Відкрий [уроки](https://czechly-sigma.vercel.app/?lang=uk#beginner) або спробуй [діалоги з повсякденного життя](https://czechly-sigma.vercel.app/?lang=uk#life).
 
-**English** · Start with [Czech from zero](https://czechly-sigma.vercel.app/en/). Listen to a word for each letter, hear how a long vowel changes meaning, then build your first Czech sentences. Each of the ten lessons ends with three quick checks.
+**English** · Start with [Czech from zero](https://czechly-sigma.vercel.app/en/). Listen to a word for each letter, hear how a long vowel changes meaning, then build your first Czech sentences. The independent English study room contains 22 lessons with 90 checks, recorded listening exercises, a phrasebook and progress tracking.
 
 ### Od videa k vlastní odpovědi
 
@@ -319,3 +319,9 @@ Verze 3.1: [kontroly sestavení a testů](https://github.com/czechly-cz/czechly/
 - GitHub Pages continues to publish the existing branch; Vercel remains the principal address. The 7.1 release workflow publishes the tag only when the main-branch CI run succeeds for the current HEAD and version. It does not publish on pull requests.
 - Weekly advisory AI code review uses the public Apache-2.0 [Qwen2.5-Coder-1.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF) and [llama.cpp](https://github.com/ggml-org/llama.cpp) on a standard public GitHub runner. Downloads have pinned SHA-256 checksums. No paid inference API, no student data, no execution of generated code, no automatic merge. This is deliberately limited to a small public code excerpt. Review the report in Actions; model suggestions can be wrong.
 - No new third-party subscriptions. Vercel Hobby, GitHub public runners and Supabase Free limits still apply.
+
+## Czechly 7.2.0 — English Study Room
+- The independent `/en/` course now shares Czechly's brand, responsive navigation and dark mode, with an English-first learning path.
+- 22 lessons (A0–B2 topics), 90 lesson checks, recorded listening rounds, mistake review, a searchable audio phrasebook, PDF library and progress dashboard.
+- Original ten lesson IDs and questions are retained for existing students. Shared authentication, practice sync and guest limits stay in place.
+- Additional advanced content remains in the main platform; this is not a complete B2 certification course.
