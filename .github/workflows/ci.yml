@@ -34,7 +34,7 @@ jobs:
       - run: npm run build -w apps/web
       - run: node --check apps/web/public/app.js
       - run: node --check apps/web/public/cloud.js
-      - run: node --test tests/cloud-auth.test.mjs tests/english.test.mjs tests/features32.test.mjs tests/features33.test.mjs tests/mobile10.test.mjs tests/start40.test.mjs tests/voice41.test.mjs tests/studio50.test.mjs tests/v51.test.mjs
+      - run: node --test tests/cloud-auth.test.mjs tests/english.test.mjs tests/features32.test.mjs tests/features33.test.mjs tests/mobile10.test.mjs tests/start40.test.mjs tests/voice41.test.mjs tests/studio50.test.mjs tests/v51.test.mjs tests/analytics63.test.mjs
       - run: node scripts/voice-lines.mjs --check
       - run: python3 scripts/voice-build.py check
       - run: npx prisma migrate deploy --schema apps/api/prisma/schema.prisma
@@ -58,3 +58,4 @@ jobs:
           python tests/smoke_voice41.py
           python tests/smoke_studio50.py
           python tests/smoke51.py
+          python tests/smoke_analytics63.py

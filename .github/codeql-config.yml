@@ -1,0 +1,5 @@
+name: Czechly application analysis
+paths-ignore:
+  - apps/web/public
+  - '**/node_modules/**'
+  - '**/dist/**'

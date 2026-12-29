@@ -1,0 +1,60 @@
+name: Czechly maintenance reports
+on:
+  workflow_run:
+    workflows: ["Czechly checks", "Czechly security (CodeQL)", "Czechly live health", "Build Czech listening audio", "pages build and deployment"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency:
+  group: czechly-report-${{ github.event.workflow_run.workflow_id }}
+  cancel-in-progress: false
+jobs:
+  report:
+    if: >-
+      github.event.repository.private == false &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      (github.event.workflow_run.conclusion == 'failure' ||
+      github.event.workflow_run.conclusion == 'timed_out' ||
+      github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # No source checkout, artifact download, PR code, or repository secrets.
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const names = new Set(['Czechly checks', 'Czechly security (CodeQL)', 'Czechly live health', 'Build Czech listening audio', 'pages build and deployment']);
+            if (!names.has(run.name) || !Number.isSafeInteger(run.id) || !Number.isSafeInteger(run.workflow_id)) return;
+            const repo = context.repo;
+            const branch = await github.rest.repos.getBranch({...repo, branch: 'main'});
+            if (run.head_sha !== branch.data.commit.sha) return;
+            const recent = await github.rest.actions.listWorkflowRuns({...repo, workflow_id: run.workflow_id, branch: 'main', per_page: 10});
+            const latest = recent.data.workflow_runs.find(r => r.head_sha === run.head_sha && r.event !== 'pull_request');
+            if (!latest || latest.id !== run.id || latest.run_attempt !== run.run_attempt) return;
+            const title = '[Czechly] ' + run.name + ' – kontrola selhala';
+            const url = 'https://github.com/' + repo.owner + '/' + repo.repo + '/actions/runs/' + run.id;
+            const marker = '<!-- czechly-maintenance:' + run.workflow_id + ' -->';
+            const issues = await github.paginate(github.rest.issues.listForRepo, {...repo, state:'open', creator:'github-actions[bot]', per_page:100});
+            const existing = issues.find(i => !i.pull_request && i.title === title && i.body?.includes(marker));
+            if (run.conclusion === 'success') {
+              if (existing) {
+                await github.rest.issues.createComment({...repo, issue_number:existing.number, body:'Kontrola znovu prošla: ' + url});
+                await github.rest.issues.update({...repo, issue_number:existing.number, state:'closed', state_reason:'completed'});
+              }
+              return;
+            }
+            const body = marker + '\nAutomatická kontrola produkční větve neprošla.\n\nVýsledek: ' + run.conclusion + '\nDetail a logy: ' + url + '\n\nOpravu nejprve ověř v pull requestu. Citlivé logy se do veřejných issues nekopírují.';
+            if (existing) {
+              if (!existing.body.includes(url)) {
+                await github.rest.issues.update({...repo, issue_number:existing.number, body});
+                await github.rest.issues.createComment({...repo, issue_number:existing.number, body:'Kontrola stále neprochází: ' + url});
+              }
+            } else {
+              await github.rest.issues.create({...repo, title, body, assignees:[repo.owner]});
+            }

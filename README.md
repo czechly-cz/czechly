@@ -16,6 +16,16 @@
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
 
+## Czechly 6.3 – provoz, analytika a učební osnovy
+
+- [**Dependabot**](https://github.com/czechly-cz/czechly/pulls): každý pondělek v 07:00 pražského času zkontroluje npm workspace a použité GitHub Actions. Menší npm aktualizace sdružuje do jednoho návrhu, hlavní verze a změny workflow posílá ke kontrole. Nikdy automaticky neslučuje návrhy ani nenasazuje nezkontrolované opravy.
+- [**CodeQL a Copilot Autofix**](https://github.com/czechly-cz/czechly/security/code-scanning): analýza JavaScriptu, TypeScriptu a GitHub Actions při změnách hlavní větve a pravidelný pondělní sken. Standardní Copilot Autofix může navrhnout opravu podporovaného nálezu. Placený agentický režim není součástí nastavení.
+- [**Dostupnost**](https://github.com/czechly-cz/czechly/actions): denně v 05:37 UTC (06:37 SEČ nebo 07:37 SELČ) ověřuje veřejný web, anglický kurz, obsah, manifest a analytický skript. Nejde o nepřetržité monitorování.
+- [**Hlášení**](https://github.com/czechly-cz/czechly/issues): při selhání kontrol aktuální hlavní větve vytvoří robot nebo aktualizuje jedno hlášení pro daný workflow. Po úspěšné kontrole jej uzavře. Nekopíruje neveřejné logy ani nespouští kód z cizích pull requestů.
+- [**Návštěvnost**](https://vercel.com/czechly1/czechly/analytics): Vercel Web Analytics na Hobby má podle dokumentace limit 50 000 událostí měsíčně. Měření je dobrovolné, po souhlasu od 15 let, pouze na hlavní doméně, bez analytických cookies. Vylučuje soukromé cesty, parametry, názvy konkrétních lekcí a potenciálně citlivé referrery. Rozhraní Nastavení statistiky umožňuje odmítnutí i pozdější odvolání. Nezobrazuje jména ani úplný počet návštěvníků. Přístup k živým statistikám zůstává u oprávněného účtu Vercel.
+- Nová sekce **Provoz webu** v administraci (pouze administrátor), orientační osnovy pro každou úroveň A1–C2, doporučení k opakování lekcí podle posledního skóre pod 70 %.
+- GitHub e-mailové notifikace závisejí na účtu: [nastavení oznámení](https://github.com/settings/notifications), Actions → Email, volitelně pouze neúspěšné kontroly. Bez placených služeb, dalších klíčů nebo automatického slučování PR.
+
 ## Czechly 6.2
 
 [Studovna](https://czechly-sigma.vercel.app/?lang=cs#home) ukazuje další lekci podle studijního plánu, denní cíl, procvičování a pokrok po úrovních. V kurzech i pracovních listech funguje hledání bez diakritiky.

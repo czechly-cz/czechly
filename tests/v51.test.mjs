@@ -217,3 +217,21 @@ test('6.2: admin roles, paging, drafts, editor and review stay separate',()=>{
  assert.match(run("editing=data[1];admin()"),/data-move62/);
  assert.doesNotMatch(run("online=false;admin()"),/data-move62|studentSearch/);
 });
+test('6.3 course outlines, review queue and operations respect access boundaries',()=>{
+ const {env,run}=boot(true);
+ for(const locale of ['cs','ru','uk','en']){
+  run('lang='+JSON.stringify(locale));
+  for(const [t,a,b] of [['beginner','A1','A2'],['advanced','B1','B2'],['profi','C1','C2']]){
+   const html=run('outline63('+JSON.stringify(t)+')');
+   assert.ok(html.includes(a+' ·')&&html.includes(b+' ·'));assert.match(html,/CEFR/);
+  }
+ }
+ run("lang='cs';progress={byt:{score:1,maxScore:10},mit:{score:10,maxScore:10}}");
+ assert.match(run("reviewQueue63('beginner')"),/lesson:byt/);
+ assert.doesNotMatch(run("reviewQueue63('beginner')"),/lesson:mit/);
+ assert.equal(run("reviewQueue63('profi')"),'');
+ run("online=true;me={role:'editor'};deskTab62='ops'");
+ assert.doesNotMatch(run('adminDesk62()'),/data-tab62="ops"/);
+ run("me={role:'admin'};deskTab62='ops'");
+ assert.match(run('adminDesk62()'),/vercel\.com\/czechly1\/czechly\/analytics/);
+});
