@@ -2,3 +2,29 @@
 @media(max-width:680px){nav,main,footer{padding-inline:16px}nav{height:68px;gap:11px;font-size:14px}.brand{font-size:19px;gap:6px}.brand img{width:34px;height:34px}#login{padding:6px 9px}nav>a:nth-child(2){display:none}main{margin-top:20px}.intro{display:block}.intro p{font-size:16px}.tile{display:flex;gap:10px;justify-content:center;transform:none;width:auto;min-height:80px;box-shadow:none;margin-top:24px;border-radius:15px;font-size:14px}.tile b{font-size:33px;letter-spacing:-2px}.tile strong{font-size:17px}.tile button{padding:6px 8px;margin:0;font-size:13px}.unit,.example{padding:14px;gap:10px}.unit .num{flex-shrink:0}.example .play{padding:8px}.example strong{font-size:18px}.choices button{width:100%}#letter{display:block}.glyph{text-align:left}.keys{grid-template-columns:repeat(6,1fr)}.line{flex-wrap:wrap}}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1728;--white:#19263c;--line:#38485d;--ink:#edf4ff;--blue:#a4c7ff;--sub:#bdcbe1}.intro{border:1px solid #344d76}}
 footer div{flex-wrap:wrap}footer a{text-decoration:underline}#sync51{overflow-wrap:anywhere}
+
+/* The first Czech course shares the Prague palette with the main study room. */
+.intro{background:linear-gradient(90deg,#091e45 12%,#091e45f5 34%,#091e45bc 49%,#091e4510 84%),url(../prague.webp) 60% center /cover;box-shadow:0 9px 24px #0e2d5912;gap:18px}
+.intro>div:first-child{max-width:430px;min-width:0}
+.intro h1{text-wrap:balance;font-size:clamp(38px,5vw,51px)}
+.intro p{line-height:1.53}
+.intro small{color:#d9eaff;letter-spacing:1.3px}
+.intro .tile{min-height:200px;width:180px;border-radius:20px;box-shadow:-5px 6px 0 #1257c2,0 8px 24px #071a4740}
+.intro .tile b{font-size:58px}
+.intro .tile button{margin-top:8px;padding:8px 10px}
+.intro .cta{background:#de2536;border-radius:11px}
+.unit,.guide,.example,.check{box-shadow:0 2px 6px #0e2d590b;min-width:0}
+.unit{border-radius:16px}
+.unit:hover{box-shadow:0 5px 12px #0e2d5912}
+.unit .num{border-radius:12px}
+.guide p{max-width:65ch;line-height:1.65}
+.check button,.play,.keys button{min-height:44px}
+.example strong,.unit strong{letter-spacing:-.02em}
+@media(max-width:680px){
+ .intro{padding:21px;border-radius:19px;background:linear-gradient(to top,#091e4566,transparent 12%,#091e45 max(190px,42vw)),url(../prague.webp) 74% bottom/max(100%,490px) auto no-repeat,#091e45}
+ .intro h1{font-size:clamp(31px,8.6vw,39px);margin:14px 0}
+ .intro .tile{width:100%;min-height:64px;gap:7px;box-shadow:0 3px 15px #05234b35;margin-top:max(90px,23vw);padding:9px;flex-wrap:wrap}
+ .intro .tile b{font-size:28px}.intro .tile button{margin:0;padding:6px}
+ .unit,.example{min-width:0;overflow-wrap:anywhere}
+ .unit>div,.example>div{min-width:0}
+}

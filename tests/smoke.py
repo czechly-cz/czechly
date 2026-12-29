@@ -65,6 +65,34 @@ with sync_playwright() as p:
         page.locator('.options button').filter(has_text=word).last.click()
     page.locator('[data-act=check]').click()
     assert "Neutral word order" in page.locator('main').inner_text()
+    # Exercise, catalog, print key and editor at a compact width using demo data only.
+    page.set_viewport_size({'width':320,'height':750})
+    def fits():
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),page.url
+    page.goto(url+'?lang=cs#practice')
+    page.locator('#search').fill('test editace')
+    page.locator('#catalog [data-act="lesson:byt"]').wait_for()
+    fits()
+    page.locator('#catalog [data-act="lesson:byt"]').click()
+    page.locator('[data-try62]').filter(has_text='jsem').click()
+    page.locator('.micro62[data-result=retry]').wait_for()
+    page.locator('[data-try62]').filter(has_text='jsi').click()
+    page.locator('.micro62[data-result=right]').wait_for()
+    fits()
+    page.locator('[data-act="worksheet:byt"]').click()
+    page.locator('.worksheet-key').filter(has_text='jsi').wait_for()
+    page.goto(url+'?lang=cs#admin')
+    page.locator('[data-act=demoAdmin]').click()
+    page.locator('#adminSearch32').fill('stavba vety')
+    page.locator('[data-act="edit:sentence"]').wait_for()
+    fits()
+    page.locator('[data-act="edit:sentence"]').click()
+    page.locator('#questionRows [data-move62="1"]').first.click()
+    assert page.locator('#questionRows [data-q=type]').first.input_value()=='fill'
+    page.locator('#editor input[name=title]').fill('Rozepsaná lekce')
+    page.locator('[data-act=theme33]').click()
+    assert page.locator('#editor input[name=title]').input_value()=='Rozepsaná lekce'
+    fits()
     assert not errors, errors
     print('PASS: desktop/mobile layout; 4 languages; sentence sorting; fill; scoring; persisted progress; curriculum assistant; admin editing and adding question.')
     browser.close()

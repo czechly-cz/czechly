@@ -171,3 +171,45 @@ test('admin QR export covers every exercise and language with a quiet zone',()=>
   }
  }
 });
+
+test('6.2: 150 context checks in four languages preserve graded answers and publication rules',()=>{
+ const {env,run}=boot();
+ env.ext=['beginner','advanced','profi'].flatMap(k=>JSON.parse(read('lessons32-'+k+'.json')));
+ assert.equal(run('contrasts62.size'),60);
+ assert.equal(run('contexts62.length'),30);
+ for(const l of [...env.data,...env.ext]){
+  env.sample=l;
+  const task=run('task62(sample)');
+  assert.equal(task.length,8,l.id);
+  assert.notEqual(task[2],task[3]);
+  assert.ok(task.every(x=>typeof x==='string'&&x.trim().length),l.id);
+  for(const lang of ['cs','ru','uk','en']){
+   env.locale=lang;
+   assert.ok(run('lang=locale;paper62(sample,true)').includes(task[4+run('transIndex()')]),l.id);
+   assert.equal(run('(micro62(sample).match(/data-try62/g)||[]).length'),2);
+  }
+  assert.equal(run('JSON.stringify(refine62(sample).questions.map(x=>[x.options,x.answers]))'),JSON.stringify(l.questions.map(x=>[x.options,x.answers])));
+  if(l.id.startsWith('v32-'))assert.equal(run('new Set(refine62(sample).questions.map(x=>x.prompt)).size'),10,l.id);
+ }
+ assert.equal(run('refine62(ext[1]).examples[0][0]'),'Ty si můžeš vybrat zboží.');
+ assert.equal(run('refine62(ext[1]).questions[0].prompt'),'Ty si ___ vybrat zboží.');
+ assert.equal(run("lang='cs';lessons=data.filter(l=>due(l,Date.parse('2026-12-26T20:00:00Z')));resultRows62('practice',fresh62()).includes('v32-')"),false);
+ assert.equal(run("lessons=data;resultRows62('practice',{...fresh62(),q:'Sloveso byt'}).includes('lesson:byt')"),true);
+ assert.equal(run("sheetResults62('sloveso byt').includes('worksheet:byt')"),true);
+ assert.equal(run("progress={byt:{score:10}};resultRows62('practice',{...fresh62(),filter:'done'}).includes('lesson:sentence')"),false);
+});
+test('6.2: admin roles, paging, drafts, editor and review stay separate',()=>{
+ const {run}=boot(true);
+ run("screen='admin';online=true;me={role:'student'};adminItems=data");
+ assert.doesNotMatch(run("admin()"),/deskNav62|adminSearch32|studentSearch/);
+ run("me={role:'editor'};deskTab62='students'");
+ assert.doesNotMatch(run("admin()"),/studentSearch|data-tab62="students"/);
+ assert.equal(run('deskRows62().match(/class="deskRow62 /g).length'),10);
+ assert.match(run("admin()"),/data-act="edit:byt"/);
+ assert.match(run("admin32.search='sloveso byt';deskRows62()"),/edit:byt/);
+ assert.doesNotMatch(run("deskRows62()"),/edit:mit/);
+ assert.match(run("deskTab62='review';admin()"),/export33/);
+ assert.match(run("me={role:'admin',id:'test'};deskTab62='students';admin()"),/studentSearch/);
+ assert.match(run("editing=data[1];admin()"),/data-move62/);
+ assert.doesNotMatch(run("online=false;admin()"),/data-move62|studentSearch/);
+});
