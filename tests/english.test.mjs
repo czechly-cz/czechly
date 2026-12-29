@@ -46,7 +46,7 @@ test('assistant uses curriculum, follow-ups, no unsupported fabricated answer, l
   run('lang='+JSON.stringify(l));
   assert.match(run('legalPage("privacy")'),/czechly.cz@gmail.com/);
   assert.match(run('legalPage("terms")'),/czechly.cz@gmail.com/);
-  assert.equal(run('legalDocs[lang].privacy[1].length'),10);
+  assert.equal(run('legalDocs[lang].privacy[1].length'),11);
   assert.match(run('legalPage("privacy")'),/Vercel Web Analytics/);
   assert.equal(run('legalDocs[lang].terms[1].length'),7);
  }

@@ -21,10 +21,16 @@ function home(){
 }
 function detail(){const [a,w,g,h]=letters[letter];return '<div class="glyph" lang="cs">'+a+' '+a.toLocaleLowerCase('cs')+'</div><div><h2 lang="cs">'+w+' <span>· '+g+'</span></h2><p>'+h+'</p>'+play(w,'Replay')+'</div>'}
 function alphabet(){return '<section class="letters"><h2>The 42 letters</h2><p>Pick a letter to hear it in a word. The sound may be at the beginning, in the middle or at the end.</p><div class="keys">'+letters.map(([a],i)=>'<button data-letter="'+i+'" aria-pressed="'+(letter===i)+'">'+a+'</button>').join('')+'</div><div id="letter" aria-live="polite">'+detail()+'</div></section>'}
+let limit71=30;
+function date71(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function count71(){const v=read('guest71',{});return v?.date===date71()&&Number.isInteger(v.count)&&v.count>=0?v.count:0}
+function gate71(){return '<h2>Daily trial limit reached</h2><p>Sign in for free or return tomorrow. Reading and listening remain available. Accounts are for ages 15+.</p><a class="cta" href="../?lang=en#login">Sign in or create an account →</a>'}
+function limitBar71(){return cloudMode&&!me&&limit71>0?'<p class="trial71">Guest practice · '+Math.min(count71(),limit71)+' / '+limit71+' answers today</p>':''}
 function quiz(i){
+ if(cloudMode&&!me&&limit71>0&&count71()>=limit71&&feedback===null&&!complete)return gate71();
  if(complete)return '<h2>All three correct!</h2><p>You did it. Say one new sentence or word out loud before moving on.</p><a class="cta" href="'+(i===9?'#course':'#lesson-'+(i+2))+'">'+(i===9?'See your progress':'Next lesson →')+'</a>';
  const [q,a,b,c,h]=lessons[i][6][pos],order=[[b,a,c],[a,c,b],[c,b,a]][(pos+i)%3];
- return '<small>QUICK CHECK &nbsp; '+(pos+1)+' / 3</small><h2>'+q+'</h2><div class="choices">'+order.map(x=>'<button data-answer="'+x+'" class="'+(feedback===x?x===a?'right':'retry':'')+'" '+(feedback===a?'disabled':'')+'>'+x+'</button>').join('')+'</div>'+(feedback?'<p role="status">'+(feedback===a?'Correct! ':'Try again. ')+h+'</p>'+(feedback===a?'<button class="cta" data-next>Continue →</button>':''):'')
+ return limitBar71()+'<small>QUICK CHECK &nbsp; '+(pos+1)+' / 3</small><h2>'+q+'</h2><div class="choices">'+order.map(x=>'<button data-answer="'+x+'" class="'+(feedback===x?x===a?'right':'retry':'')+'" '+(feedback===a?'disabled':'')+'>'+x+'</button>').join('')+'</div>'+(feedback?'<p role="status">'+(feedback===a?'Correct! ':'Try again. ')+h+'</p>'+(feedback===a?'<button class="cta" data-next>Continue →</button>':''):'')
 }
 function lesson(i){
  const row=lessons[i];return '<div class="line"><a href="#course">‹ All lessons</a><span>Lesson '+(i+1)+' of 10</span></div><h1>'+row[0]+'</h1><p class="lead">'+row[1]+'</p>'+(i===0?alphabet():'')+
@@ -46,7 +52,7 @@ root.addEventListener('click',e=>{
  if(d.say)return say(d.say);
  if(b.id==='speed'){rate=rate===1?.75:1;b.textContent=rate===1?'Slow down':'Normal speed';if(audio)audio.playbackRate=rate;return}
  if(d.letter!==undefined){letter=Number(d.letter);document.querySelectorAll('[data-letter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#letter').innerHTML=detail();say(letters[letter][1]);$('#letter').scrollIntoView({block:'nearest'});return}
- if(d.answer!==undefined){feedback=d.answer;tracker.mark('e/lesson'+i+'/'+pos,feedback===lessons[i][6][pos][1]);status()}
+ if(d.answer!==undefined){if(cloudMode&&!me&&limit71>0){const count=count71();if(count>=limit71){$('#quiz').innerHTML=gate71();return}write('guest71',{date:date71(),count:count+1})}feedback=d.answer;tracker.mark('e/lesson'+i+'/'+pos,feedback===lessons[i][6][pos][1]);status()}
  else if(d.next!==undefined){pos++;complete=pos===3;feedback=null}
  else return;
  $('#quiz').innerHTML=quiz(i);$('#quiz').scrollIntoView({block:'nearest'});
@@ -55,7 +61,7 @@ window.addEventListener('hashchange',navigate);
 async function connect(){
  if(!cloudMode)return;
  try{
-  const account=await api('me');me=account;online=true;
+  const [account,settings]=await Promise.all([api('me').catch(()=>null),api('site71').catch(()=>null)]);me=account;online=true;if(Number.isInteger(settings?.guest_limit)&&settings.guest_limit>=0&&settings.guest_limit<=150)limit71=settings.guest_limit;if(!account){render();return}
   $('#login').href='../?lang=en#account';$('#login').textContent='My profile';
   if(account.ageConfirmed)await tracker.sync();
   if(current()<0)render();status()

@@ -1,0 +1,43 @@
+name: Czechly release 7.1
+on:
+  workflow_run:
+    workflows: ["Czechly checks"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: czechly-release-71
+  cancel-in-progress: false
+jobs:
+  release:
+    if: >-
+      github.event.repository.private == false &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # No checkout, PR code, artifacts, passed-in commands or additional secrets.
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const run=context.payload.workflow_run;
+            if(run.name!=='Czechly checks'||! /^[a-f0-9]{40}$/.test(run.head_sha)) return;
+            const repo=context.repo;
+            const branch=await github.rest.repos.getBranch({...repo,branch:'main'});
+            if(branch.data.commit.sha!==run.head_sha) return;
+            const version=await github.rest.repos.getContent({...repo,path:'VERSION',ref:run.head_sha});
+            if(Buffer.from(version.data.content,'base64').toString().trim()!=='7.1.0') return;
+            const tag='v7.1.0';
+            try { await github.rest.repos.getReleaseByTag({...repo,tag});return; }
+            catch(e){if(e.status!==404)throw e;}
+            // Refuse to reuse a tag pointing anywhere else.
+            try {
+              const ref=await github.rest.git.getRef({...repo,ref:'tags/'+tag});
+              if(ref.data.object.type!=='commit'||ref.data.object.sha!==run.head_sha)throw Error('Tag exists for another commit');
+            } catch(e){if(e.status!==404)throw e;}
+            await github.rest.repos.createRelease({...repo,tag_name:tag,target_commitish:run.head_sha,name:'Czechly 7.1 — Study & Administration',body:'## Czechly 7.1\n- Six illustrated A1–C2 textbook chapters and 18 recorded dictation prompts.\n- Game editor, private feedback, lesson statistics, daily content snapshots.\n- Grouped administration, managed project contact, announcements and configurable guest practice limit.\n- Separate email/password and Google login panels.\n- Public website remains free.\n\n[Production](https://czechly-sigma.vercel.app/) · [Pages](https://czechly-cz.github.io/czechly/) · [Test run]('+run.html_url+')',draft:false,prerelease:false,make_latest:'true'});

@@ -16,7 +16,7 @@ test('mobile menu, manifest, offline PDFs and versioned public assets',()=>{
  const m=JSON.parse(fs.readFileSync(base+'manifest.webmanifest','utf8'));assert.equal(m.display,'standalone');assert.equal(m.scope,'./');assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);for(const i of m.icons)assert.ok(fs.existsSync(base+i.src));
  assert.equal(run('pack10.length'),20);for(const p of JSON.parse(run('JSON.stringify(pack10)')))assert.ok(fs.existsSync(base+p.slice(2)));
  const sw=fs.readFileSync(base+'sw.js','utf8');assert.match(sw,/pdfUrls.has/);assert.match(sw,/publicUrls.has/);assert.match(sw,/searchParams.has\('code'\)/);
- for(const name of ['app.js','cloud.js','style.css','scenes.js','studio.js','coach.js'])assert.ok(sw.includes(name+'?v=studio62'));
+ for(const name of ['app.js','cloud.js','style.css','scenes.js','studio.js','coach.js'])assert.ok(sw.includes(name+(['app.js','cloud.js'].includes(name)?'?v=71':'?v=studio62')));
 });
 test('offline queue is per account, retries conflict without overwriting other device, removal syncs',async()=>{
  const {run,row,calls}=env();run('me={id:"account-a",ageConfirmed:true};online=false;saveVocab10({local:{due:123,stage:1}},"local")');assert.equal(run('pending10("account-a").local.stage'),1);

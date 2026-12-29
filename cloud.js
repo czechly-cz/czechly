@@ -69,6 +69,44 @@ globalThis.CzechlyCloud=(()=>{
  function rows(table,query=''){return request('/rest/v1/czechly_'+table+'?'+query)}
  async function user(){if(!session)return null;let u=await request('/auth/v1/user');let roles=await rows('roles','select=role&user_id=eq.'+u.id);let p=await rows('profiles','select=*&user_id=eq.'+u.id);return {id:u.id,role:roles[0]?.role||'student',username:p[0]?.username||'',ageConfirmed:p[0]?.age_confirmed===true}}
  async function api(path,method='GET',data){
+  if(path==='site71'&&method==='GET'){const a=await rows('site_71','select=*&id=eq.1');return a[0]||null}
+  if(path==='admin/site71'&&method==='PUT'){
+   const u=await user();if(u?.role!=='admin')throw Error('Forbidden');
+   const {contact_email,instagram_url,guest_limit,banner_cs,banner_ru,banner_uk,banner_en}=data||{};
+   if(typeof contact_email!=='string'||contact_email.length>120||!(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(contact_email))||typeof instagram_url!=='string'||(instagram_url&&!/^https:\/\/www\.instagram\.com\/[A-Za-z0-9_.]{1,30}\/?$/.test(instagram_url))||!Number.isInteger(guest_limit)||guest_limit<0||guest_limit>150||[banner_cs,banner_ru,banner_uk,banner_en].some(x=>typeof x!=='string'||x.length>240))throw Error('Invalid settings');
+   return request('/rest/v1/czechly_site_71?id=eq.1','PATCH',{contact_email,instagram_url,guest_limit,banner_cs,banner_ru,banner_uk,banner_en},{Prefer:'return=representation'});
+  }
+  if(path==='games70'&&method==='GET')return rows('games_70','select=slot,title,track,items,published&published=eq.true&order=slot');
+  if(path==='admin/games70'){
+   const u=await user();if(!['admin','editor'].includes(u?.role))throw Error('Forbidden');
+   if(method==='GET')return rows('games_70','select=*&order=slot');
+   const slot=Number(data?.slot);if(!Number.isInteger(slot)||slot<1||slot>12)throw Error('Invalid slot');
+   if(method==='DELETE')return request('/rest/v1/czechly_games_70?slot=eq.'+slot,'DELETE');
+   if(method==='PUT'){
+    const {title,track,items,published}=data;
+    if(typeof title!=='string'||title.trim().length<1||title.length>100||!['beginner','advanced','profi'].includes(track)||!Array.isArray(items)||items.length<2||items.length>10||!items.every(x=>typeof x.prompt==='string'&&x.prompt.length>0&&x.prompt.length<=250&&Array.isArray(x.options)&&x.options.length===3&&x.options.every(a=>typeof a==='string'&&a.length>0&&a.length<=150)&&new Set(x.options).size===3&&Number.isInteger(x.correct)&&x.correct>=0&&x.correct<3&&typeof x.explanation==='string'&&x.explanation.length<=350))throw Error('Invalid game');
+    if(JSON.stringify(items).length>12000)throw Error('Game too large');
+    return request('/rest/v1/czechly_games_70','POST',{slot,title:title.trim(),track,items,published:published===true},{Prefer:'resolution=merge-duplicates,return=minimal'});
+   }
+  }
+  if(path==='feedback70'||path==='admin/feedback70'){
+   const u=await user(),admin=path.startsWith('admin/');if(!u?.ageConfirmed||(admin&&u.role!=='admin'))throw Error('Forbidden');
+   if(method==='GET')return rows('feedback_70','select=slot,category,lesson_id,message,status,created_at'+(admin?',user_id':'&user_id=eq.'+enc(u.id))+'&order=created_at.desc&limit='+ (admin?'50':'3'));
+   const slot=Number(data?.slot);if(!Number.isInteger(slot)||slot<1||slot>3)throw Error('Invalid slot');
+   const id=admin?String(data.user_id):u.id;if(!/^[a-f0-9-]{36}$/i.test(id))throw Error('Invalid ID');
+   const dest='/rest/v1/czechly_feedback_70?user_id=eq.'+enc(id)+'&slot=eq.'+slot;
+   if(method==='DELETE')return request(dest,'DELETE');
+   if(admin&&method==='PATCH'&&['new','reviewing','resolved'].includes(data.status))return request(dest,'PATCH',{status:data.status});
+   if(!admin&&method==='POST'){
+    const category=data.category,message=String(data.message??'').trim(),lesson_id=data.lesson_id||null;
+    if(!['lesson','translation','audio','technical','idea'].includes(category)||message.length<5||message.length>500||(lesson_id!==null&&!/^[A-Za-z0-9_-]{1,100}$/.test(lesson_id)))throw Error('Invalid feedback');
+    return request('/rest/v1/czechly_feedback_70','POST',{slot,category,message,lesson_id});
+   }
+  }
+  if(path==='admin/stats70'&&method==='GET'){
+   const u=await user();if(u?.role!=='admin')throw Error('Forbidden');
+   return request('/rest/v1/rpc/czechly_content_stats_70','POST',{});
+  }
   if(path==='reels60'&&method==='GET')return rows('reels_60','select=scene,code&visible=eq.true&order=scene');
   if(path==='admin/reels60'){
    const u=await user();if(!['admin','editor'].includes(u?.role))throw Error('Forbidden');
