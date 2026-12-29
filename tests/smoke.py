@@ -89,6 +89,8 @@ with sync_playwright() as p:
     page.locator('[data-act="edit:sentence"]').click()
     page.locator('#questionRows [data-move62="1"]').first.click()
     assert page.locator('#questionRows [data-q=type]').first.input_value()=='fill'
+    page.locator('#questionRows [data-move62="-1"]').nth(1).click()
+    assert page.locator('#questionRows [data-q=type]').first.input_value()=='order'
     page.locator('#editor input[name=title]').fill('Rozepsaná lekce')
     page.locator('[data-act=theme33]').click()
     assert page.locator('#editor input[name=title]').input_value()=='Rozepsaná lekce'

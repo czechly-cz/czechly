@@ -20,7 +20,7 @@
 
 [Studovna](https://czechly-sigma.vercel.app/?lang=cs#home) ukazuje další lekci podle studijního plánu, denní cíl, procvičování a pokrok po úrovních. V kurzech i pracovních listech funguje hledání bez diakritiky.
 
-- **Učivo** · [Ukázka slovosledu](https://czechly-sigma.vercel.app/?lang=cs#lesson/clitics). K 60 základním lekcím patří samostatné otázky s odůvodněním ve čtyřech jazycích. Dalších 90 kombinuje 30 témat se třemi gramatickými vzory. Miniúloha je cvičná, bez bodů. Je i v tiskové verzi s řešením. Dostupnost se řídí publikací lekce.
+- **Učivo** · [Ukázka slovosledu](https://czechly-sigma.vercel.app/?lang=cs#lesson/clitics). K 60 základním lekcím patří samostatné otázky s odůvodněním ve čtyřech jazycích. Dalších 90 kombinuje 30 témat s patnácti gramatickými a stylistickými vzory. Miniúloha je cvičná, bez bodů. Je i v tiskové verzi s řešením. Dostupnost se řídí publikací lekce.
 - **Testy** · U tematických lekcí funkce `refine62` upravuje opakované zadání ve druhém kole a pozici krátkých zájmen u začátečníků. Klíče, body a pořadí otázek zůstávají stejné. Úpravy se projeví v čtečce a editoru, bez hromadného přepisu databáze. Při uložení konkrétní lekce se uloží její zobrazená verze.
 - **[Administrace](https://czechly-sigma.vercel.app/?lang=cs#admin)** · Filtrovatelná knihovna s deseti řádky na stránku, kalendář vydání v pražském čase, správa PDF, videa a kontrola obsahu. Editor umožňuje měnit pořadí otázek i příkladů. Přehled studentů a statistiky jsou jen pro roli admin v připojené aplikaci. Místní ukázka na localhostu nespravuje živá data.
 - **Ověření** · `tests/v51.test.mjs` ověřuje mimo jiné cvičení, shodu odpovědí a oddělení rolí. `tests/smoke.py` prochází i mobilní zobrazení a místní ukázku administrace.

@@ -521,7 +521,7 @@ root.addEventListener('click',e=>{
  if(d.act==='theme33')rememberEdits62();
  if(d.move62){
   const item=b.closest('fieldset'),up=d.move62==='-1',adjacent=up?item.previousElementSibling:item.nextElementSibling;
-  if(adjacent){if(up)item.before(adjacent);else item.after(adjacent);numberRows62();item.querySelector('input,select')?.focus();$('#editorPreview40').innerHTML=''}
+  if(adjacent){if(up)adjacent.before(item);else adjacent.after(item);numberRows62();item.querySelector('input,select')?.focus();$('#editorPreview40').innerHTML=''}
  }
  if('back62' in d){editing=null;render();return}
  if(d.tab62){deskTab62=d.tab62;render();return}
@@ -831,7 +831,7 @@ const contrasts62=new Map([
  ["v3-directions", ["Jděte rovně. Na rohu zahněte vlevo.", "Kam mám odbočit? ___! (→)", "Vpravo", "Vlevo", "Šipka míří k pravé ruce. Vpravo popisuje směr i polohu.", "Стрелка направлена направо. Vpravo значит «направо» или «справа».", "Стрілка вказує праворуч. Vpravo означає «направо» або «справа».", "The arrow points right. Vpravo can name both direction and location."]],
  ["v3-plural", ["Student → studenti. Město → města.", "Tady jsou dvě nová ___.", "okna", "okny", "Okno má v prvním pádě množného čísla -a. Okny je sedmý pád.", "У okno во множественном именительном окончание -a. Okny — творительный.", "У okno в називному множини закінчення -a. Okny — орудний.", "The nominative plural of okno ends in -a. Okny is instrumental."]],
  ["v3-imperative", ["Počkej chvíli. Počkejte chvíli.", "Pane Nováku, ___ dál.", "pojďte", "pojď", "Při vykání přidáváme k rozkazu -te, i když jde o jednu osobu.", "При обращении на «вы» добавь -te, даже если перед тобой один человек.", "Коли звертаєшся на «ви», додай -te навіть до однієї особи.", "Polite commands take -te even when speaking to just one person."]],
- ["v3-motion", ["Právě jdu pěšky. Obvykle chodím pěšky.", "Každé pondělí ___ na kurz.", "chodím", "půjdu", "Každé pondělí popisuje zvyk. Pro jednu konkrétní cestu zítra použij půjdu.", "Každé pondělí указывает на привычку. Для одной поездки пешком завтра подойдёт půjdu.", "Každé pondělí вказує на звичку. Для разового походу завтра підійде půjdu.", "Každé pondělí signals a habit. For one future trip on foot use půjdu."]],
+ ["v3-motion", ["Právě jdu pěšky. Obvykle chodím pěšky.", "Už rok každé pondělí ___ na kurz.", "chodím", "půjdu", "Každé pondělí popisuje zvyk. Pro jednu konkrétní cestu zítra použij půjdu.", "Každé pondělí указывает на привычку. Для одной поездки пешком завтра подойдёт půjdu.", "Každé pondělí вказує на звичку. Для разового походу завтра підійде půjdu.", "Každé pondělí signals a habit. For one future trip on foot use půjdu."]],
  ["v3-passive", ["Úřad žádost přijal. Žádost byla přijata.", "Obě žádosti byly ___.", "přijaty", "přijata", "Příčestí v trpném rodě se shoduje s podmětem. Žádosti jsou v množném čísle ženského rodu.", "Страдательное причастие согласуется с подлежащим. Žádosti — женский род, множественное число.", "Пасивний дієприкметник узгоджується з підметом. Žádosti — жіночий рід, множина.", "The passive participle agrees with the subject. Žádosti is feminine plural."]],
  ["v3-reported", ["„Kdy přijdeš?“ → Ptá se, kdy přijdu.", "„Přijdeš?“ → Ptá se, ___ přijdu.", "jestli", "kdo", "Na původní otázku stačí ano nebo ne. Nepřímou otázku proto uvádíme slovem jestli nebo zda.", "На прямой вопрос можно ответить «да» или «нет». В косвенном используем jestli или zda.", "На пряме запитання можна відповісти «так» чи «ні». У непрямому вживаємо jestli або zda.", "For a yes-or-no question, use jestli or zda to mean whether."]],
  ["v3-purpose", ["Jdu dřív, abych stihl vlak.", "Spěcháme, ___ stihli vlak.", "abychom", "abych", "Účel se vztahuje k nám. Koncovka -chom nese první osobu množného čísla.", "Цель относится к нам. Окончание -chom обозначает первое лицо множественного числа.", "Мета стосується нас. Закінчення -chom позначає першу особу множини.", "The purpose applies to us, so the linker takes first-person plural -chom."]],
@@ -855,7 +855,7 @@ const contrasts62=new Map([
  ["v3-precision", ["Půjčím ti knihu. Půjčím si knihu.", "Knihu chci na týden od tebe. Můžu si ji ___?", "půjčit", "vrátit", "Půjčit si popisuje přijetí věci na čas. Vrátit by znamenalo předat ji zpět.", "Půjčit si — взять на время. Vrátit — отдать обратно.", "Půjčit si — взяти на певний час. Vrátit — віддати назад.", "Půjčit si means to borrow for a while. Vrátit means to return."]],
  ["v3-textcohesion", ["Dorazila odpověď. Ta nás překvapila.", "Přišel dopis. ___ však neobsahoval podpis.", "Ten", "Ta", "Zájmeno navazuje na mužský rod slova dopis a propojí věty bez opakování.", "Местоимение отсылает к слову dopis мужского рода и связывает фразы без повтора.", "Займенник відсилає до слова dopis чоловічого роду та пов’язує речення без повтору.", "The pronoun refers back to masculine dopis and links the sentences without repeating it."]],
  ["v3-summary", ["Z 80 oslovených odpovědělo 20 lidí.", "Odpověděla ___ oslovených.", "čtvrtina", "většina", "Dvacet z osmdesáti je čtvrtina. Shrnutí musí zachovat velikost i směr údaje.", "Двадцать из восьмидесяти — четверть. Краткое изложение должно сохранять пропорцию.", "Двадцять із вісімдесяти — чверть. Стислий виклад має зберігати пропорцію.", "Twenty out of eighty is one quarter. Preserve the proportion in your summary."]],
- ["v3-quotation", ["Eva řekla „Přijdu.“ → Eva slíbila, že přijde.", "Podle autorky může cena klesnout. Jde o ___.", "parafrázi", "přímou citaci", "Zdroj je přiznaný, ale text neuvádí přesná slova v uvozovkách.", "Источник указан, но дословных слов в кавычках нет.", "Джерело зазначене, але дослівних слів у лапках немає.", "The source is credited but no exact words appear in quotation marks."]],
+ ["v3-quotation", ["„Přijdu,“ řekla Eva. → Eva slíbila, že přijde.", "Podle autorky může cena klesnout. Jde o ___.", "parafrázi", "přímou citaci", "Zdroj je přiznaný, ale text neuvádí přesná slova v uvozovkách.", "Источник указан, но дословных слов в кавычках нет.", "Джерело зазначене, але дослівних слів у лапках немає.", "The source is credited but no exact words appear in quotation marks."]],
  ["v3-meeting", ["To je nesmysl. → Vidím tu jedno riziko.", "___ rozumím vašemu návrhu, mám výhradu k termínu.", "Přestože", "Jestli", "Přestože potvrzuje porozumění a uvádí výhradu. Jestli by z porozumění udělalo podmínku.", "Přestože признаёт понимание и вводит возражение. Jestli превратило бы понимание в условие.", "Přestože підтверджує розуміння і вводить заперечення. Jestli перетворило б розуміння на умову.", "Přestože acknowledges the point before a polite objection. Jestli would make understanding a condition."]],
  ["v3-complaint", ["Bota je špatná. → Po týdnu se odlepila podrážka.", "Žádám ___ výměnu zboží.", "o", "na", "Žádat o něco se pojí se čtvrtým pádem. Přesně pojmenuj vadu i požadované řešení.", "Žádat o něco требует винительного. Укажи конкретный дефект и желаемое решение.", "Žádat o něco вимагає знахідного. Вкажи конкретний дефект і бажане рішення.", "Žádat o takes an accusative object. State both the specific fault and the remedy you want."]],
  ["v3-prefixes", ["Dopsat text. Přepsat text.", "Chybí jen poslední věta. Stačí ji ___.", "dopsat", "odepsat", "Do- značí dokončení. Odepsat někomu znamená poslat písemnou odpověď.", "Do- указывает на завершение. Odepsat někomu значит «ответить письменно».", "Do- вказує на завершення. Odepsat někomu означає «відповісти письмово».", "Do- marks completion. Odepsat někomu means to write back."]],
@@ -949,12 +949,80 @@ function task62(l){
  const words=id&&contexts62[Number(id[2])-1];
  if(!words)return null;
  const [goal,object,request]=words;
+ const n=Number(id[2])%5;
+ if(l.track==='beginner'){
+  if(n===1)return ['Můžu '+goal+'?','Promiňte, ___ '+goal+'? (já)','můžu','můžeš',
+  'O svolení žádám já, proto můžu. Promiňte oslovuje druhého člověka. Spisovná možnost je i mohu.',
+  'Разрешения прошу я, поэтому můžu. Promiňte обращено к собеседнику. Можно также сказать mohu.',
+  'Дозволу прошу я, тому můžu. Promiňte звернено до співрозмовника. Можна також сказати mohu.',
+  'I am asking for permission, so use můžu. Promiňte addresses the listener. Mohu works too.'];
+  if(n===2)return ['Dnes chci '+goal+'.','Včera jsem ___ '+goal+'. (Jana)','chtěla','chtěl',
+  'Včera nás posune do minulosti. Jana řekne chtěla jsem, Jan by řekl chtěl jsem.',
+  'Včera переносит нас в прошлое. Яна скажет chtěla jsem, Ян — chtěl jsem.',
+  'Včera переносить нас у минуле. Яна скаже chtěla jsem, Ян — chtěl jsem.',
+  'Včera moves us to the past. Jana says chtěla jsem, while Jan would say chtěl jsem.'];
+  if(n===3)return ['Máš čas '+goal+'?','Pane Nováku, ___ čas '+goal+'?','máte','máš',
+  'Pane Nováku je zdvořilé oslovení. Změň máš na máte, ale infinitiv na konci zůstane stejný.',
+  'Pane Nováku — вежливое обращение. Замени máš на máte, сохрани инфинитив в конце.',
+  'Pane Nováku — ввічливе звертання. Заміни máš на máte, збережи інфінітив у кінці.',
+  'Pane Nováku is a polite address. Switch máš to máte and keep the infinitive at the end.'];
+  if(n===4)return ['Chceme '+goal+'.','Oni ale ___ '+goal+'. (zápor)','nechtějí','nechceme',
+  'Oni jsou jiní lidé než my. K tvaru chtějí připoj ne- a napiš jedno slovo.',
+  'Oni — это «они». К форме chtějí добавь ne- и пиши слитно.',
+  'Oni — це «вони». До форми chtějí додай ne- і напиши разом.',
+  'Oni means they. Add ne- to chtějí and write the result as one word.'];
+ }
+ if(l.track==='advanced'){
+  if(n===1)return ['Mám v plánu '+goal+'.','Ráda ___ zkusila něco jiného. (já)','bych','by',
+  'Ráda vyjadřuje ženský rod, ale osobu nese bych. O jiné ženě bys řekl „Ráda by zkusila…“',
+  'Ráda указывает на женский род, а bych — на первое лицо. О другой женщине скажем Ráda by zkusila…',
+  'Ráda вказує на жіночий рід, а bych — на першу особу. Про іншу жінку скажемо Ráda by zkusila…',
+  'Ráda marks the speaker as female. Bych means I would. For she would, say Ráda by zkusila…'];
+  if(n===2)return ['Chtěl jsem '+goal+'.','Kdybych měl víc času, ___ bych to udělat. (muž)','mohl','můžu',
+  'Kdybych uvádí hypotézu. V následku použij příčestí mohl s bych. Můžu naopak mluví o skutečné možnosti.',
+  'Kdybych вводит условие. Дальше нужно mohl bych. Můžu обозначает реальную возможность.',
+  'Kdybych вводить умову. Далі потрібно mohl bych. Můžu означає реальну можливість.',
+  'Kdybych sets up a hypothetical. Use mohl bych for its consequence. Můžu describes a real possibility.'];
+  if(n===3)return ['Plán je jasný. Chceme '+goal+'.','Připravili jsme si vše, ___ to zvládli. (my)','abychom','abyste',
+  'Kdo se připravil a kdo to má zvládnout? Obojí se týká nás. Abyste by odkazovalo na adresáty.',
+  'Кто подготовился и кто должен справиться? В обоих случаях «мы». Abyste указывало бы на «вы».',
+  'Хто підготувався і хто має впоратися? В обох випадках «ми». Abyste вказувало б на «ви».',
+  'Who prepared, and who needs to succeed? Both refer to us. Abyste would shift the purpose to you.'];
+  if(n===4)return ['Mluvili jsme o tom včera. Pamatuješ na tu '+object+'?','Připomeneš mi ___ zítra? (tu věc)','ji','ní',
+  'Mi už označuje příjemce. Přímý předmět zastoupí ji. Po předložce se j mění na n, například „na ni“.',
+  'Mi уже обозначает адресата. Прямое дополнение — ji. После предлога j переходит в n, например na ni.',
+  'Mi вже позначає адресата. Прямий додаток — ji. Після прийменника j переходить у n, наприклад na ni.',
+  'Mi already names the recipient. Use ji for the object. After a preposition j changes to n, as in na ni.'];
+ }
+ if(l.track==='profi'){
+  if(n===1)return ['Žádáme o '+request+'.','Prosíme ___ vyřízení žádosti do pátku.','o','za',
+  'Prosit o označuje předmět žádosti. Za patří k poděkování za to, co adresát udělal.',
+  'Prosit o вводит предмет просьбы. Za нужно, когда благодарят за выполненное действие.',
+  'Prosit o вказує на предмет прохання. Za вживаємо, коли дякуємо за виконану дію.',
+  'Prosit o names the request. Use za when thanking someone for an action already taken.'];
+  if(n===2)return ['Rádi bychom požádali o '+request+'.','___ na náš telefonát zasíláme podklady.','V návaznosti','V důsledku',
+  'V návaznosti na odkazuje na předchozí jednání. V důsledku by vyžadovalo druhý pád bez na a vyjadřovalo by příčinu.',
+  'V návaznosti na отсылает к предыдущему разговору. V důsledku выражает причину и требует родительного без na.',
+  'V návaznosti na відсилає до попередньої розмови. V důsledku виражає причину й вимагає родового без na.',
+  'V návaznosti na refers back to a conversation. V důsledku expresses cause and takes a genitive noun without na.'];
+  if(n===3)return ['Naším cílem je '+goal+'.','___ bude možné plán dodržet, zatím není jisté.','Zda','Přestože',
+  'Zda otevírá nepřímou otázku s odpovědí ano nebo ne. Přestože by předpokládalo, že už odpověď známe.',
+  'Zda вводит косвенный вопрос с ответом «да» или «нет». Přestože представило бы условие как известный факт.',
+  'Zda вводить непряме запитання з відповіддю «так» чи «ні». Přestože подало б умову як відомий факт.',
+  'Zda introduces an open yes-or-no question. Přestože would present the statement as an established fact.'];
+  if(n===4)return ['Klient žádá o '+request+'.','___ jeho žádosti rozhodneme do týdne.','O','Na',
+  'Rozhodnout o něčem vyžaduje šestý pád. Se čtvrtým pádem by na fungovalo v jiné vazbě „odpovědět na žádost“.',
+  'Rozhodnout o требует местного падежа. Сравни оборот с винительным odpovědět na žádost.',
+  'Rozhodnout o вимагає місцевого відмінка. Порівняй зворот зі знахідним odpovědět na žádost.',
+  'Rozhodnout o takes the locative. Compare odpovědět na žádost, where na takes the accusative.'];
+ }
+
  if(l.track==='beginner')return ['Co chceš dělat? Chci '+goal+'.','A my? My ___ '+goal+'.','chceme','chcete',
  'V odpovědi za skupinu použij my chceme. Druhé sloveso se nemění. Zkus se pak zeptat celé skupiny „Co chcete dělat?“',
  'От лица группы скажи my chceme. Второй глагол не меняется. А теперь спроси всю группу «Co chcete dělat?»',
  'Від імені групи скажи my chceme. Друге дієслово не змінюється. Тепер запитай усю групу «Co chcete dělat?»',
  'Speak for your group with my chceme. The other verb stays in the infinitive. Now ask the whole group Co chcete dělat?'];
- if(l.track==='advanced')return ['Vidíš tu '+object+'? Ano, vidím ji.','Kde je ta '+object+'? Nemůžu ___ najít.','ji','jí',
+ if(l.track==='advanced')return ['Vidíš tu '+object+'? Ano, vidím ji.','Hledám tu '+object+'. Nemůžu ___ najít.','ji','jí',
  'Najít koho nebo co? Předmět ve čtvrtém pádě nahraď krátkým ji. Dlouhé jí patří například do věty „Pomůžu jí.“',
  'Найти что? В винительном падеже ставь короткое ji. Долгое jí встречается в Pomůžu jí — «я ей помогу».',
  'Знайти що? У знахідному відмінку вживай коротке ji. Довге jí є у Pomůžu jí — «я їй допоможу».',
@@ -1159,7 +1227,8 @@ function dictionaryCombined40(query=''){
  if(!bank&&!lex&&!samples)return notice(noMatch62());
  const forms=L('Tvary a použití','Формы и употребление','Форми та вживання','Forms and usage');
  const section=(name,body,open)=>body?'<details class="wordGroup62" '+(open?'open':'')+'><summary>'+esc(name)+'</summary>'+body+'</details>':'';
- return section(forms,lex,!!query.trim()||!bank)+section(cat40('phrase'),samples,!bank&&!lex)+bank
+ const groups=section(forms,lex,!!query.trim()||!bank)+section(cat40('phrase'),samples,!bank&&!lex);
+ return query.trim()?groups+bank:bank+groups
 }
 // Additional non-graded transfer exercise for every lesson, with the lesson's own real sentences.
 function accountPage40(){
