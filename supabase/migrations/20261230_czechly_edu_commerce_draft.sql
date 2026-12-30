@@ -366,6 +366,54 @@ $$;
 revoke all on function public.czechly_edu_admin_confirm_bank_transfer(uuid) from public,anon;
 grant execute on function public.czechly_edu_admin_confirm_bank_transfer(uuid) to authenticated;
 
+-- Service-role-only card order creation. Called only after the Edge Function has
+-- authenticated the user's Supabase JWT and validated the product/currency.
+create or replace function public.czechly_edu_create_card_order(
+  p_user_id uuid,p_product_id uuid,p_currency text,p_customer_email text
+) returns uuid
+language plpgsql security definer
+set search_path=public,pg_temp
+as $
+declare
+  v_product public.czechly_edu_products%rowtype;
+  v_amount bigint;
+  v_order_id uuid;
+  v_lang text := 'cs';
+begin
+  if p_user_id is null or p_customer_email is null or length(trim(p_customer_email))=0 then
+    raise exception 'valid_customer_required' using errcode='22023';
+  end if;
+  if p_currency not in ('UAH','CZK','EUR','GBP') then
+    raise exception 'unsupported_currency' using errcode='22023';
+  end if;
+  select * into v_product from public.czechly_edu_products
+    where id=p_product_id and status='published' for share;
+  if not found then raise exception 'product_unavailable' using errcode='P0002'; end if;
+  select amount_minor into v_amount from public.czechly_edu_product_prices
+    where product_id=p_product_id and currency=p_currency;
+  if not found then raise exception 'price_unavailable' using errcode='P0002'; end if;
+  if v_product.kind='bundle' and not exists(
+    select 1 from public.czechly_edu_bundle_items bi
+    join public.czechly_edu_products book on book.id=bi.book_id
+    where bi.bundle_id=v_product.id and book.kind='book') then
+    raise exception 'bundle_has_no_books' using errcode='22023';
+  end if;
+  insert into public.czechly_edu_orders
+    (user_id,currency,subtotal_minor,total_minor,status,payment_method,payment_provider,customer_email)
+  values (p_user_id,p_currency,v_amount,v_amount,'pending_payment','card','stripe',lower(trim(p_customer_email)))
+  returning id into v_order_id;
+  insert into public.czechly_edu_order_items
+    (order_id,product_id,product_kind,product_slug,title_snapshot,quantity,
+     unit_amount_minor,line_total_minor,currency)
+  values (v_order_id,v_product.id,v_product.kind,v_product.slug,
+    coalesce(v_product.title->>v_lang,v_product.title->>'cs',v_product.slug),
+    1,v_amount,v_amount,p_currency);
+  return v_order_id;
+end;
+$;
+revoke all on function public.czechly_edu_create_card_order(uuid,uuid,text,text) from public,anon,authenticated;
+grant execute on function public.czechly_edu_create_card_order(uuid,uuid,text,text) to service_role;
+
 -- Stripe webhook fulfillment. Execute permission is limited to the service_role used
 -- by the signature-verified Edge Function; browser clients cannot mark orders paid.
 create or replace function public.czechly_edu_mark_card_paid(p_order_id uuid,p_session_id text)
