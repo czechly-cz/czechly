@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /edu/a1-b1/
+Disallow: /account/
+Disallow: /admin/
+Disallow: /*?*
+
+Sitemap: https://czechly-sigma.vercel.app/sitemap.xml
