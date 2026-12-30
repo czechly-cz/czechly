@@ -6,7 +6,7 @@ import { createHash, webcrypto } from 'node:crypto';
 const code=fs.readFileSync('cloud.js','utf8');
 const book={id:'textbook',title:'Učebnice',version:'0.4',pages:278,visible:true,file_path:'textbook/12345678-1234-1234-1234-123456789abc.pdf'};
 const audioFixture=Buffer.from([0x49,0x44,0x33,0x04,0x00,0x00,0x43,0x7a]);
-const audioRow={track:1,audio_b64:audioFixture.toString('base64'),byte_count:audioFixture.length,sha256:createHash('sha256').update(audioFixture).digest('hex')};
+const audioRow={track:1,transcript:'Testovací přepis chráněné nahrávky.',audio_b64:audioFixture.toString('base64'),byte_count:audioFixture.length,sha256:createHash('sha256').update(audioFixture).digest('hex')};
 function boot({role='student',grant=false,ageConfirmed=true,loggedIn=true}={}){
  const calls=[];
  const ctx=vm.createContext({URLSearchParams,URL,TextEncoder,Uint8Array,AbortController,setTimeout,clearTimeout,atob,crypto:webcrypto,console,location:{origin:'https://czechly-sigma.vercel.app',hash:'',search:''},localStorage:{getItem:()=>loggedIn?JSON.stringify({access_token:'test-session',expires_at:99999999999}):null},fetch:async(url,options)=>{
@@ -56,6 +56,7 @@ test('Editorial audio is served only to admins or age-confirmed users with a tex
   const {c,calls}=boot(config);
   const result=await c.api('edu/audio','GET',{track:1});
   assert.equal(result.track,1);
+  assert.equal(result.transcript,'Testovací přepis chráněné nahrávky.');
   assert.deepEqual(Array.from(result.bytes),Array.from(audioFixture));
   const audioCall=calls.find(x=>x.url.includes('czechly_edu_audio?'));
   assert.ok(audioCall);
@@ -72,6 +73,8 @@ test('Editorial listening pages no longer embed or link public MP3 files and rem
   assert.equal(root,web,id);
   assert.match(root,new RegExp('data-track="'+n+'"'));
   assert.match(root,/audio-player\.js/);
+  assert.match(root,/data-edu-transcript/);
+  assert.doesNotMatch(root,/<details><summary>Přepis \/ Расшифровка<\/summary><p>[^<]{20,}/);
   assert.doesNotMatch(root,/(?:src|href)="audio\/\d{2}\.mp3"/);
  }
  for(const p of ['edu/a1-b1/index.html','apps/web/public/edu/a1-b1/index.html']){
