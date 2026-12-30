@@ -41,6 +41,6 @@ test('feedback is signed-in only and backup omits private records',()=>{
  const snapshot=sql.split('create function czechly_private.snapshot_70()')[1];assert.doesNotMatch(snapshot,/auth\.users|czechly_progress|czechly_feedback_70/);assert.match(snapshot,/day < stamp-6/);
 });
 test('new offline assets are versioned and root / hosting copies match',()=>{
- const sw=fs.readFileSync('sw.js','utf8');for(const f of ['book70.webp','studio70.css?v=73','app.js?v=74','cloud.js?v=74'])assert.ok(sw.includes(f));
+ const sw=fs.readFileSync('sw.js','utf8');for(const f of ['book70.webp','studio70.css?v=73','app.js?v=75','cloud.js?v=75'])assert.ok(sw.includes(f));
  for(const name of ['app.js','cloud.js','index.html','app.html','sw.js','book70.webp','studio70.css'])assert.equal(fs.readFileSync(name).compare(fs.readFileSync('apps/web/public/'+name)),0);
 });

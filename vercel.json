@@ -8,5 +8,18 @@
       "**": false,
       "main": true
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "czechly-edu.vercel.app"
+        }
+      ],
+      "destination": "/edu/",
+      "permanent": false
+    }
+  ]
 }

@@ -36,6 +36,16 @@ with sync_playwright() as p:
  page.screenshot(path='/tmp/czechly-edu-mobile.png',full_page=True)
  page.goto(base+'edu/reader.html?book=textbook&lang=cs')
  page.get_by_text('Přístup nebyl ověřen nebo soubor není dostupný.',exact=True).wait_for()
+ # New standalone publisher, separate from the study-room shell.
+ page.goto(base+'edu/index.html?lang=cs')
+ page.locator('.edu-card').first.wait_for()
+ assert page.locator('.edu-card').count()==3
+ assert page.locator('.edu-landing-brand').is_visible()
+ assert page.locator('#edu-next').is_visible()
+ assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+ page.get_by_role('button',name='Ukázka',exact=True).first.click()
+ page.locator('dialog[open] img').wait_for(state='visible')
+ page.get_by_role('button',name='Zavřít',exact=True).click()
  # Simulate the server returning a valid granted book. Use real local v0.4 file only in
  # the explicit local test when available; GitHub CI uses the in-memory fake document.
  sample=Path(os.environ['EDU_TEST_PDF']) if os.environ.get('EDU_TEST_PDF') else None
@@ -50,7 +60,7 @@ with sync_playwright() as p:
  if(p==='edu/reading'&&m==='PUT'){window.__saved=d;return null;}
  if(p==='edu/books')return [b];if(p==='edu/grants')return [{book_id:'textbook'}];throw Error('not mocked');
  }};""".replace('PAGES',str(pages)).replace('BYTES',json.dumps(list(actual)))
- page.route('**/cloud.js?v=74',lambda route:route.fulfill(body=mock,content_type='application/javascript'))
+ page.route('**/cloud.js?v=75',lambda route:route.fulfill(body=mock,content_type='application/javascript'))
  page.goto(base+'edu/reader.html?book=textbook&lang=cs')
  page.locator('canvas').wait_for(timeout=30000)
  page.wait_for_function("document.querySelector('#text')?.textContent.length > 10",timeout=30000)
