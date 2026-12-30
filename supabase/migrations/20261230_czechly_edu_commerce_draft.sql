@@ -205,15 +205,17 @@ grant usage,select on sequence public.czechly_edu_audit_events_id_seq to authent
 create or replace function public.czechly_edu_is_staff()
 returns boolean language sql stable security definer
 set search_path=public,pg_temp
-as $
-  select public.czechly_edu_is_staff()
-$;
+as $$
+  select exists(select 1 from public.czechly_roles r
+    where r.user_id=(select auth.uid()) and r.role in ('admin','editor'))
+$$;
 create or replace function public.czechly_edu_is_admin()
 returns boolean language sql stable security definer
 set search_path=public,pg_temp
-as $
-  select public.czechly_edu_is_admin()
-$;
+as $$
+  select exists(select 1 from public.czechly_roles r
+    where r.user_id=(select auth.uid()) and r.role='admin')
+$$;
 revoke all on function public.czechly_edu_is_staff() from public,anon;
 revoke all on function public.czechly_edu_is_admin() from public,anon;
 grant execute on function public.czechly_edu_is_staff() to authenticated,service_role;
