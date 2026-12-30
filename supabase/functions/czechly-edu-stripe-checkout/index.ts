@@ -37,7 +37,7 @@ Deno.serve(async (req: Request) => {
   };
   const respond = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers });
-  if (!isAllowedOrigin(origin)) return respond({ error: "origin_not_allowed" }, 403);
+  if (!origin || !isAllowedOrigin(origin)) return respond({ error: "origin_not_allowed" }, 403);
   headers["Access-Control-Allow-Origin"] = origin;
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (req.method !== "POST") return respond({ error: "method_not_allowed" }, 405);
@@ -95,7 +95,7 @@ Deno.serve(async (req: Request) => {
     orderId = createdOrder;
 
     const language = String(user.user_metadata?.uiLang || "cs").toLowerCase();
-    const locale = (["cs","ru","uk","en"].includes(language) ? language : "cs") as "cs"|"ru"|"uk"|"en";
+    const locale = (["cs","ru","en"].includes(language) ? language : "auto") as "cs"|"ru"|"en"|"auto";
     const title = product.title?.[locale] || product.title?.cs || product.slug;
     const siteBase = origin === "https://czechly-cz.github.io" ? origin + "/czechly" : origin;
     const session = await stripe.checkout.sessions.create({
