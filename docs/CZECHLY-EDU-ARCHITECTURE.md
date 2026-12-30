@@ -9,7 +9,7 @@
 - Knihy se čtou online. Produkt není založený na veřejném stahování celých PDF.
 - Podporované jazyky: CS, RU, UA, EN.
 - Samostatné ceny se spravují v UAH, CZK, EUR a GBP; žádný automatický kurzový přepočet.
-- Platby mají zahrnovat kartu a bankovní převod. Bankovní převod lze v první fázi potvrzovat administrátorem. Karta vyžaduje samostatnou implementaci platební brány a ověřeného webhooku.
+- Platby zahrnují bankovní převod s ručním potvrzením administrátorem a připravenou integraci Stripe Checkout pro karty. Stripe je vhodný jako jediný karetní provider pro CZK, EUR, GBP i UAH; Comgate podporuje CZK/EUR/GBP, ale ne UAH. Stripe účet a jeho aktivace jsou odpovědností provozovatele.
 
 ## Identita a skutečný provoz hlavního Czechly
 
@@ -59,14 +59,17 @@ Draft migrace `supabase/migrations/20261230_czechly_edu_commerce_draft.sql` nen�
 - [x] Volič měny UAH/CZK/EUR/GBP s předvolbou podle jazyka a uložením preference.
 - [x] Návrh databázových tabulek pro katalog, ceny, balíčky, objednávky a trvalé granty.
 - [x] Zpevněný draft datového modelu: privátní cesty odděleny od veřejného katalogu, RLS kontroluje konkrétní role, privátní bucket a návrh transakčního bankovního převodu.
-- [x] SQL funkce v draftu pro vytvoření objednávky bankovním převodem, administrátorské potvrzení, ruční grant a odvolání grantu.
+- [x] SQL funkce v draftu pro vytvoření objednávky bankovním převodem/kartou, administrátorské potvrzení, Stripe webhook fulfillment, ruční grant a odvolání grantu.
+- [x] Edge Function pro Stripe Checkout a samostatný podpisově ověřený webhook.
+- [x] Základní administrační UI pro produkty, ceny, privátní PDF/audio, balíčky, bankovní údaje, objednávky a ruční granty.
 
 ### Stále chybí — blokuje produkční spuštění
 - [ ] Nezávislá SQL revize, testy na čistém Supabase projektu a potvrzení kompatibility s existujícím `czechly_roles`.
 - [ ] Produkční katalog napojený na databázi včetně skutečných cen a jazykových variant.
 - [ ] Košík/checkout a stránka s platebními instrukcemi pro bankovní převod.
 - [ ] Edge Function/API pro ověření oprávnění a bezpečné doručení knih/audio přes krátkodobé signed URL.
-- [ ] Platební brána pro karty: vytvoření checkout session, ověření webhook podpisu, idempotence a refundace.
+- [ ] Nastavit Stripe účet, secrets `STRIPE_SECRET_KEY` a `STRIPE_WEBHOOK_SECRET`, nasadit Edge Functions a ověřit testovací i ostrou transakci.
+- [ ] Doplnit a otestovat refundace/disputes, bezpečné odvolání přístupů při refundaci a účetní export.
 - [ ] Automatické a transakční přidělení grantů po ověřené platbě.
 - [ ] Osobní knihovna, stav objednávek a historie nákupů.
 - [ ] Online čtečka, kapitoly, pozice čtení, záložky a audio.
@@ -87,7 +90,9 @@ Draft migrace `supabase/migrations/20261230_czechly_edu_commerce_draft.sql` nen�
 7. Opakované potvrzení nesmí vytvořit duplicitní grant.
 
 ### Platba kartou
-Karta není implementovaná. Po výběru poskytovatele (např. Comgate nebo Stripe) je nutné vytvořit checkout server-side a udělit přístup pouze z ověřeného, podepsaného webhooku. Návratová URL prohlížeče není důkaz platby.
+V repozitáři je připraven Stripe Checkout Edge Function a samostatný webhook. Checkout vytváří objednávku na serveru podle databázové ceny, používá idempotency key a přesměruje zákazníka na Stripe. Webhook ověřuje podpis a pouze při `payment_status=paid` volá idempotentní SQL funkci, která označí objednávku jako zaplacenou a udělí granty. Návratová URL prohlížeče není důkaz platby.
+
+Provozní aktivace stále vyžaduje Stripe účet, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, nasazení funkcí a konfiguraci webhook endpointu. Refundace, chargeback/dispute proces a daňové nastavení nejsou dokončené.
 
 ## Pořadí dalších prací
 
