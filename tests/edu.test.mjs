@@ -9,13 +9,15 @@ const adminPage = read('apps/web/public/edu/admin.html');
 const client = read('apps/web/public/cloud.js');
 const eduClient = read('apps/web/public/edu/edu.js');
 const adminClient = read('apps/web/public/edu/admin.js');
+const readerClient = read('apps/web/public/edu/reader.js').replace(/^import .*;\s*/m, '');
+const readerPage = read('apps/web/public/edu/reader.html');
 const schema = read('supabase/migrations/20261230_czechly_edu_commerce_draft.sql');
 const contentFunction = read('supabase/functions/czechly-edu-content/index.ts');
 const checkoutFunction = read('supabase/functions/czechly-edu-stripe-checkout/index.ts');
 const webhookFunction = read('supabase/functions/czechly-edu-stripe-webhook/index.ts');
 
 test('EDU browser scripts parse', () => {
-  for (const source of [client, eduClient, adminClient]) {
+  for (const source of [client, eduClient, adminClient, readerClient]) {
     assert.doesNotThrow(() => new vm.Script(source));
   }
 });
@@ -63,6 +65,16 @@ test('Stripe checkout is server-priced and webhook signature verified', () => {
   assert.match(webhookFunction, /stripe-signature/);
   assert.match(webhookFunction, /payment_status !== "paid"/);
   assert.match(webhookFunction, /czechly_edu_mark_card_paid/);
+});
+
+test('online reader persists progress, bookmarks and notes without a download control', () => {
+  assert.match(readerPage, /id="page-canvas"/);
+  assert.match(readerPage, /reader\\.js/);
+  assert.match(readerClient, /pdfjsLib\\.getDocument/);
+  assert.match(readerClient, /edu\\/progress/);
+  assert.match(readerClient, /edu\\/bookmarks/);
+  assert.match(readerClient, /edu\\/notes\\/save/);
+  assert.doesNotMatch(readerPage, /download/i);
 });
 
 test('no service-role or live Stripe secrets are embedded in public browser files', () => {
