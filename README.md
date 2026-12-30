@@ -1,11 +1,11 @@
 <div align="center">
   <img src="apps/web/public/logo.webp" alt="Czechly – Čeština každý den" width="160">
 
-  # Czechly – Learn Czech
+  # Czechly – Czech Learning Platform
 
   **Čeština každý den · Чеська мова щодня · Чешский каждый день · Czech every day**
 
-  Bezplatný vzdělávací projekt pro všechny, kteří se učí česky jako cizí jazyk.
+  Nezávislá bezplatná vzdělávací platforma zejména pro lidi, kteří žijí v Česku a potřebují češtinu pro každodenní život.
 
   [Otevřít Czechly](https://czechly-sigma.vercel.app/) ·
   [Mluv nahlas](https://czechly-sigma.vercel.app/?lang=cs#conversation) ·
@@ -15,6 +15,19 @@
 
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
+
+## Czechly 7.3.0 — Project & Information
+
+- **CZ:** Projekt založil Oleksandr Kukushkin. Czechly vyrostlo z nápadu na krátké výukové příspěvky a pracovní listy v interaktivní bezplatnou studovnu. Pomáhá lidem v Česku skládat správné věty, trénovat jazyk a mluvit s větší jistotou.
+- **UA:** Czechly — незалежна безплатна освітня платформа, створена Олександром Кукушкіним. Вона допомагає людям у Чехії вивчати чеську для повсякденного життя, навчання й роботи.
+- **EN:** Founded by Oleksandr Kukushkin, Czechly is an independent, free learning platform focused on practical Czech for life in Czechia. A dedicated English course starts with the alphabet.
+
+[O projektu](https://czechly-sigma.vercel.app/?lang=cs#about) · [Jak začít](https://czechly-sigma.vercel.app/?lang=cs#welcome) · [Metodika](https://czechly-sigma.vercel.app/?lang=cs#method) · [FAQ](https://czechly-sigma.vercel.app/?lang=cs#faq) · [Kontakt](https://czechly-sigma.vercel.app/?lang=cs#contact) · [Stav služeb](https://czechly-sigma.vercel.app/?lang=cs#status) · [Releases](https://github.com/czechly-cz/czechly/releases)
+
+- Public information in Czech, Ukrainian, Russian and English. Project name, contact, founder story, methodology, FAQ, roadmap, service information and release history.
+- Admin: Settings & contacts retains the existing controls and adds public mission, story, roadmap and service notice fields in each language. Apply `supabase/czechly-73.sql` once after 7.1 on a new database; existing admin-only RLS remains in force. Empty fields use the built-in copy. Never put secrets into public text.
+- The service page reports connectivity in the current browser and links to the daily health workflow, not a live uptime guarantee. Privacy and terms remain drafts pending confirmation of the controller/operator and retention details.
+- No new paid service. Dedicated English course: [Czechly English](https://czechly-sigma.vercel.app/en/).
 
 ## Czechly 6.3 – provoz, analytika a učební osnovy
 

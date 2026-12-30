@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 const origin = 'https://czechly-sigma.vercel.app';
 const endpoints = [
   ['/', /Czechly/, /text\/html/i],
-  ['/en/', /Learn Czech from zero/i, /text\/html/i],
+  ['/en/', /Czech Learning Platform/i, /text\/html/i],
   ['/app.js', /function render\(/, /javascript/i],
   ['/lessons.json', /^\s*\[/, /json/i],
   ['/manifest.webmanifest', /Czechly/, /json|manifest/i],

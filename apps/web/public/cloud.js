@@ -69,6 +69,15 @@ globalThis.CzechlyCloud=(()=>{
  function rows(table,query=''){return request('/rest/v1/czechly_'+table+'?'+query)}
  async function user(){if(!session)return null;let u=await request('/auth/v1/user');let roles=await rows('roles','select=role&user_id=eq.'+u.id);let p=await rows('profiles','select=*&user_id=eq.'+u.id);return {id:u.id,role:roles[0]?.role||'student',username:p[0]?.username||'',ageConfirmed:p[0]?.age_confirmed===true}}
  async function api(path,method='GET',data){
+  if(path==='admin/info73'&&method==='PUT'){
+   const u=await user();if(u?.role!=='admin')throw Error('Forbidden');
+   const keys=['mission','story','roadmap','status'].flatMap(k=>['cs','ru','uk','en'].map(l=>k+'73_'+l));
+   if(!data||Object.keys(data).length!==keys.length||keys.some(k=>typeof data[k]!=='string'||data[k].length>1200))throw Error('Invalid public text');
+   const body=Object.fromEntries(keys.map(k=>[k,data[k]]));
+   const result=await request('/rest/v1/czechly_site_71?id=eq.1','PATCH',body,{Prefer:'return=representation'});
+   if(!Array.isArray(result)||result.length!==1)throw Error('Not saved');
+   return result[0];
+  }
   if(path==='site71'&&method==='GET'){const a=await rows('site_71','select=*&id=eq.1');return a[0]||null}
   if(path==='admin/site71'&&method==='PUT'){
    const u=await user();if(u?.role!=='admin')throw Error('Forbidden');

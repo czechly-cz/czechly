@@ -44,6 +44,18 @@ with sync_playwright() as p:
         page.select_option('#lang',lang)
         page.set_viewport_size({'width':320,'height':660})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),lang
+    for lang in ['cs','uk','ru','en']:
+        for route in ['welcome','method','faq','contact','team','roadmap','status']:
+            page.goto(url+'?lang='+lang+'#'+route)
+            page.locator('.infoPage73 h1').wait_for()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(lang,route)
+    page.goto(url+'?lang=cs#faq')
+    page.locator('.faq73 summary').first.click()
+    assert page.locator('.faq73 details[open]').count()==1
+    page.goto(url+'?lang=cs#privacy')
+    page.locator('.legalSummary73').wait_for()
+    page.locator('[data-legal73="3"]').click()
+    assert page.locator('#legal73-3').count()==1
     page.locator('.mobile-nav [data-act="go:more"]').click()
     page.locator('#menuSearch61').fill('slovnik')
     menu.locator('[data-act="go:dictionary"]').wait_for()
