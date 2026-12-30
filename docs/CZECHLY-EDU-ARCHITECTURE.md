@@ -76,7 +76,7 @@ Draft migrace `supabase/migrations/20261230_czechly_edu_commerce_draft.sql` nen�
 - [ ] Košík/checkout a stránka s platebními instrukcemi pro bankovní převod.
 - [ ] Edge Function/API pro ověření oprávnění a bezpečné doručení knih/audio přes krátkodobé signed URL.
 - [ ] Nastavit Stripe účet, secrets `STRIPE_SECRET_KEY` a `STRIPE_WEBHOOK_SECRET`, nasadit Edge Functions a ověřit testovací i ostrou transakci.
-- [ ] Doplnit a otestovat refundace/disputes, bezpečné odvolání přístupů při refundaci a účetní export.
+- [ ] Otestovat plné refundace a navazující odebrání přístupu; spory/chargebacky a účetní export zůstávají na provozní doplnění.
 - [ ] Automatické a transakční přidělení grantů po ověřené platbě.
 - [ ] Osobní knihovna, stav objednávek a historie nákupů.
 - [ ] Pokročilé funkce čtečky: vyhledávání v knize, zvýrazňování textu, anotace v textu, přístupnost a ověřené chování na mobilních prohlížečích. Základní čtečka, pozice, záložky a poznámky už jsou připravené.
@@ -99,7 +99,7 @@ Draft migrace `supabase/migrations/20261230_czechly_edu_commerce_draft.sql` nen�
 ### Platba kartou
 V repozitáři je připraven Stripe Checkout Edge Function a samostatný webhook. Checkout vytváří objednávku na serveru podle databázové ceny, používá idempotency key a přesměruje zákazníka na Stripe. Webhook ověřuje podpis a pouze při `payment_status=paid` volá idempotentní SQL funkci, která označí objednávku jako zaplacenou a udělí granty. Návratová URL prohlížeče není důkaz platby.
 
-Provozní aktivace stále vyžaduje Stripe účet, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, nasazení funkcí a konfiguraci webhook endpointu. Refundace, chargeback/dispute proces a daňové nastavení nejsou dokončené.
+Provozní aktivace stále vyžaduje Stripe účet, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, nasazení funkcí a konfiguraci webhook endpointu. Webhook zpracovává plné refundace a odvolá přístup, pokud uživatel nemá jinou zaplacenou objednávku na stejnou knihu. Částečné refundace přístup neruší. Disputes/chargeback proces a daňové nastavení nejsou dokončené.
 
 ## Pořadí dalších prací
 
