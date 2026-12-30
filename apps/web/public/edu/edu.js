@@ -60,7 +60,7 @@
       readingEyebrow:'Čtení a studium',readingTitle:'Nejen číst. Rozumět, procvičit, zapamatovat si.',readingLead:'Digitální čtečka je navrhována pro pohodlné studium na počítači, tabletu i telefonu. Vaše poznámky a studijní pokrok mají zůstat dostupné po přihlášení.',
       tryAudio:'Vyzkoušet audio lekce ↗',bookmarks:'Osobní záložky',bookmarksText:'Vraťte se k místu, kde jste skončili.',notes:'Poznámky a zvýraznění',notesText:'Vlastní studijní poznámky.',audio:'Audio k lekcím',audioText:'Poslech a opakování výslovnosti.',progress:'Váš studijní pokrok',progressText:'Navazujte na různých zařízeních.',
       footer:'© Czechly EDU · Digitální knihovna',copyright:'Obsah knihovny je chráněn autorským právem.',
-      book:'Digitální kniha',bundle:'Balíček',noPrice:'Cena není dostupná',buyTransfer:'Objednat převodem',buyCard:'Zaplatit kartou',noProducts:'V této měně zatím nejsou publikované produkty.',
+      book:'Digitální kniha',bundle:'Balíček',preview:'Zobrazit ukázku',noPrice:'Cena není dostupná',buyTransfer:'Objednat převodem',buyCard:'Zaplatit kartou',noProducts:'V této měně zatím nejsou publikované produkty.',
       bankTitle:'Objednávka čeká na bankovní převod',recipient:'Příjemce',bank:'Banka',iban:'IBAN',bic:'BIC / SWIFT',reference:'Variabilní symbol / reference',accessAfterPayment:'Přístup ke knize bude aktivován až po ověření přijaté platby.',close:'Zavřít',
       libraryTitle:'Moje knihovna',ordersTitle:'Moje objednávky',emptyLibrary:'Zatím nemáš zakoupené žádné knihy.',emptyOrders:'Zatím nemáš žádné objednávky.',openBook:'Otevřít knihu',playAudio:'Přehrát audio',
       paymentSuccess:'Děkujeme. Platba se ověřuje; přístup se objeví v knihovně po potvrzení platebním serverem.',paymentCancelled:'Platba nebyla dokončena. Objednávku můžeš zkusit znovu.',
@@ -80,7 +80,7 @@
       readingEyebrow:'Чтение и обучение',readingTitle:'Не просто читать. Понимать, практиковаться и запоминать.',readingLead:'Цифровая читалка создаётся для удобного обучения на компьютере, планшете и телефоне. Ваши заметки и прогресс будут доступны после входа.',
       tryAudio:'Попробовать аудиоуроки ↗',bookmarks:'Личные закладки',bookmarksText:'Возвращайтесь к месту, где остановились.',notes:'Заметки и выделения',notesText:'Ваши учебные заметки.',audio:'Аудио к урокам',audioText:'Слушайте и повторяйте произношение.',progress:'Ваш прогресс',progressText:'Продолжайте обучение на разных устройствах.',
       footer:'© Czechly EDU · Цифровая библиотека',copyright:'Содержимое библиотеки защищено авторским правом.',
-      book:'Электронная книга',bundle:'Комплект',noPrice:'Цена недоступна',buyTransfer:'Заказать переводом',buyCard:'Оплатить картой',noProducts:'В этой валюте пока нет опубликованных товаров.',
+      book:'Электронная книга',bundle:'Комплект',preview:'Открыть образец',noPrice:'Цена недоступна',buyTransfer:'Заказать переводом',buyCard:'Оплатить картой',noProducts:'В этой валюте пока нет опубликованных товаров.',
       bankTitle:'Заказ ожидает банковского перевода',recipient:'Получатель',bank:'Банк',iban:'IBAN',bic:'BIC / SWIFT',reference:'Назначение / номер заказа',accessAfterPayment:'Доступ к книге будет открыт после подтверждения поступления оплаты.',close:'Закрыть',
       libraryTitle:'Моя библиотека',ordersTitle:'Мои заказы',emptyLibrary:'У вас пока нет купленных книг.',emptyOrders:'У вас пока нет заказов.',openBook:'Открыть книгу',playAudio:'Воспроизвести аудио',
       paymentSuccess:'Спасибо. Платёж проверяется; книга появится в библиотеке после подтверждения сервером.',paymentCancelled:'Оплата не завершена. Вы можете попробовать ещё раз.',
@@ -100,7 +100,7 @@
       readingEyebrow:'Читання й навчання',readingTitle:'Не лише читати. Розуміти, практикувати й запам’ятовувати.',readingLead:'Цифрову читалку створюємо для зручного навчання на комп’ютері, планшеті й телефоні. Ваші нотатки та прогрес будуть доступні після входу.',
       tryAudio:'Спробувати аудіоуроки ↗',bookmarks:'Особисті закладки',bookmarksText:'Повертайтеся до місця, де зупинилися.',notes:'Нотатки й виділення',notesText:'Ваші навчальні нотатки.',audio:'Аудіо до уроків',audioText:'Слухайте й повторюйте вимову.',progress:'Ваш навчальний прогрес',progressText:'Продовжуйте навчання на різних пристроях.',
       footer:'© Czechly EDU · Цифрова бібліотека',copyright:'Вміст бібліотеки захищено авторським правом.',
-      book:'Електронна книга',bundle:'Комплект',noPrice:'Ціна недоступна',buyTransfer:'Замовити переказом',buyCard:'Оплатити карткою',noProducts:'У цій валюті поки немає опублікованих товарів.',
+      book:'Електронна книга',bundle:'Комплект',preview:'Відкрити зразок',noPrice:'Ціна недоступна',buyTransfer:'Замовити переказом',buyCard:'Оплатити карткою',noProducts:'У цій валюті поки немає опублікованих товарів.',
       bankTitle:'Замовлення очікує на банківський переказ',recipient:'Отримувач',bank:'Банк',iban:'IBAN',bic:'BIC / SWIFT',reference:'Призначення / номер замовлення',accessAfterPayment:'Доступ до книги буде відкрито після підтвердження надходження оплати.',close:'Закрити',
       libraryTitle:'Моя бібліотека',ordersTitle:'Мої замовлення',emptyLibrary:'У вас поки немає придбаних книг.',emptyOrders:'У вас поки немає замовлень.',openBook:'Відкрити книгу',playAudio:'Відтворити аудіо',
       paymentSuccess:'Дякуємо. Платіж перевіряється; книга з’явиться в бібліотеці після підтвердження сервером.',paymentCancelled:'Оплату не завершено. Ви можете спробувати ще раз.',
@@ -120,7 +120,7 @@
       readingEyebrow:'Reading and study',readingTitle:'Not just read. Understand, practise and remember.',readingLead:'The digital reader is being designed for comfortable study on computers, tablets and phones. Your notes and study progress will be available after sign-in.',
       tryAudio:'Try audio lessons ↗',bookmarks:'Personal bookmarks',bookmarksText:'Return to where you left off.',notes:'Notes and highlights',notesText:'Your own study notes.',audio:'Lesson audio',audioText:'Listen and practise pronunciation.',progress:'Your study progress',progressText:'Continue across your devices.',
       footer:'© Czechly EDU · Digital Library',copyright:'Library content is protected by copyright.',
-      book:'Digital book',bundle:'Bundle',noPrice:'Price unavailable',buyTransfer:'Order by bank transfer',buyCard:'Pay by card',noProducts:'No products are published in this currency yet.',
+      book:'Digital book',bundle:'Bundle',preview:'View sample',noPrice:'Price unavailable',buyTransfer:'Order by bank transfer',buyCard:'Pay by card',noProducts:'No products are published in this currency yet.',
       bankTitle:'Order awaiting bank transfer',recipient:'Account holder',bank:'Bank',iban:'IBAN',bic:'BIC / SWIFT',reference:'Payment reference',accessAfterPayment:'Book access will be activated after the incoming payment is confirmed.',close:'Close',
       libraryTitle:'My library',ordersTitle:'My orders',emptyLibrary:'You have not purchased any books yet.',emptyOrders:'You have no orders yet.',openBook:'Open book',playAudio:'Play audio',
       paymentSuccess:'Thank you. Your payment is being verified; the book will appear in your library after server confirmation.',paymentCancelled:'Payment was not completed. You can try again.',
@@ -208,9 +208,26 @@
     for (const product of products) {
       const card = el('article', 'bookcard');
       const kind = product.kind === 'bundle' ? t('bundle') : t('book');
+      if (product.cover_path && globalThis.CzechlyCloud?.eduPublicUrl) {
+        try {
+          const cover = el('img', 'edu-cover');
+          cover.src = globalThis.CzechlyCloud.eduPublicUrl(product.cover_path);
+          cover.alt = localized(product.title, product.slug);
+          card.append(cover);
+        } catch (_) {}
+      }
       card.append(el('span', 'tag', product.level ? product.level + ' · ' + kind : kind));
       card.append(el('h3', '', localized(product.title, product.slug)));
       card.append(el('p', '', localized(product.description, 'Digitální publikace Czechly EDU.')));
+      if (product.sample_path && globalThis.CzechlyCloud?.eduPublicUrl) {
+        try {
+          const preview = el('a', 'secondary edu-preview', t('preview'));
+          preview.href = globalThis.CzechlyCloud.eduPublicUrl(product.sample_path);
+          preview.target = '_blank';
+          preview.rel = 'noopener noreferrer';
+          card.append(preview);
+        } catch (_) {}
+      }
       const bottom = el('div', 'cardbottom');
       const price = product.price
         ? money(product.price.amount_minor, currency)
