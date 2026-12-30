@@ -16,6 +16,10 @@
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
 
+## Czechly 7.5.1 — reader compatibility fix
+
+- Use the official PDF.js 5.6.205 legacy build (including its matching worker and compatibility polyfills) to support browsers without new TypedArray and Map APIs. The renderer and worker have a fresh versioned URL. Distinct reader errors show whether authentication, permission, fetching or rendering failed. Existing private access policies are unchanged.
+
 ## Czechly 7.5.0 — separate Czechly EDU publisher site
 
 - Existing study room: https://czechly-sigma.vercel.app/#books

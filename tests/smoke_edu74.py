@@ -36,6 +36,7 @@ with sync_playwright() as p:
  page.screenshot(path='/tmp/czechly-edu-mobile.png',full_page=True)
  page.goto(base+'edu/reader.html?book=textbook&lang=cs')
  page.get_by_text('Přístup nebyl ověřen nebo soubor není dostupný.',exact=True).wait_for()
+ assert page.get_by_text('EDU-AUTH',exact=True).is_visible()
  # New standalone publisher, separate from the study-room shell.
  page.goto(base+'edu/index.html?lang=cs')
  page.locator('.edu-card').first.wait_for()
@@ -60,6 +61,13 @@ with sync_playwright() as p:
  if(p==='edu/reading'&&m==='PUT'){window.__saved=d;return null;}
  if(p==='edu/books')return [b];if(p==='edu/grants')return [{book_id:'textbook'}];throw Error('not mocked');
  }};""".replace('PAGES',str(pages)).replace('BYTES',json.dumps(list(actual)))
+ # Emulate missing JS APIs from older Chromium/Safari in both browser and PDF worker.
+ compat="""for(const [obj,props] of [[Uint8Array.prototype,['toHex','toBase64']],[Uint8Array,['fromBase64','fromHex']],[Map.prototype,['getOrInsert','getOrInsertComputed']],[Promise,['try']]])for(const key of props)delete obj[key];"""
+ page.add_init_script(compat)
+ def old_worker(route):
+  response=route.fetch()
+  route.fulfill(response=response,body=compat+'\n'+response.text(),content_type='application/javascript')
+ page.route('**/pdf.worker.min.mjs?v=76',old_worker)
  page.route('**/cloud.js?v=75',lambda route:route.fulfill(body=mock,content_type='application/javascript'))
  page.goto(base+'edu/reader.html?book=textbook&lang=cs')
  page.locator('canvas').wait_for(timeout=30000)
@@ -74,4 +82,12 @@ with sync_playwright() as p:
  page.screenshot(path='/tmp/czechly-edu-reader.png',full_page=True)
  assert not errors,errors
  print('PASS: public preview; four languages; mobile layout; guest blocked; actual PDF.js rendering, page navigation, bookmarked page and note sync.')
+ # A PDF decode error must not be reported as a failed account login.
+ invalid=mock.replace('new Uint8Array('+json.dumps(list(actual))+')','new Uint8Array([37,80,68,70,45])')
+ page.unroute('**/cloud.js?v=75')
+ page.route('**/cloud.js?v=75',lambda route:route.fulfill(body=invalid,content_type='application/javascript'))
+ page.goto(base+'edu/reader.html?book=textbook&lang=cs')
+ page.get_by_text('EDU-PDF',exact=True).wait_for(timeout=30000)
+ assert page.get_by_role('button',name='Zkusit znovu',exact=True).is_visible()
+ assert page.get_by_role('link',name='Přihlásit se',exact=True).count()==0
  browser.close()
