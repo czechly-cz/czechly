@@ -11,6 +11,12 @@
 - Samostatné ceny se spravují v UAH, CZK, EUR a GBP; žádný automatický kurzový přepočet.
 - Platby zahrnují bankovní převod s ručním potvrzením administrátorem a připravenou integraci Stripe Checkout pro karty. Stripe je vhodný jako jediný karetní provider pro CZK, EUR, GBP i UAH; Comgate podporuje CZK/EUR/GBP, ale ne UAH. Stripe účet a jeho aktivace jsou odpovědností provozovatele.
 
+### Platební provider
+Pro karetní platby je zvolen Stripe Checkout. Stripe uvádí Českou republiku mezi podporovanými zeměmi a ve svém seznamu karetních měn uvádí CZK, EUR, GBP i UAH. Comgate podporuje CZK, EUR, GBP a další měny, ale UAH v aktuálním seznamu nemá, proto by vyžadoval výjimku nebo druhého providera.
+- [Stripe – dostupnost zemí](https://stripe.com/en-cz/global)
+- [Stripe – podporované měny](https://docs.stripe.com/currencies)
+- [Comgate – měny platební brány](https://help.comgate.eu/docs/en/currencies-and-languages)
+
 ## Identita a skutečný provoz hlavního Czechly
 
 Produkční statický web používá Supabase Auth přes `apps/web/public/cloud.js` a stejný Supabase projekt pro přihlášení, profily a role. EDU proto musí používat stejný Supabase Auth projekt a stejný `auth.uid()`; nesmí zakládat druhé účty ani vlastní hesla.
