@@ -46,6 +46,23 @@ Deno.serve(async (req: Request) => {
         p_session_id: session.id,
       });
       if (error) throw error;
+    } else if (event.type === "charge.refunded") {
+      const charge = event.data.object as Stripe.Charge;
+      if (charge.amount_refunded >= charge.amount && charge.payment_intent) {
+        const paymentIntentId = typeof charge.payment_intent === "string"
+          ? charge.payment_intent : charge.payment_intent.id;
+        const sessions = await stripe.checkout.sessions.list({ payment_intent: paymentIntentId, limit: 1 });
+        const session = sessions.data[0];
+        const orderId = session?.metadata?.order_id;
+        if (session && orderId) {
+          const { error } = await admin.rpc("czechly_edu_mark_card_refunded", {
+            p_order_id: orderId,
+            p_session_id: session.id,
+            p_refund_id: charge.refunds?.data?.[0]?.id || charge.id,
+          });
+          if (error) throw error;
+        }
+      }
     } else if (event.type === "checkout.session.async_payment_failed" ||
                event.type === "checkout.session.expired") {
       const session = event.data.object as Stripe.Checkout.Session;
