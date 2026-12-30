@@ -164,6 +164,12 @@
       return;
     }
     area.hidden = false;
+    if (['admin','editor'].includes(user.role) && !document.getElementById('edu-admin-link')) {
+      const link = el('a', 'secondary', 'Administrace EDU');
+      link.id = 'edu-admin-link';
+      link.href = '/edu/admin.html';
+      document.querySelector('nav')?.append(link);
+    }
     const libraryEl = area.querySelector('#edu-library-list');
     const ordersEl = area.querySelector('#edu-orders-list');
     libraryEl.replaceChildren();
