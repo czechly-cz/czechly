@@ -57,6 +57,26 @@ create table if not exists public.czechly_edu_bundle_items (
   check (bundle_id <> book_id)
 );
 
+create or replace function public.czechly_edu_validate_bundle_item()
+returns trigger
+language plpgsql
+set search_path=public,pg_temp
+as $
+declare v_bundle_kind text; v_book_kind text;
+begin
+  select kind into v_bundle_kind from public.czechly_edu_products where id=new.bundle_id;
+  select kind into v_book_kind from public.czechly_edu_products where id=new.book_id;
+  if v_bundle_kind is distinct from 'bundle' or v_book_kind is distinct from 'book' then
+    raise exception 'bundle_must_contain_books_only' using errcode='23514';
+  end if;
+  return new;
+end;
+$;
+drop trigger if exists czechly_edu_bundle_item_kind_check on public.czechly_edu_bundle_items;
+create trigger czechly_edu_bundle_item_kind_check
+  before insert or update on public.czechly_edu_bundle_items
+  for each row execute function public.czechly_edu_validate_bundle_item();
+
 create table if not exists public.czechly_edu_orders (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete restrict,
@@ -149,7 +169,7 @@ create policy edu_products_public_catalog on public.czechly_edu_products
   for select to anon,authenticated using (
     status='published' or (kind='book' and exists(
       select 1 from public.czechly_edu_access_grants g
-      where g.book_id=id and g.user_id=(select auth.uid()) and g.revoked_at is null)));
+      where g.book_id=czechly_edu_products.id and g.user_id=(select auth.uid()) and g.revoked_at is null)));
 create policy edu_products_staff_manage on public.czechly_edu_products
   for all to authenticated
   using (exists(select 1 from public.czechly_roles r
