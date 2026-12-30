@@ -200,6 +200,25 @@ grant select,insert,update,delete on public.czechly_edu_reading_progress,
 grant select on public.czechly_edu_audit_events to authenticated;
 grant usage,select on sequence public.czechly_edu_audit_events_id_seq to authenticated;
 
+-- Security-definer role predicates avoid granting browser users direct access to
+-- the internal roles table from RLS policy subqueries.
+create or replace function public.czechly_edu_is_staff()
+returns boolean language sql stable security definer
+set search_path=public,pg_temp
+as $
+  select public.czechly_edu_is_staff()
+$;
+create or replace function public.czechly_edu_is_admin()
+returns boolean language sql stable security definer
+set search_path=public,pg_temp
+as $
+  select public.czechly_edu_is_admin()
+$;
+revoke all on function public.czechly_edu_is_staff() from public,anon;
+revoke all on function public.czechly_edu_is_admin() from public,anon;
+grant execute on function public.czechly_edu_is_staff() to authenticated,service_role;
+grant execute on function public.czechly_edu_is_admin() to authenticated,service_role;
+
 -- Public catalogue only. Private object paths live in a separate staff-only table.
 create policy edu_products_public_catalog on public.czechly_edu_products
   for select to anon,authenticated using (
@@ -208,17 +227,13 @@ create policy edu_products_public_catalog on public.czechly_edu_products
       where g.book_id=czechly_edu_products.id and g.user_id=(select auth.uid()) and g.revoked_at is null)));
 create policy edu_products_staff_manage on public.czechly_edu_products
   for all to authenticated
-  using (exists(select 1 from public.czechly_roles r
-    where r.user_id=(select auth.uid()) and r.role in ('admin','editor')))
-  with check (exists(select 1 from public.czechly_roles r
-    where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+  using (public.czechly_edu_is_staff())
+  with check (public.czechly_edu_is_staff());
 
 create policy edu_private_assets_staff_manage on public.czechly_edu_private_assets
   for all to authenticated
-  using (exists(select 1 from public.czechly_roles r
-    where r.user_id=(select auth.uid()) and r.role in ('admin','editor')))
-  with check (exists(select 1 from public.czechly_roles r
-    where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+  using (public.czechly_edu_is_staff())
+  with check (public.czechly_edu_is_staff());
 
 create policy edu_prices_public_catalog on public.czechly_edu_product_prices
   for select to anon,authenticated using (
@@ -226,19 +241,15 @@ create policy edu_prices_public_catalog on public.czechly_edu_product_prices
       where p.id=product_id and p.status='published'));
 create policy edu_prices_staff_manage on public.czechly_edu_product_prices
   for all to authenticated
-  using (exists(select 1 from public.czechly_roles r
-    where r.user_id=(select auth.uid()) and r.role in ('admin','editor')))
-  with check (exists(select 1 from public.czechly_roles r
-    where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+  using (public.czechly_edu_is_staff())
+  with check (public.czechly_edu_is_staff());
 
 create policy edu_payment_settings_public_read on public.czechly_edu_payment_settings
   for select to anon,authenticated using (enabled);
 create policy edu_payment_settings_staff_manage on public.czechly_edu_payment_settings
   for all to authenticated
-  using (exists(select 1 from public.czechly_roles r
-    where r.user_id=(select auth.uid()) and r.role='admin'))
-  with check (exists(select 1 from public.czechly_roles r
-    where r.user_id=(select auth.uid()) and r.role='admin'));
+  using (public.czechly_edu_is_admin())
+  with check (public.czechly_edu_is_admin());
 
 create policy edu_bundle_items_public_catalog on public.czechly_edu_bundle_items
   for select to anon,authenticated using (
@@ -248,24 +259,19 @@ create policy edu_bundle_items_public_catalog on public.czechly_edu_bundle_items
       where book.id=book_id and book.kind='book' and book.status='published'));
 create policy edu_bundle_items_staff_manage on public.czechly_edu_bundle_items
   for all to authenticated
-  using (exists(select 1 from public.czechly_roles r
-    where r.user_id=(select auth.uid()) and r.role in ('admin','editor')))
-  with check (exists(select 1 from public.czechly_roles r
-    where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+  using (public.czechly_edu_is_staff())
+  with check (public.czechly_edu_is_staff());
 
 create policy edu_orders_owner_or_admin_read on public.czechly_edu_orders
   for select to authenticated using (
-    user_id=(select auth.uid()) or exists(select 1 from public.czechly_roles r
-      where r.user_id=(select auth.uid()) and r.role='admin'));
+    user_id=(select auth.uid()) or public.czechly_edu_is_admin());
 create policy edu_order_items_owner_or_admin_read on public.czechly_edu_order_items
   for select to authenticated using (
     exists(select 1 from public.czechly_edu_orders o where o.id=order_id
-      and (o.user_id=(select auth.uid()) or exists(select 1 from public.czechly_roles r
-        where r.user_id=(select auth.uid()) and r.role='admin'))));
+      and (o.user_id=(select auth.uid()) or public.czechly_edu_is_admin())));
 create policy edu_grants_owner_or_admin_read on public.czechly_edu_access_grants
   for select to authenticated using (
-    user_id=(select auth.uid()) or exists(select 1 from public.czechly_roles r
-      where r.user_id=(select auth.uid()) and r.role='admin'));
+    user_id=(select auth.uid()) or public.czechly_edu_is_admin());
 create policy edu_progress_owner on public.czechly_edu_reading_progress
   for all to authenticated
   using (user_id=(select auth.uid()) and exists(select 1 from public.czechly_edu_access_grants g
@@ -286,8 +292,7 @@ create policy edu_notes_owner on public.czechly_edu_notes
     where g.user_id=(select auth.uid()) and g.book_id=czechly_edu_notes.book_id and g.revoked_at is null));
 
 create policy edu_audit_admin_read on public.czechly_edu_audit_events
-  for select to authenticated using (exists(select 1 from public.czechly_roles r
-    where r.user_id=(select auth.uid()) and r.role='admin'));
+  for select to authenticated using (public.czechly_edu_is_admin());
 
 -- The private bucket is not public. Customers receive content only through a trusted
 -- entitlement-checking server/Edge Function that issues a short-lived signed URL.
@@ -305,39 +310,30 @@ on conflict (id) do update set public=true,file_size_limit=excluded.file_size_li
 
 create policy edu_preview_storage_staff_insert on storage.objects
   for insert to authenticated with check (bucket_id='czechly-edu-previews'
-    and exists(select 1 from public.czechly_roles r
-      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+    and public.czechly_edu_is_staff());
 create policy edu_preview_storage_staff_update on storage.objects
   for update to authenticated using (bucket_id='czechly-edu-previews'
-    and exists(select 1 from public.czechly_roles r
-      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')))
+    and public.czechly_edu_is_staff())
   with check (bucket_id='czechly-edu-previews'
-    and exists(select 1 from public.czechly_roles r
-      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+    and public.czechly_edu_is_staff());
 create policy edu_preview_storage_staff_delete on storage.objects
   for delete to authenticated using (bucket_id='czechly-edu-previews'
-    and exists(select 1 from public.czechly_roles r
-      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+    and public.czechly_edu_is_staff());
 
 create policy edu_private_storage_staff_read on storage.objects
   for select to authenticated using (bucket_id='czechly-edu-private'
-    and exists(select 1 from public.czechly_roles r
-      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+    and public.czechly_edu_is_staff());
 create policy edu_private_storage_staff_insert on storage.objects
   for insert to authenticated with check (bucket_id='czechly-edu-private'
-    and exists(select 1 from public.czechly_roles r
-      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+    and public.czechly_edu_is_staff());
 create policy edu_private_storage_staff_update on storage.objects
   for update to authenticated using (bucket_id='czechly-edu-private'
-    and exists(select 1 from public.czechly_roles r
-      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')))
+    and public.czechly_edu_is_staff())
   with check (bucket_id='czechly-edu-private'
-    and exists(select 1 from public.czechly_roles r
-      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+    and public.czechly_edu_is_staff());
 create policy edu_private_storage_staff_delete on storage.objects
   for delete to authenticated using (bucket_id='czechly-edu-private'
-    and exists(select 1 from public.czechly_roles r
-      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+    and public.czechly_edu_is_staff());
 
 -- A user may create only a bank-transfer order for a published product. Price and
 -- product snapshots are loaded server-side from the catalogue, never from browser input.
