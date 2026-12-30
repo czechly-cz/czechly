@@ -1,0 +1,10 @@
+# Edge Function JWT verification settings.
+# The Stripe webhook is authenticated by Stripe's signature, not a Supabase JWT.
+[functions.czechly-edu-content]
+verify_jwt = true
+
+[functions.czechly-edu-stripe-checkout]
+verify_jwt = true
+
+[functions.czechly-edu-stripe-webhook]
+verify_jwt = false
