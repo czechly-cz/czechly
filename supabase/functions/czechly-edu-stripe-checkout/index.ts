@@ -44,7 +44,7 @@ Deno.serve(async (req: Request) => {
     });
     const { data: userData, error: userError } = await userClient.auth.getUser(token);
     const user = userData.user;
-    if (userError || !user || !user.email) return respond({ error: "verified_email_required" }, 401);
+    if (userError || !user || !user.email || !user.email_confirmed_at) return respond({ error: "verified_email_required" }, 401);
 
     const raw = await req.text();
     if (raw.length > 2048) return respond({ error: "request_too_large" }, 413);
