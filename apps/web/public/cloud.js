@@ -212,6 +212,44 @@ globalThis.CzechlyCloud=(()=>{
    try{return await request('/rest/v1/czechly_materials','POST',{title:data.title,filename:data.fileName,path:name})}catch(e){await request('/storage/v1/object/czechly-pdf/'+name,'DELETE').catch(()=>{});throw e}
   }
   if(path.startsWith('admin/materials/')&&method==='DELETE'){let id=path.split('/')[2];let r=await rows('materials','select=path&id=eq.'+encodeURIComponent(id));if(r[0]){await request('/storage/v1/object/czechly-pdf/'+encodeURIComponent(r[0].path),'DELETE');await request('/rest/v1/czechly_materials?id=eq.'+encodeURIComponent(id),'DELETE')}return {}}
+  if(path==='edu/catalog'&&method==='GET'){
+   const currency=String(data?.currency||'CZK').toUpperCase();
+   if(!['UAH','CZK','EUR','GBP'].includes(currency))throw Error('Unsupported currency');
+   const [products,prices,bundles]=await Promise.all([
+    request('/rest/v1/czechly_edu_products?select=id,kind,slug,title,description,cover_path,sample_path,level,status,sort_order&status=eq.published&order=sort_order.asc','GET',undefined,{},false),
+    request('/rest/v1/czechly_edu_product_prices?select=product_id,currency,amount_minor,compare_at_minor&currency=eq.'+enc(currency),'GET',undefined,{},false),
+    request('/rest/v1/czechly_edu_bundle_items?select=bundle_id,book_id','GET',undefined,{},false)
+   ]);
+   return products.map(p=>({...p,price:prices.find(x=>x.product_id===p.id)||null,books:bundles.filter(x=>x.bundle_id===p.id).map(x=>x.book_id)}));
+  }
+  if(path==='edu/create-order'&&method==='POST'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const productId=String(data?.productId||''),currency=String(data?.currency||'').toUpperCase();
+   if(!/^[a-f0-9-]{36}$/i.test(productId)||!['UAH','CZK','EUR','GBP'].includes(currency))throw Error('Invalid order');
+   return request('/rest/v1/rpc/czechly_edu_create_bank_transfer_order','POST',{p_product_id:productId,p_currency:currency});
+  }
+  if(path==='edu/orders'&&method==='GET'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   return request('/rest/v1/czechly_edu_orders?select=id,order_number,currency,total_minor,status,payment_method,created_at,paid_at&order=created_at.desc','GET');
+  }
+  if(path==='edu/library'&&method==='GET'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const grants=await request('/rest/v1/czechly_edu_access_grants?select=id,book_id,granted_at&revoked_at=is.null&order=granted_at.desc','GET');
+   if(!grants.length)return [];
+   const ids=[...new Set(grants.map(x=>x.book_id))];
+   const products=await request('/rest/v1/czechly_edu_products?select=id,slug,title,description,cover_path,level&id=in.('+ids.map(enc).join(',')+')','GET');
+   return grants.map(g=>({...g,book:products.find(p=>p.id===g.book_id)||null})).filter(g=>g.book);
+  }
+  if(path==='edu/content-url'&&method==='POST'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const bookId=String(data?.bookId||'');if(!/^[a-f0-9-]{36}$/i.test(bookId))throw Error('Invalid book');
+   return request('/functions/v1/czechly-edu-content','POST',{bookId});
+  }
+  if(path==='edu/admin/confirm-transfer'&&method==='POST'){
+   const u=await user();if(u?.role!=='admin')throw Error('Administrator required');
+   const orderId=String(data?.orderId||'');if(!/^[a-f0-9-]{36}$/i.test(orderId))throw Error('Invalid order');
+   return request('/rest/v1/rpc/czechly_edu_admin_confirm_bank_transfer','POST',{p_order_id:orderId});
+  }
   throw Error('Unsupported request');
  }
  return {trustedOrigin,api,get registration(){return registration},get google(){return google},get sms(){return sms},get callbackMessage(){return callbackMessage},get onboarding(){return onboarding}};
