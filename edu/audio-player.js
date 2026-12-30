@@ -5,6 +5,8 @@
  const track=Number(panel.dataset.track);
  const status=panel.querySelector('[data-audio-status]');
  const player=panel.querySelector('[data-audio-player]');
+ const transcriptPanel=document.querySelector('[data-edu-transcript]');
+ const transcriptText=transcriptPanel?.querySelector('[data-transcript-text]');
  let objectUrl=null;
  const loginHref='../../app.html?lang=cs#login';
  function statusText(value){status.textContent=value}
@@ -24,7 +26,8 @@
    await CzechlyCloud.api('me');
    statusText('Ověřuji přístup k nahrávce… / Проверяю доступ к записи…');
    const result=await CzechlyCloud.api('edu/audio','GET',{track});
-   if(result?.track!==track||!(result.bytes instanceof Uint8Array)||!result.bytes.length)throw Error('Audio unavailable');
+   if(result?.track!==track||!(result.bytes instanceof Uint8Array)||!result.bytes.length||typeof result.transcript!=='string'||!result.transcript.trim())throw Error('Audio unavailable');
+   if(transcriptPanel&&transcriptText){transcriptText.textContent=result.transcript;transcriptPanel.hidden=false;}
    objectUrl=URL.createObjectURL(new Blob([result.bytes],{type:'audio/mpeg'}));
    player.src=objectUrl;player.hidden=false;
    statusText('Přístup ověřen. / Доступ подтверждён.');
