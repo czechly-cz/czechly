@@ -3,7 +3,7 @@ const q=new URLSearchParams(location.search),lang=['cs','ru','uk','en'].includes
 const tr=i=>e(t(lang,i)),root=document.querySelector('#reader'),back=q.get('from')==='edu'||location.hostname==='czechly-edu.vercel.app'?'./index.html?lang='+lang:'../app.html?lang='+lang+'#books',data={book_id:id};
 document.documentElement.lang=lang;
 try{if(JSON.parse(localStorage.getItem('czechly:theme33'))==='dark')document.body.dataset.theme='dark'}catch{}
-let doc=null,loading=null,b=null,me=null,page=1,bookmarks=[],notes={},renderTask=null,renderEpoch=0,zoom=1,stopped=false,saveQueue=Promise.resolve(),heartbeat=null;
+let spread=false,searchEpoch=0,doc=null,loading=null,b=null,me=null,page=1,bookmarks=[],notes={},renderTask=null,renderEpoch=0,zoom=1,stopped=false,saveQueue=Promise.resolve(),heartbeat=null;
 const el=s=>root.querySelector(s),btn=(label,action)=>'<button type="button" class="edu-btn" data-r="'+action+'">'+label+'</button>';
 // Distinguish auth failures from document/renderer errors without exposing tokens or server payloads.
 const messages={
@@ -13,15 +13,22 @@ const messages={
  en:{auth:'Sign in to your account and try opening the book again.',access:'You do not have confirmed access to this edition. Contact the administrator.',download:'The book could not be loaded. Check your internet connection and try again.',pdf:'The book downloaded but the reader could not open it. Reload or update your browser.',retry:'Try again',loading:'Loading protected publication…',changed:'Your session or access changed. Open the book again.'}
 };
 const msg=messages[lang];
+const reader80={
+cs:['Dvojstrana','Soustředěné čtení','Celá obrazovka','Najít v knize','Hledat','Prohledávám','Výsledky','Nic nenalezeno','Ukončit hledání'],
+ru:['Разворот','Режим чтения','Полный экран','Поиск в книге','Найти','Поиск','Результаты','Ничего не найдено','Отменить поиск'],
+uk:['Розворот','Режим читання','На весь екран','Пошук у книжці','Знайти','Пошук','Результати','Нічого не знайдено','Скасувати пошук'],
+en:['Two pages','Focus mode','Full screen','Find in book','Search','Searching','Results','No results','Stop searching']
+}[lang];
+
 function stop(reason='changed'){
- stopped=true;clearInterval(heartbeat);renderEpoch++;
+ stopped=true;clearInterval(heartbeat);renderEpoch++;searchEpoch++;root.classList.remove('focus80');
  try{renderTask?.cancel();loading?.destroy()}catch{}
  doc=null;root.innerHTML='<header class="edu-reader-top"><a class="edu-btn" href="'+back+'">‹ '+tr(41)+'</a></header><section class="edu-reader-error"><h2>'+tr(52)+'</h2><p>'+e(msg[reason]||msg.changed)+'</p><p>'+tr(53)+'</p><p class="edu-reader-recovery"><button type="button" class="edu-btn primary" id="edu-retry">'+e(msg.retry)+'</button> '+(reason==='auth'||reason==='changed'?'<a class="edu-btn" href="../app.html?lang='+lang+'#login">'+tr(11)+'</a>':'')+'</p><small>EDU-'+e(reason.toUpperCase())+'</small></section>';
  el('#edu-retry').onclick=()=>location.reload();
 }
 
 function shell(){
- root.innerHTML='<header class="edu-reader-top"><a class="edu-btn" href="'+back+'">‹ '+tr(41)+'</a><h1>Czechly EDU · '+e(title(b,lang))+'</h1><small>A1–B1 · v'+e(b.version)+'</small></header><p class="edu-notice">'+tr(54)+'</p><section class="edu-panel edu-reader-controls" style="display:flex">'+btn('‹ '+tr(43),'prev')+'<label>'+tr(42)+' <input class="edu-input" id="page" type="number" min="1" max="'+doc.numPages+'" value="'+page+'"> / '+doc.numPages+'</label>'+btn(tr(44)+' ›','next')+'<select class="edu-input" id="zoom" aria-label="Zoom"><option value="1">100% · Fit</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select>'+btn(tr(45),'bookmark')+'</section><div class="edu-reader-area"><div><div class="edu-reader-paper"><canvas aria-label="'+tr(42)+'"></canvas></div><div class="edu-panel edu-reader-links" id="links" hidden></div></div><aside class="edu-reader-side"><section class="edu-panel"><details open><summary>'+({cs:'Obsah knihy',ru:'Содержание',uk:'Зміст',en:'Contents'}[lang])+'</summary><div id="outline" class="edu-reader-list"></div></details></section><section class="edu-panel"><h3>'+tr(47)+'</h3><div id="bookmarks" class="edu-reader-list"></div></section><section class="edu-panel"><h3>'+tr(48)+'</h3><textarea class="edu-input" id="note" maxlength="1500" aria-label="'+tr(48)+'"></textarea>'+btn(tr(49),'note')+'<p class="edu-status" id="status" role="status"></p></section><section class="edu-panel"><details><summary>'+tr(51)+'</summary><div id="text" class="edu-reader-text"></div></details><p><small>'+tr(53)+'</small></p><p><small>'+tr(58)+'</small></p>'+btn(tr(56),'reset')+'</section></aside></div>';
+ root.innerHTML='<header class="edu-reader-top"><a class="edu-btn" href="'+back+'">‹ '+tr(41)+'</a><h1>Czechly EDU · '+e(title(b,lang))+'</h1><small>A1–B1 · v'+e(b.version)+'</small></header><p class="edu-notice">'+tr(54)+'</p><section class="edu-panel edu-reader-controls" style="display:flex">'+btn('‹ '+tr(43),'prev')+'<label>'+tr(42)+' <input class="edu-input" id="page" type="number" min="1" max="'+doc.numPages+'" value="'+page+'"> / '+doc.numPages+'</label>'+btn(tr(44)+' ›','next')+'<select class="edu-input" id="zoom" aria-label="Zoom"><option value="1">100% · Fit</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select>'+btn(tr(45),'bookmark')+'<div class="edu-reader-tools80">'+btn(e(reader80[0]),'spread')+btn(e(reader80[1]),'focus')+btn(e(reader80[2]),'fullscreen')+'</div></section><div class="edu-reader-area"><div><div class="edu-reader-paper"><canvas aria-label="'+tr(42)+'"></canvas></div><div class="edu-panel edu-reader-links" id="links" hidden></div></div><aside class="edu-reader-side"><section class="edu-panel edu-reader-search80"><h3>'+e(reader80[3])+'</h3><form id="search80" class="edu-reader-search80"><input type="search" class="edu-input" aria-label="'+e(reader80[3])+'" maxlength="100" required><button type="submit" class="edu-btn">'+e(reader80[4])+'</button></form><p id="searchStatus80" role="status"></p><div id="searchResults80" class="edu-reader-list"></div>'+btn(e(reader80[8]),'stopsearch')+'</section><section class="edu-panel"><details open><summary>'+({cs:'Obsah knihy',ru:'Содержание',uk:'Зміст',en:'Contents'}[lang])+'</summary><div id="outline" class="edu-reader-list"></div></details></section><section class="edu-panel"><h3>'+tr(47)+'</h3><div id="bookmarks" class="edu-reader-list"></div></section><section class="edu-panel"><h3>'+tr(48)+'</h3><textarea class="edu-input" id="note" maxlength="1500" aria-label="'+tr(48)+'"></textarea>'+btn(tr(49),'note')+'<p class="edu-status" id="status" role="status"></p></section><section class="edu-panel"><details><summary>'+tr(51)+'</summary><div id="text" class="edu-reader-text"></div></details><p><small>'+tr(53)+'</small></p><p><small>'+tr(58)+'</small></p>'+btn(tr(56),'reset')+'</section></aside></div>';
 }
 function save(){
  if(stopped||!doc)return;
@@ -31,7 +38,8 @@ function save(){
 function controls(){
  el('#page').value=page;
  el('#note').value=notes[page]||'';
- el('[data-r=prev]').disabled=page===1;el('[data-r=next]').disabled=page===doc.numPages;
+ el('[data-r=prev]').disabled=page===1;el('[data-r=next]').disabled=page+(spread?1:0)>=doc.numPages;
+ el('[data-r=spread]').setAttribute('aria-pressed',String(spread));el('[data-r=focus]').setAttribute('aria-pressed',String(root.classList.contains('focus80')));
  el('[data-r=bookmark]').textContent=t(lang,bookmarks.includes(page)?46:45);
  el('#bookmarks').innerHTML=bookmarks.sort((a,b)=>a-b).map(n=>btn(tr(42)+' '+n,'goto:'+n)).join('')||'—';
 }
@@ -39,20 +47,24 @@ async function render(){
  if(stopped)return; let seq=++renderEpoch; const current=page;
  try{renderTask?.cancel();if(renderTask)await renderTask.promise.catch(()=>{})}catch{}
  if(seq!==renderEpoch||stopped)return;
- controls();const canvas=el('canvas'),paper=el('.edu-reader-paper');
+ controls();const paper=el('.edu-reader-paper');
  try{
-  const p=await doc.getPage(current);
-  if(seq!==renderEpoch||stopped)return;
-  const natural=p.getViewport({scale:1}),fit=Math.min(900,Math.max(180,paper.clientWidth-26))/natural.width,viewport=p.getViewport({scale:fit*zoom});
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  canvas.width=Math.round(viewport.width*dpr);canvas.height=Math.round(viewport.height*dpr);canvas.style.width=viewport.width+'px';
-  renderTask=p.render({canvas,viewport,transform:dpr===1?undefined:[dpr,0,0,dpr,0,0]});
-  await renderTask.promise;
-  if(seq!==renderEpoch||stopped)return;
-  const [text,ann]=await Promise.all([p.getTextContent(),p.getAnnotations()]);
-  if(seq!==renderEpoch||stopped)return;
-  el('#text').textContent=text.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('');
-  const links=[...new Set(ann.flatMap(a=>{try{const u=new URL(a.url);return u.protocol==='https:'&&['czechly-sigma.vercel.app','czechly-cz.github.io'].includes(u.hostname)?[u.href]:[]}catch{return []}}))];
+  const count=spread&&current<doc.numPages?2:1, texts=[],annotations=[];
+  paper.innerHTML='<div class="spread80">'+Array.from({length:count},(_,i)=>'<canvas aria-label="'+tr(42)+' '+(current+i)+'"></canvas>').join('')+'</div>';
+  for(let i=0;i<count;i++){
+   const canvas=paper.querySelectorAll('canvas')[i],p=await doc.getPage(current+i);
+   if(seq!==renderEpoch||stopped)return;
+   const natural=p.getViewport({scale:1}),fit=Math.min(900,Math.max(150,(paper.clientWidth-26-(count-1)*12)/count))/natural.width,viewport=p.getViewport({scale:fit*zoom});
+   const dpr=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=Math.round(viewport.width*dpr);canvas.height=Math.round(viewport.height*dpr);canvas.style.width=viewport.width+'px';
+   renderTask=p.render({canvas,viewport,transform:dpr===1?undefined:[dpr,0,0,dpr,0,0]});
+   await renderTask.promise;if(seq!==renderEpoch||stopped)return;
+   const [content,ann]=await Promise.all([p.getTextContent(),p.getAnnotations()]);
+   if(seq!==renderEpoch||stopped)return;
+   texts.push(content.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join(''));annotations.push(...ann);
+  }
+  el('#text').textContent=texts.join('\n\n');
+  const links=[...new Set(annotations.flatMap(a=>{try{const u=new URL(a.url);return u.protocol==='https:'&&['czechly-sigma.vercel.app','czechly-cz.github.io','czechly-edu.vercel.app'].includes(u.hostname)?[u.href]:[]}catch{return []}}))];
   el('#links').hidden=!links.length;el('#links').innerHTML='<h3>'+tr(50)+'</h3>'+links.map(u=>'<a class="edu-btn" href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(new URL(u).pathname.split('/').pop()||t(lang,19))+' ↗</a>').join('');
  }catch(err){if(seq===renderEpoch&&!stopped&&err?.name!=='RenderingCancelledException'){el('#status').textContent=t(lang,38);console.error('EDU page rendering failed',err?.name)}}
 }
@@ -64,10 +76,29 @@ function go(n){
 }
 root.addEventListener('click',ev=>{
  const a=ev.target.closest('[data-r]')?.dataset.r;if(!a||stopped||!doc)return;
- if(a==='prev')go(page-1);else if(a==='next')go(page+1);else if(a.startsWith('goto:'))go(a.slice(5));
+ if(a==='prev')go(page-(spread?2:1));else if(a==='next')go(page+(spread?2:1));else if(a.startsWith('goto:'))go(a.slice(5));
+ else if(a==='spread'){spread=!spread;void render()}
+ else if(a==='focus'){root.classList.toggle('focus80');void render()}
+ else if(a==='fullscreen'){if(document.fullscreenElement){void document.exitFullscreen().catch(()=>{})}else if(root.requestFullscreen){void root.requestFullscreen().catch(()=>{root.classList.add('focus80');void render()})}else{root.classList.toggle('focus80');void render()}}
+ else if(a==='stopsearch'){searchEpoch++;el('#searchStatus80').textContent=''}
  else if(a==='bookmark'){if(bookmarks.includes(page))bookmarks=bookmarks.filter(x=>x!==page);else if(bookmarks.length<150)bookmarks.push(page);controls();save()}
  else if(a==='reset'){if(!window.confirm(t(lang,57)))return;saveQueue=saveQueue.catch(()=>{}).then(async()=>{try{await api('edu/reading','DELETE',{...data,version:b.version});if(stopped)return;page=1;bookmarks=[];notes={};void render();el('#status').textContent=t(lang,37)}catch{if(el('#status'))el('#status').textContent=t(lang,38)}})}
  else if(a==='note'){const value=el('#note').value.trim();const next={...notes};if(value)next[page]=value;else delete next[page];if(new TextEncoder().encode(JSON.stringify(next)).length>20000){el('#status').textContent=t(lang,38);return}notes=next;save()}
+});
+root.addEventListener('submit',async ev=>{
+ if(ev.target.id!=='search80')return;ev.preventDefault();if(!doc||stopped)return;
+ const seq=++searchEpoch,query=ev.target.querySelector('input').value.trim().toLocaleLowerCase();if(!query)return;
+ const results=el('#searchResults80'),status=el('#searchStatus80');results.replaceChildren();let matches=0;
+ try{for(let n=1;n<=doc.numPages;n++){
+  if(seq!==searchEpoch||stopped)return;
+  status.textContent=reader80[5]+' '+n+' / '+doc.numPages;
+  const p=await doc.getPage(n);const c=await p.getTextContent();
+  if(seq!==searchEpoch||stopped)return;
+  const text=c.items.map(x=>x.str).join(' '),i=text.toLocaleLowerCase().indexOf(query);
+  if(i>=0){matches++;const button=document.createElement('button');button.type='button';button.className='edu-btn';button.dataset.r='goto:'+n;button.textContent=t(lang,42)+' '+n;const excerpt=document.createElement('small');excerpt.textContent=text.slice(Math.max(0,i-34),i+query.length+55);button.append(excerpt);results.append(button);if(matches>=40)break}
+ }
+ if(seq===searchEpoch)status.textContent=matches?reader80[6]+': '+matches+(matches>=40?'+':''):reader80[7];
+ }catch{if(seq===searchEpoch&&!stopped)status.textContent=t(lang,38)}
 });
 root.addEventListener('change',ev=>{if(ev.target.id==='page')go(ev.target.value);if(ev.target.id==='zoom'){zoom=Number(ev.target.value);void render()}});
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(doc&&!stopped)void render()},200)});

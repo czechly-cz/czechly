@@ -16,6 +16,16 @@
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
 
+## Czechly 8.1.0 — Unified editorial experience
+
+- Combines the reviewed visual work from PR #22, the editorial audio access implementation from PR #18 and reader search from PR #21. Keeps original logo, both production domains, public exercises and multilingual interface.
+- Admin: grouped navigation, live search, overview and links to the existing lesson/game editors, publication and reader management, calendar, support and operations. No new privileged data access is added.
+- Reader: two-page layout, focus mode/fullscreen and text search (up to 40 matching pages); retains bookmarks/notes and grant checks.
+- Editorial audio: 30 volume-normalized tracks already uploaded to the RLS-protected table. Schema in `supabase/czechly-edu-80.sql`. New player checks admin or confirmed textbook/workbook editorial access, verifies the payload and removes the audio and transcript on sign-out or access loss. No additional commercial features.
+- **Staged audio migration:** historical public MP3s remain until a real authorized browser session and live QR page are verified. No private payloads are added to source. After verifying the player, remove only those 30 public audio paths from both deployment trees. Prior Git commits, previews, caches and already-created copies cannot be retroactively revoked.
+- Readings and audio are still editorial v0.4 material; linguistic review and improved speech recordings remain separate future work. The free platform has no enabled payments.
+- All changed public assets use v81 and are mirrored in both deployment directories; the service worker excludes private book/audio routes.
+
 ## Czechly 7.5.1 — reader compatibility fix
 
 - Use the official PDF.js 5.6.205 legacy build (including its matching worker and compatibility polyfills) to support browsers without new TypedArray and Map APIs. The renderer and worker have a fresh versioned URL. Distinct reader errors show whether authentication, permission, fetching or rendering failed. Existing private access policies are unchanged.
