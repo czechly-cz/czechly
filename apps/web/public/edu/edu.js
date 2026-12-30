@@ -190,6 +190,27 @@
           } finally { open.disabled = false; }
         });
         row.append(open);
+        const audioButton = el('button', 'secondary', 'Přehrát audio');
+        audioButton.type = 'button';
+        audioButton.addEventListener('click', async () => {
+          audioButton.disabled = true;
+          try {
+            const result = await api('edu/content-url', 'POST', { bookId: item.book_id, assetType: 'audio' });
+            let player = row.querySelector('audio');
+            if (!player) {
+              player = document.createElement('audio');
+              player.controls = true;
+              player.preload = 'none';
+              player.style.width = '100%';
+              row.append(player);
+            }
+            player.src = result.url;
+            await player.play();
+          } catch (error) {
+            say(error?.message || 'Audio se nepodařilo přehrát.', true);
+          } finally { audioButton.disabled = false; }
+        });
+        row.append(audioButton);
         libraryEl.append(row);
       }
       if (!orders.length) ordersEl.append(el('p', '', 'Zatím nemáš žádné objednávky.'));
