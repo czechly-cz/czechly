@@ -20,7 +20,7 @@ test('Complete localized information hub, public pages, actual legal drafts and 
   assert.match(run('status73()'),/actions\/workflows\/health.yml/);
   assert.match(run('legalPage("privacy")'),/legalContents73/);
   assert.match(run('legalPage("terms")'),/legalSummary73/);
-  assert.match(run('releases71Page()'),/7\.3\.0/);
+  assert.match(run('releases71Page()'),/7\.3\.1/);
  }
 });
 test('Managed public copy is isolated, bounded, and escaped; admin-only fields',()=>{
