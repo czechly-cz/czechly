@@ -297,6 +297,28 @@ values ('czechly-edu-private','czechly-edu-private',false,104857600,
 on conflict (id) do update set public=false,file_size_limit=excluded.file_size_limit,
   allowed_mime_types=excluded.allowed_mime_types;
 
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values ('czechly-edu-previews','czechly-edu-previews',true,26214400,
+  array['application/pdf','image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public=true,file_size_limit=excluded.file_size_limit,
+  allowed_mime_types=excluded.allowed_mime_types;
+
+create policy edu_preview_storage_staff_insert on storage.objects
+  for insert to authenticated with check (bucket_id='czechly-edu-previews'
+    and exists(select 1 from public.czechly_roles r
+      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+create policy edu_preview_storage_staff_update on storage.objects
+  for update to authenticated using (bucket_id='czechly-edu-previews'
+    and exists(select 1 from public.czechly_roles r
+      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')))
+  with check (bucket_id='czechly-edu-previews'
+    and exists(select 1 from public.czechly_roles r
+      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+create policy edu_preview_storage_staff_delete on storage.objects
+  for delete to authenticated using (bucket_id='czechly-edu-previews'
+    and exists(select 1 from public.czechly_roles r
+      where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+
 create policy edu_private_storage_staff_read on storage.objects
   for select to authenticated using (bucket_id='czechly-edu-private'
     and exists(select 1 from public.czechly_roles r
