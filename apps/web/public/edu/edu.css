@@ -22,3 +22,57 @@ html[data-theme=dark] .edu-landing-body{background:#121c2c}
 .edu-landing-top{min-height:78px;border-bottom:1px solid var(--edu-line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 0}
 .edu-landing-brand{display:flex;gap:11px;align-items:center;text-decoration:none;font-size:23px;font-weight:800;letter-spacing:-.04em}.edu-landing-brand img{border-radius:8px}.edu-landing-brand b{color:var(--edu-blue)}.edu-landing-brand small{display:block;font-size:10px;font-weight:550;letter-spacing:.075em}.edu-landing-top nav,.edu-account-actions{display:flex;gap:8px;flex-wrap:wrap}.edu-landing-top nav .edu-btn,.edu-landing-footer .edu-btn{background:transparent;border-color:transparent}.edu-account-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--edu-line);border-radius:13px;background:var(--edu-paper);padding:16px 18px;margin:20px 0}.edu-account-box small{display:block;max-width:540px}.edu-account-info{flex:1 0 100%;font-size:13px;color:var(--edu-muted);border-top:1px solid var(--edu-line);padding-top:10px}.edu-account-info a{text-decoration:underline;font-weight:650}.edu-landing-footer{margin:34px 0 0;padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-top:1px solid var(--edu-line);color:var(--edu-muted);font-size:12px}.edu-landing-footer>div{display:flex;gap:8px}.edu-standalone-link{display:flex;justify-content:flex-end;margin-bottom:12px}
 @media(max-width:600px){.edu-landing-top nav{order:3;flex:1 0 100%;justify-content:space-between}.edu-landing-top nav .edu-btn{padding:7px}.edu-account-box{align-items:flex-start}.edu-account-box .edu-account-actions{width:100%}.edu-account-box .edu-account-actions .edu-btn{flex:1}}
+
+/* Czechly EDU 8.1 — refined editorial visual system; scoped to EDU only. */
+.edu74{
+ --edu-ink:#142b4b;--edu-blue:#2059a1;--edu-line:#d8e2ef;
+ --edu-paper:#fff;--edu-muted:#586b84;--edu-tint:#edf3fa;
+}
+.edu-landing-body{background:radial-gradient(ellipse at 85% 0%,#e7eef9 0%,transparent 42%),#f4f6fa}
+.edu-landing-wrap{max-width:1280px}
+.edu-landing-top{min-height:84px;border-bottom-color:#dbe4ef}
+.edu-landing-brand{font-size:25px;letter-spacing:-.055em}
+.edu-landing-brand img{box-shadow:0 4px 13px #132d5218}
+.edu-landing-brand small{letter-spacing:.11em;text-transform:uppercase}
+.edu-hero{position:relative;min-height:330px;border-radius:24px;background:linear-gradient(120deg,#102440 0%,#173d70 62%,#22528b 100%);box-shadow:0 18px 42px #102d551f}
+.edu-hero:after{content:"";position:absolute;inset:auto -80px -180px auto;width:380px;height:380px;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+.edu-hero h1{max-width:12ch;font-size:clamp(36px,5.2vw,61px);letter-spacing:-.06em;text-wrap:balance}
+.edu-hero p{font-size:16px;line-height:1.7}
+.edu-kicker{letter-spacing:.16em}
+.edu-cover-stack{isolation:isolate}
+.edu-cover-stack img{border-radius:7px;box-shadow:0 22px 35px #0006;transition:transform .22s ease}
+.edu-cover-stack img:nth-child(2){transform:translateY(-5px) scale(1.13)}
+.edu-notice{border-radius:13px;padding:15px 17px}
+.edu-toolbar{margin-top:32px}
+.edu-grid{gap:19px}
+.edu-card{border-radius:17px;box-shadow:0 7px 22px #132d520d;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.edu-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #132d5218;border-color:#b9cce3}
+.edu-art{background:linear-gradient(145deg,#e7edf6,#f8fafd);min-height:218px}
+.edu-art img{filter:drop-shadow(8px 13px 10px #132d5240)}
+.edu-card-body{padding:20px}
+.edu-card h3{font-size:20px;letter-spacing:-.035em}
+.edu-tag{border-radius:6px;letter-spacing:.025em}
+.edu-btn{border-radius:10px;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.edu-btn:hover{transform:translateY(-1px)}
+.edu-btn.primary{background:linear-gradient(135deg,#2868b8,#174d91);box-shadow:0 4px 12px #174c9c25}
+.edu-panel,.edu-account-box{border-radius:16px;box-shadow:0 5px 20px #132d5209}
+.edu-landing-footer{margin-top:42px}
+[data-theme=dark] .edu-landing-body,html[data-theme=dark] .edu-landing-body{background:radial-gradient(ellipse at 85% 0%,#1b2b44 0%,transparent 45%),#121c2c}
+[data-theme=dark] .edu-art{background:linear-gradient(145deg,#24344b,#1a293d)}
+[data-theme=dark] .edu-card:hover{border-color:#526b8c}
+[data-theme=dark] .edu-hero{box-shadow:0 18px 42px #0004}
+@media(max-width:850px){
+ .edu-hero{min-height:0}
+ .edu-grid{gap:13px}
+}
+@media(max-width:575px){
+ .edu-hero{border-radius:19px;padding:22px}
+ .edu-hero h1{font-size:clamp(34px,9vw,45px)}
+ .edu-card{border-radius:14px}
+ .edu-card-body{padding:13px}
+ .edu-card h3{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .edu-card,.edu-cover-stack img,.edu-btn{transition:none}
+ .edu-card:hover,.edu-btn:hover{transform:none}
+}
