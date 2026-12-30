@@ -178,10 +178,14 @@
         open.type = 'button';
         open.addEventListener('click', async () => {
           open.disabled = true;
+          const popup = window.open('about:blank', '_blank');
+          if (popup) popup.opener = null;
           try {
             const result = await api('edu/content-url', 'POST', { bookId: item.book_id });
-            window.open(result.url, '_blank', 'noopener');
+            if (popup) popup.location.href = result.url;
+            else window.location.assign(result.url);
           } catch (error) {
+            if (popup) popup.close();
             say(error?.message || 'Knihu se nepodařilo otevřít.', true);
           } finally { open.disabled = false; }
         });
