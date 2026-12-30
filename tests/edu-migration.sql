@@ -119,7 +119,7 @@ begin
   end;
 end;
 $$;
-do $
+do $$
 declare v_rows integer;
 begin
   update public.czechly_edu_products set description='{"cs":"Student cannot edit"}'
@@ -127,17 +127,17 @@ begin
   get diagnostics v_rows = row_count;
   if v_rows <> 0 then raise exception 'student_catalog_write_was_allowed'; end if;
 end;
-$;
+$$;
 reset role;
 
 -- Staff predicates allow editors/admins without exposing the roles table to clients.
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000002',false);
 set role authenticated;
-do $
+do $$
 begin
   if not public.czechly_edu_is_admin() then raise exception 'admin_role_check_failed'; end if;
 end;
-$;
+$$;
 update public.czechly_edu_products set description='{"cs":"Admin edit passed"}'
   where id='20000000-0000-4000-8000-000000000001';
 reset role;
