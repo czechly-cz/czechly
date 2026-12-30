@@ -24,7 +24,7 @@ Vercel nyní publikuje `apps/web/public` (viz `vercel.json`). Proto veřejné ro
 
 ## Fáze
 - [x] Vytvořit samostatnou větev a první veřejnou stránku katalogu.
-- [x] Přidat volbu měny UAH/CZK/EUR/GBP s předvolbou podle jazyka a uložením volby v prohlížeči.\n- [ ] Navrhnout a zrevidovat SQL migraci (privátní bucket, katalog, granty, RLS).
+- [x] Přidat volbu měny UAH/CZK/EUR/GBP s předvolbou podle jazyka a uložením volby v prohlížeči.\n- [x] Připravit návrh SQL schématu pro katalog, víceměnové ceny, balíčky, objednávky, položky objednávek a přístupové granty v samostatné draft migraci. Migrace zatím nebyla aplikována.\n- [ ] Zrevidovat a otestovat SQL migraci a doplnit serverové transakční funkce pro tvorbu objednávek, potvrzení platby a přidělení přístupu.
 - [ ] Implementovat serverový endpoint pro ověření Supabase JWT a vydávání krátkodobých URL.
 - [ ] Implementovat čtečku (stránkování, vyhledávání, záložky, poznámky, zvýraznění, audio, režimy zobrazení).
 - [ ] Propojit studijní pokrok se stávajícím profilem a ověřit synchronizaci.
