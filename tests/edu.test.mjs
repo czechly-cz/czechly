@@ -45,6 +45,7 @@ test('EDU schema keeps private assets separate and restricts writes by role', ()
   assert.match(schema, /czechly_edu_create_bank_transfer_order/);
   assert.match(schema, /czechly_edu_create_card_order/);
   assert.match(schema, /czechly_edu_mark_card_paid/);
+  assert.match(schema, /czechly_edu_mark_card_refunded/);
   assert.match(schema, /on conflict \(user_id,book_id\) where revoked_at is null do nothing/);
 });
 
@@ -65,6 +66,8 @@ test('Stripe checkout is server-priced and webhook signature verified', () => {
   assert.match(webhookFunction, /stripe-signature/);
   assert.match(webhookFunction, /payment_status !== "paid"/);
   assert.match(webhookFunction, /czechly_edu_mark_card_paid/);
+  assert.match(webhookFunction, /charge.refunded/);
+  assert.match(webhookFunction, /czechly_edu_mark_card_refunded/);
 });
 
 test('online reader persists progress, bookmarks and notes without a download control', () => {
