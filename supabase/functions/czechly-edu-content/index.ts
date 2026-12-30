@@ -80,12 +80,13 @@ Deno.serve(async (req: Request) => {
     const objectPath = assetType === "audio" ? asset?.audio_path : asset?.full_content_path;
     if (!objectPath) return respond({ error: assetType === "audio" ? "audio_unavailable" : "book_content_unavailable" }, 404);
 
+    const expiresIn = assetType === "audio" ? 1800 : 600;
     const { data: signed, error: signedError } = await admin.storage
       .from("czechly-edu-private")
-      .createSignedUrl(objectPath, 120);
+      .createSignedUrl(objectPath, expiresIn);
     if (signedError || !signed?.signedUrl) throw signedError || new Error("Unable to sign content URL");
 
-    return respond({ url: signed.signedUrl, expiresIn: 120 });
+    return respond({ url: signed.signedUrl, expiresIn });
   } catch {
     // Do not leak database, storage, or service-role details to callers.
     return respond({ error: "content_delivery_unavailable" }, 503);
