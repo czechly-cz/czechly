@@ -72,11 +72,11 @@ test('Stripe checkout is server-priced and webhook signature verified', () => {
 
 test('online reader persists progress, bookmarks and notes without a download control', () => {
   assert.match(readerPage, /id="page-canvas"/);
-  assert.match(readerPage, /reader\\.js/);
-  assert.match(readerClient, /pdfjsLib\\.getDocument/);
-  assert.match(readerClient, /edu\\/progress/);
-  assert.match(readerClient, /edu\\/bookmarks/);
-  assert.match(readerClient, /edu\\/notes\\/save/);
+  assert.match(readerPage, /reader\.js/);
+  assert.match(readerClient, /pdfjsLib\.getDocument/);
+  assert.match(readerClient, /edu\/progress/);
+  assert.match(readerClient, /edu\/bookmarks/);
+  assert.match(readerClient, /edu\/notes\/save/);
   assert.doesNotMatch(readerPage, /download/i);
 });
 
