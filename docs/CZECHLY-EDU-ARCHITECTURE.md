@@ -28,7 +28,7 @@ Role produkčního Supabase jsou v `public.czechly_roles`; role pro správu obsa
 ## Nasazovací realita
 
 - `vercel.json` publikuje `apps/web/public`; statická stránka EDU je v `apps/web/public/edu/index.html`.
-- Aktuální Vercel Git konfigurace povoluje automatické nasazení pouze pro `main`; vývojové větve vyžadují zvláštní Preview konfiguraci.
+- `vercel.json` v této pracovní větvi povoluje Preview nasazení vývojových větví (`**: true`) a zachovává `main` jako produkční větev. Nastavení projektu Vercel může mít vlastní override; je nutné ověřit, že Preview deployments nejsou v dashboardu zakázané.
 - Statická katalogová stránka není sama o sobě backendem. Její volič měny aktuálně pouze ukládá preferenci do prohlížeče; neexistují skutečné ceny načítané z databáze, košík ani checkout.
 - Do `apps/web/public`, veřejného Git repozitáře ani statického buildu nikdy neukládat celé knihy nebo privátní audio.
 
