@@ -43,6 +43,10 @@
     notice.hidden = !message;
   };
 
+  const paymentResult = new URLSearchParams(location.search).get('payment');
+  if (paymentResult === 'success') say('Děkujeme. Platba se ověřuje; přístup se objeví v knihovně po potvrzení platebním serverem.');
+  else if (paymentResult === 'cancelled') say('Platba nebyla dokončena. Objednávku můžeš zkusit znovu.', true);
+
   let paymentPanel = document.getElementById('edu-payment-panel');
   if (!paymentPanel) {
     paymentPanel = el('section', 'edu-payment-panel');
@@ -98,6 +102,7 @@
         ? money(product.price.amount_minor, currency)
         : 'Cena není dostupná';
       bottom.append(el('strong', '', price));
+      const actions = el('div', 'edu-actions');
       const button = el('button', 'primary edu-buy', product.price ? 'Objednat převodem' : 'Není v prodeji');
       button.type = 'button';
       button.disabled = !product.price;
@@ -125,7 +130,25 @@
           button.disabled = !product.price;
         }
       });
-      bottom.append(button);
+      const cardButton = el('button', 'secondary edu-buy', 'Zaplatit kartou');
+      cardButton.type = 'button';
+      cardButton.disabled = !product.price;
+      cardButton.addEventListener('click', async () => {
+        cardButton.disabled = true;
+        say('');
+        try {
+          const user = await api('me');
+          if (!user?.id) throw new Error('Přihlas se ke svému účtu Czechly a potom nákup opakuj.');
+          const checkout = await api('edu/card-checkout', 'POST', { productId: product.id, currency });
+          if (!checkout?.checkoutUrl) throw new Error('Platební brána nevrátila odkaz.');
+          window.location.assign(checkout.checkoutUrl);
+        } catch (error) {
+          say(error?.message || 'Platbu kartou se nepodařilo připravit.', true);
+          cardButton.disabled = !product.price;
+        }
+      });
+      actions.append(button, cardButton);
+      bottom.append(actions);
       card.append(bottom);
       booksEl.append(card);
     }
