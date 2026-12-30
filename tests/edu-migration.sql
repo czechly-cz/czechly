@@ -48,7 +48,9 @@ values
  ('20000000-0000-4000-8000-000000000002','book','test-book-2',
   '{"cs":"Druhá kniha"}','{}','published'),
  ('20000000-0000-4000-8000-000000000003','bundle','test-bundle',
-  '{"cs":"Testovací balíček"}','{}','published');
+  '{"cs":"Testovací balíček"}','{}','published'),
+ ('20000000-0000-4000-8000-000000000004','book','test-card-book',
+  '{"cs":"Kniha pro kartu"}','{}','published');
 
 insert into public.czechly_edu_product_prices(product_id,currency,amount_minor)
 values
@@ -56,7 +58,8 @@ values
  ('20000000-0000-4000-8000-000000000001','EUR',590),
  ('20000000-0000-4000-8000-000000000001','GBP',490),
  ('20000000-0000-4000-8000-000000000001','UAH',25000),
- ('20000000-0000-4000-8000-000000000003','CZK',19900);
+ ('20000000-0000-4000-8000-000000000003','CZK',19900),
+ ('20000000-0000-4000-8000-000000000004','UAH',25000);
 insert into public.czechly_edu_payment_settings(currency,account_holder,iban,enabled)
 values ('CZK','Test account','CZ0000000000000000000000',true);
 insert into public.czechly_edu_bundle_items(bundle_id,book_id)
@@ -88,7 +91,7 @@ begin
     where id=v_order and total_minor=19900 and status='pending_payment') then
     raise exception 'bank_order_creation_failed';
   end if;
-  select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000002',false);
+  perform set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000002',false);
   perform public.czechly_edu_admin_confirm_bank_transfer(v_order);
   if (select count(*) from public.czechly_edu_access_grants
       where order_id=v_order and revoked_at is null) <> 2 then
@@ -103,7 +106,7 @@ declare v_order uuid;
 begin
   v_order := public.czechly_edu_create_card_order(
     '10000000-0000-4000-8000-000000000001',
-    '20000000-0000-4000-8000-000000000001','UAH','student@example.test');
+    '20000000-0000-4000-8000-000000000004','UAH','student@example.test');
   update public.czechly_edu_orders set provider_reference='cs_test_edu_1' where id=v_order;
   perform public.czechly_edu_mark_card_paid(v_order,'cs_test_edu_1');
   perform public.czechly_edu_mark_card_paid(v_order,'cs_test_edu_1');
