@@ -29,6 +29,8 @@ test('EDU public page has four languages and loads shared Czechly Auth client', 
   assert.match(page, /src="\/edu\/edu\.js\?v=1"/);
   assert.match(eduClient, /CzechlyCloud\.api/);
   assert.match(eduClient, /czechly_edu_language/);
+  assert.match(eduClient, /sample_path/);
+  assert.match(client, /eduUploadPreview/);
 });
 
 test('admin page is excluded from search and uses staff-role checks', () => {
@@ -39,6 +41,8 @@ test('admin page is excluded from search and uses staff-role checks', () => {
 
 test('EDU schema keeps private assets separate and restricts writes by role', () => {
   assert.match(schema, /czechly_edu_private_assets/);
+  assert.match(schema, /czechly-edu-previews/);
+  assert.match(schema, /public=true/);
   assert.match(schema, /public=false/);
   assert.match(schema, /r\.role in \('admin','editor'\)/);
   assert.match(schema, /r\.role='admin'/);
