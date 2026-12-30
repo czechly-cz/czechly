@@ -514,6 +514,56 @@ $;
 revoke all on function public.czechly_edu_mark_card_paid(uuid,text) from public,anon,authenticated;
 grant execute on function public.czechly_edu_mark_card_paid(uuid,text) to service_role;
 
+-- Full card refunds revoke only the access that is not backed by another paid order.
+create or replace function public.czechly_edu_mark_card_refunded(
+  p_order_id uuid,p_session_id text,p_refund_id text
+) returns void
+language plpgsql security definer
+set search_path=public,pg_temp
+as $
+declare
+  v_order public.czechly_edu_orders%rowtype;
+  v_grant public.czechly_edu_access_grants%rowtype;
+begin
+  select * into v_order from public.czechly_edu_orders
+    where id=p_order_id for update;
+  if not found then raise exception 'order_not_found' using errcode='P0002'; end if;
+  if v_order.payment_method<>'card' or v_order.payment_provider<>'stripe'
+     or v_order.provider_reference is distinct from p_session_id then
+    raise exception 'payment_session_mismatch' using errcode='22023';
+  end if;
+  if v_order.status='refunded' then return; end if;
+  if v_order.status<>'paid' then raise exception 'order_not_refundable' using errcode='22023'; end if;
+  update public.czechly_edu_orders set status='refunded' where id=v_order.id;
+
+  for v_grant in select * from public.czechly_edu_access_grants
+    where order_id=v_order.id and revoked_at is null and source in ('purchase','bundle')
+    for update
+  loop
+    if not exists(
+      select 1 from public.czechly_edu_orders o
+      join public.czechly_edu_order_items oi on oi.order_id=o.id
+      where o.user_id=v_order.user_id and o.id<>v_order.id and o.status='paid'
+        and (
+          (oi.product_kind='book' and oi.product_id=v_grant.book_id)
+          or (oi.product_kind='bundle' and exists(
+            select 1 from public.czechly_edu_bundle_items bi
+            where bi.bundle_id=oi.product_id and bi.book_id=v_grant.book_id))
+        )
+    ) then
+      update public.czechly_edu_access_grants set revoked_at=now()
+        where id=v_grant.id and revoked_at is null;
+    end if;
+  end loop;
+
+  insert into public.czechly_edu_audit_events(actor_id,event_type,target_type,target_id,details)
+  values(null,'stripe_card_refunded','order',v_order.id::text,
+    jsonb_build_object('order_number',v_order.order_number,'stripe_session_id',p_session_id,'refund_id',p_refund_id));
+end;
+$;
+revoke all on function public.czechly_edu_mark_card_refunded(uuid,text,text) from public,anon,authenticated;
+grant execute on function public.czechly_edu_mark_card_refunded(uuid,text,text) to service_role;
+
 create or replace function public.czechly_edu_admin_grant_book(p_user_id uuid,p_book_id uuid)
 returns uuid
 language plpgsql security definer
