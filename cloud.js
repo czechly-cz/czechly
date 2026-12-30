@@ -7,7 +7,8 @@ globalThis.CzechlyCloud=(()=>{
   'https://czechly-cz.github.io':'https://czechly-cz.github.io/czechly/',
   'https://czechly-sigma.vercel.app':'https://czechly-sigma.vercel.app/'
  });
- const redirect=Object.hasOwn(trustedRedirects,location.origin)?trustedRedirects[location.origin]:null;
+ const previewOrigin=location.protocol==='https:'&&location.hostname.startsWith('czechly-')&&location.hostname.endsWith('.vercel.app')?location.origin+'/':null;
+ const redirect=Object.hasOwn(trustedRedirects,location.origin)?trustedRedirects[location.origin]:previewOrigin;
  const trustedOrigin=redirect!==null;
  if(!trustedOrigin)return Object.freeze({trustedOrigin:false});
  const enc=encodeURIComponent;
