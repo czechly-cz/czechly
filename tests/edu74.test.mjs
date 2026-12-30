@@ -42,3 +42,13 @@ test('Database, cache and public hosting copies are isolated',()=>{
  assert.ok(!fs.readdirSync('edu').some(x=>x.endsWith('.pdf')));
  const ctx=vm.createContext({});vm.runInContext(fs.readFileSync('edu/library.js','utf8'),ctx);for(const l of ['cs','ru','uk','en'])for(let i=0;i<59;i++)assert.equal(typeof ctx.CzechlyEDU.t(l,i),'string');
 });
+
+
+test('EDU administration offers live reader search by username or account ID',()=>{
+ const source=fs.readFileSync('edu/library.js','utf8');
+ assert.match(source,/data-edu-user-search/);
+ assert.match(source,/data-edu-user-row/);
+ assert.match(source,/data-edu-user-empty/);
+ assert.match(source,/readerQuery=ev\.target\.value/);
+ assert.match(source,/row\.dataset\.search\.includes\(readerQuery\)/);
+});
