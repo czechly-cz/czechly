@@ -16,6 +16,13 @@
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
 
+
+## Czechly 8.2.0 — Czechly & Czechly EDU identity / website guide
+- `brand/czechly.webp` and `brand/czechly-edu.webp`: two distinct brand symbols; PNG wordmarks and the archived original are in `brand/`.
+- Refreshed desktop/mobile workspace, course pages, EDU catalogue, reader and English course. The public PWA cache was versioned; existing study data and book grants are unchanged.
+- The website guide answers eight categories of Czechly questions in CS/RU/UK/EN and links to relevant pages, can search currently published lessons, and can request a fixed topic response from the existing Vercel endpoint. No raw question, account data, external LLM, or payment integration is used. It is not a generative model.
+- Book access control, private audio and the existing public audio migration state are unchanged. No commercial services were activated.
+
 ## Czechly 8.1.0 — Unified editorial experience
 
 - Combines the reviewed visual work from PR #22, the editorial audio access implementation from PR #18 and reader search from PR #21. Keeps original logo, both production domains, public exercises and multilingual interface.
