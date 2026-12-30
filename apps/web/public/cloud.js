@@ -258,6 +258,59 @@ globalThis.CzechlyCloud=(()=>{
    const products=await request('/rest/v1/czechly_edu_products?select=id,slug,title,description,cover_path,level&id=in.('+ids.map(enc).join(',')+')','GET');
    return grants.map(g=>({...g,book:products.find(p=>p.id===g.book_id)||null})).filter(g=>g.book);
   }
+  if(path==='edu/progress'&&method==='GET'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const bookId=String(data?.bookId||'');if(!/^[a-f0-9-]{36}$/i.test(bookId))throw Error('Invalid book');
+   const rows=await request('/rest/v1/czechly_edu_reading_progress?select=last_page,updated_at&user_id=eq.'+enc(u.id)+'&book_id=eq.'+enc(bookId),'GET');
+   return rows[0]||null;
+  }
+  if(path==='edu/progress'&&method==='POST'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const bookId=String(data?.bookId||''),page=Number(data?.page);
+   if(!/^[a-f0-9-]{36}$/i.test(bookId)||!Number.isInteger(page)||page<1)throw Error('Invalid reading position');
+   return request('/rest/v1/czechly_edu_reading_progress?on_conflict=user_id,book_id','POST',
+    {user_id:u.id,book_id:bookId,last_page:page,updated_at:new Date().toISOString()},
+    {Prefer:'resolution=merge-duplicates,return=representation'});
+  }
+  if(path==='edu/bookmarks'&&method==='GET'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const bookId=String(data?.bookId||'');if(!/^[a-f0-9-]{36}$/i.test(bookId))throw Error('Invalid book');
+   return request('/rest/v1/czechly_edu_bookmarks?select=id,page_number,label,created_at&user_id=eq.'+enc(u.id)+'&book_id=eq.'+enc(bookId)+'&order=page_number.asc','GET');
+  }
+  if(path==='edu/bookmarks'&&method==='POST'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const bookId=String(data?.bookId||''),page=Number(data?.page),label=String(data?.label||'').slice(0,160);
+   if(!/^[a-f0-9-]{36}$/i.test(bookId)||!Number.isInteger(page)||page<1)throw Error('Invalid bookmark');
+   return request('/rest/v1/czechly_edu_bookmarks?on_conflict=user_id,book_id,page_number','POST',
+    {user_id:u.id,book_id:bookId,page_number:page,label},{Prefer:'resolution=ignore-duplicates,return=representation'});
+  }
+  if(path==='edu/bookmarks/delete'&&method==='POST'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const id=String(data?.id||'');if(!/^[a-f0-9-]{36}$/i.test(id))throw Error('Invalid bookmark');
+   return request('/rest/v1/czechly_edu_bookmarks?id=eq.'+enc(id)+'&user_id=eq.'+enc(u.id),'DELETE');
+  }
+  if(path==='edu/notes'&&method==='GET'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const bookId=String(data?.bookId||'');if(!/^[a-f0-9-]{36}$/i.test(bookId))throw Error('Invalid book');
+   return request('/rest/v1/czechly_edu_notes?select=id,page_number,note,created_at,updated_at&user_id=eq.'+enc(u.id)+'&book_id=eq.'+enc(bookId)+'&order=page_number.asc','GET');
+  }
+  if(path==='edu/notes/save'&&method==='POST'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const bookId=String(data?.bookId||''),id=String(data?.id||''),page=Number(data?.page),note=String(data?.note||'').trim();
+   if(!/^[a-f0-9-]{36}$/i.test(bookId)||!Number.isInteger(page)||page<1||!note||note.length>10000)throw Error('Invalid note');
+   if(id){
+    if(!/^[a-f0-9-]{36}$/i.test(id))throw Error('Invalid note ID');
+    return request('/rest/v1/czechly_edu_notes?id=eq.'+enc(id)+'&user_id=eq.'+enc(u.id),'PATCH',
+     {page_number:page,note,updated_at:new Date().toISOString()},{Prefer:'return=representation'});
+   }
+   return request('/rest/v1/czechly_edu_notes','POST',
+    {user_id:u.id,book_id:bookId,page_number:page,note},{Prefer:'return=representation'});
+  }
+  if(path==='edu/notes/delete'&&method==='POST'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const id=String(data?.id||'');if(!/^[a-f0-9-]{36}$/i.test(id))throw Error('Invalid note ID');
+   return request('/rest/v1/czechly_edu_notes?id=eq.'+enc(id)+'&user_id=eq.'+enc(u.id),'DELETE');
+  }
   if(path==='edu/content-url'&&method==='POST'){
    const u=await user();if(!u)throw Error('Sign in required');
    const bookId=String(data?.bookId||''),assetType=data?.assetType||'book';
