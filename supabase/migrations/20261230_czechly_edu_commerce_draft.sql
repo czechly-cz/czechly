@@ -61,7 +61,7 @@ create or replace function public.czechly_edu_validate_bundle_item()
 returns trigger
 language plpgsql
 set search_path=public,pg_temp
-as $
+as $$
 declare v_bundle_kind text; v_book_kind text;
 begin
   select kind into v_bundle_kind from public.czechly_edu_products where id=new.bundle_id;
@@ -71,7 +71,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 drop trigger if exists czechly_edu_bundle_item_kind_check on public.czechly_edu_bundle_items;
 create trigger czechly_edu_bundle_item_kind_check
   before insert or update on public.czechly_edu_bundle_items
@@ -448,7 +448,7 @@ create or replace function public.czechly_edu_create_card_order(
 ) returns uuid
 language plpgsql security definer
 set search_path=public,pg_temp
-as $
+as $$
 declare
   v_product public.czechly_edu_products%rowtype;
   v_amount bigint;
@@ -485,7 +485,7 @@ begin
     1,v_amount,v_amount,p_currency);
   return v_order_id;
 end;
-$;
+$$;
 revoke all on function public.czechly_edu_create_card_order(uuid,uuid,text,text) from public,anon,authenticated;
 grant execute on function public.czechly_edu_create_card_order(uuid,uuid,text,text) to service_role;
 
@@ -495,7 +495,7 @@ create or replace function public.czechly_edu_mark_card_paid(p_order_id uuid,p_s
 returns void
 language plpgsql security definer
 set search_path=public,pg_temp
-as $
+as $$
 declare
   v_order public.czechly_edu_orders%rowtype;
   v_item public.czechly_edu_order_items%rowtype;
@@ -532,7 +532,7 @@ begin
   values(null,'stripe_payment_confirmed','order',v_order.id::text,
     jsonb_build_object('order_number',v_order.order_number,'stripe_session_id',p_session_id));
 end;
-$;
+$$;
 revoke all on function public.czechly_edu_mark_card_paid(uuid,text) from public,anon,authenticated;
 grant execute on function public.czechly_edu_mark_card_paid(uuid,text) to service_role;
 
@@ -542,7 +542,7 @@ create or replace function public.czechly_edu_mark_card_refunded(
 ) returns void
 language plpgsql security definer
 set search_path=public,pg_temp
-as $
+as $$
 declare
   v_order public.czechly_edu_orders%rowtype;
   v_grant public.czechly_edu_access_grants%rowtype;
@@ -582,7 +582,7 @@ begin
   values(null,'stripe_card_refunded','order',v_order.id::text,
     jsonb_build_object('order_number',v_order.order_number,'stripe_session_id',p_session_id,'refund_id',p_refund_id));
 end;
-$;
+$$;
 revoke all on function public.czechly_edu_mark_card_refunded(uuid,text,text) from public,anon,authenticated;
 grant execute on function public.czechly_edu_mark_card_refunded(uuid,text,text) to service_role;
 
