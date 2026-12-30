@@ -37,6 +37,7 @@ with sync_playwright() as p:
  globalThis.CzechlyCloud={api:async p=>p==='edu/books'?[{id:'textbook',title:'Učebnice',description:'Test',version:'0.4',pages:278,visible:true}]:p==='edu/admin/users'?[{user_id:'11111111-1111-4111-8111-111111111111',username:'Anna'},{user_id:'22222222-2222-4222-8222-222222222222',username:'Boris'}]:[]};
  CzechlyEDU.admin(fixture,{lang:'cs',me:{role:'admin',id:'test-admin'}});
  }""")
+ page.locator('#adminFixture [data-edu-admin-tab=readers]').first.click()
  page.locator('#adminFixture [data-edu-user-row]').first.wait_for()
  page.locator('#adminFixture [data-edu-user-search]').fill('anna')
  assert page.locator('#adminFixture [data-edu-user-row]:visible').count()==1
