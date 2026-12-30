@@ -138,8 +138,17 @@ begin
       where order_id=v_order and revoked_at is null) <> 1 then
     raise exception 'card_grant_failed_or_duplicated';
   end if;
+  perform public.czechly_edu_mark_card_refunded(v_order,'cs_test_edu_1','re_test_edu_1');
+  perform public.czechly_edu_mark_card_refunded(v_order,'cs_test_edu_1','re_test_edu_1');
+  if not exists(select 1 from public.czechly_edu_orders where id=v_order and status='refunded') then
+    raise exception 'card_refund_status_failed';
+  end if;
+  if exists(select 1 from public.czechly_edu_access_grants
+    where order_id=v_order and revoked_at is null) then
+    raise exception 'card_refund_did_not_revoke_grant';
+  end if;
 end;
-$$;
+$;
 
 -- Manual grant and revocation are audited and idempotent.
 do $$
