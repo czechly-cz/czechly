@@ -38,6 +38,18 @@ create table if not exists public.czechly_edu_product_prices (
   primary key (product_id,currency)
 );
 
+-- Public bank-transfer instructions are configured by the owner, never hard-coded.
+create table if not exists public.czechly_edu_payment_settings (
+  currency char(3) primary key check (currency in ('UAH','CZK','EUR','GBP')),
+  account_holder text not null,
+  iban text not null,
+  bic text,
+  bank_name text,
+  instructions jsonb not null default '{}'::jsonb,
+  enabled boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+
 create table if not exists public.czechly_edu_bundle_items (
   bundle_id uuid not null references public.czechly_edu_products(id) on delete cascade,
   book_id uuid not null references public.czechly_edu_products(id) on delete restrict,
@@ -110,22 +122,23 @@ alter table public.czechly_edu_products enable row level security;
 alter table public.czechly_edu_private_assets enable row level security;
 alter table public.czechly_edu_product_prices enable row level security;
 alter table public.czechly_edu_bundle_items enable row level security;
+alter table public.czechly_edu_payment_settings enable row level security;
 alter table public.czechly_edu_orders enable row level security;
 alter table public.czechly_edu_order_items enable row level security;
 alter table public.czechly_edu_access_grants enable row level security;
 alter table public.czechly_edu_audit_events enable row level security;
 
 revoke all on public.czechly_edu_products,public.czechly_edu_private_assets,
-  public.czechly_edu_product_prices,public.czechly_edu_bundle_items,
+  public.czechly_edu_product_prices,public.czechly_edu_payment_settings,public.czechly_edu_bundle_items,
   public.czechly_edu_orders,public.czechly_edu_order_items,
   public.czechly_edu_access_grants,public.czechly_edu_audit_events
   from anon,authenticated;
 
 grant select,insert,update,delete on public.czechly_edu_products,
   public.czechly_edu_private_assets,public.czechly_edu_product_prices,
-  public.czechly_edu_bundle_items to authenticated;
+  public.czechly_edu_bundle_items,public.czechly_edu_payment_settings to authenticated;
 grant select on public.czechly_edu_products,public.czechly_edu_product_prices,
-  public.czechly_edu_bundle_items to anon;
+  public.czechly_edu_bundle_items,public.czechly_edu_payment_settings to anon;
 grant select on public.czechly_edu_orders,public.czechly_edu_order_items,
   public.czechly_edu_access_grants to authenticated;
 grant select on public.czechly_edu_audit_events to authenticated;
@@ -158,6 +171,15 @@ create policy edu_prices_staff_manage on public.czechly_edu_product_prices
     where r.user_id=(select auth.uid()) and r.role in ('admin','editor')))
   with check (exists(select 1 from public.czechly_roles r
     where r.user_id=(select auth.uid()) and r.role in ('admin','editor')));
+
+create policy edu_payment_settings_public_read on public.czechly_edu_payment_settings
+  for select to anon,authenticated using (enabled);
+create policy edu_payment_settings_staff_manage on public.czechly_edu_payment_settings
+  for all to authenticated
+  using (exists(select 1 from public.czechly_roles r
+    where r.user_id=(select auth.uid()) and r.role='admin'))
+  with check (exists(select 1 from public.czechly_roles r
+    where r.user_id=(select auth.uid()) and r.role='admin'));
 
 create policy edu_bundle_items_public_catalog on public.czechly_edu_bundle_items
   for select to anon,authenticated using (
@@ -242,9 +264,19 @@ begin
   select * into v_product from public.czechly_edu_products
     where id=p_product_id and status='published' for share;
   if not found then raise exception 'product_unavailable' using errcode='P0002'; end if;
+  if not exists(select 1 from public.czechly_edu_payment_settings
+    where currency=p_currency and enabled=true) then
+    raise exception 'bank_transfer_not_configured_for_currency' using errcode='P0002';
+  end if;
   select amount_minor into v_amount from public.czechly_edu_product_prices
     where product_id=p_product_id and currency=p_currency;
   if not found then raise exception 'price_unavailable' using errcode='P0002'; end if;
+  if v_product.kind='bundle' and not exists(
+    select 1 from public.czechly_edu_bundle_items bi
+    join public.czechly_edu_products book on book.id=bi.book_id
+    where bi.bundle_id=v_product.id and book.kind='book') then
+    raise exception 'bundle_has_no_books' using errcode='22023';
+  end if;
   insert into public.czechly_edu_orders
     (user_id,currency,subtotal_minor,total_minor,status,payment_method,customer_email)
   values (v_user_id,p_currency,v_amount,v_amount,'pending_payment','bank_transfer',v_email)
