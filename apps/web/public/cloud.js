@@ -88,6 +88,29 @@ globalThis.CzechlyCloud=(()=>{
     if(method==='POST')return request(endpoint+'grants','POST',{book_id:id,user_id:data.user_id},{Prefer:'resolution=ignore-duplicates,return=minimal'});
     if(method==='DELETE')return request(endpoint+'grants?book_id=eq.'+enc(id)+'&user_id=eq.'+enc(data.user_id),'DELETE');
    }
+   if(path==='edu/audio'&&method==='GET'){
+    const track=Number(data?.track);
+    if(!Number.isInteger(track)||track<1||track>30)throw Error('Invalid audio track');
+    if(u.role!=='admin'){
+     if(!u.ageConfirmed)throw Error('Age confirmation required');
+     const grants=await rows('edu_grants','select=book_id&user_id=eq.'+enc(u.id)+'&book_id=in.(textbook,workbook)');
+     if(!grants.some(g=>g.book_id==='textbook'||g.book_id==='workbook'))throw Error('Editorial access required');
+    }
+    const token=session?.access_token;
+    const records=await request(endpoint+'audio?select=track,audio_b64,byte_count,sha256&track=eq.'+track);
+    if(session?.access_token!==token)throw Error('Session changed');
+    const row=Array.isArray(records)?records[0]:null;
+    if(!row||row.track!==track||typeof row.audio_b64!=='string'||row.audio_b64.length>500000||
+       !Number.isInteger(row.byte_count)||row.byte_count<1||row.byte_count>400000||
+       !/^[a-f0-9]{64}$/.test(row.sha256||''))throw Error('Audio unavailable');
+    const raw=atob(row.audio_b64);
+    if(raw.length!==row.byte_count)throw Error('Audio size check failed');
+    const bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+    if(digest!==row.sha256||session?.access_token!==token)throw Error('Audio integrity check failed');
+    return {track,bytes};
+   }
    if(!bookOK)throw Error('Invalid book');
    const getBook=async()=>{const b=(await rows('edu_books','select=*&id=eq.'+enc(id)))[0];if(!b)throw Error('Book unavailable');return b};
    if(path==='edu/admin/edit'&&method==='PATCH'){
