@@ -5,7 +5,8 @@ globalThis.CzechlyCloud=(()=>{
  let registration=false, google=false, sms=false;
  const trustedRedirects=Object.freeze({
   'https://czechly-cz.github.io':'https://czechly-cz.github.io/czechly/',
-  'https://czechly-sigma.vercel.app':'https://czechly-sigma.vercel.app/'
+  'https://czechly-sigma.vercel.app':'https://czechly-sigma.vercel.app/',
+  'https://czechly-edu.vercel.app':'https://czechly-edu.vercel.app/'
  });
  const redirect=Object.hasOwn(trustedRedirects,location.origin)?trustedRedirects[location.origin]:null;
  const trustedOrigin=redirect!==null;
@@ -24,7 +25,7 @@ globalThis.CzechlyCloud=(()=>{
   const ctl=typeof AbortController==='function'?new AbortController():null;
   const timer=ctl?setTimeout(()=>ctl.abort(),12000):null;
   try{
-   const r=await fetch(url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),...(ctl?{signal:ctl.signal}:{})});
+   const r=await fetch(url+path,{method,headers,cache:'no-store',body:body===undefined?undefined:JSON.stringify(body),...(ctl?{signal:ctl.signal}:{})});
    if(!r.ok){let e=await r.json().catch(()=>({}));const error=Error(e.msg||e.message||e.error_description||('HTTP '+r.status));error.status=r.status;throw error}
    if(r.status===204)return null;const payload=await r.text();return payload.trim()?JSON.parse(payload):null;
   }finally{if(timer!==null)clearTimeout(timer)}
@@ -42,7 +43,8 @@ globalThis.CzechlyCloud=(()=>{
  async function authSettings(){
   try{const a=await request('/auth/v1/settings','GET',undefined,{},false);
   registration=a.disable_signup===false&&a.external?.email===true;
-  google=a.external?.google===true;
+  google=a.external?.google===true&&location.origin!=='https://czechly-edu.vercel.app';
+  if(location.origin==='https://czechly-edu.vercel.app')registration=false; // use original verified callback domain for registration/recovery/Google
   // SMS deliberately disabled until provider and budget approved separately.
   sms=false;
   }catch{}
@@ -112,7 +114,7 @@ globalThis.CzechlyCloud=(()=>{
     if(!(file instanceof File)||file.size<5||file.size>5242880||!/^\d+\.\d+(\.\d+)?$/.test(version)||version.length>16||!Number.isInteger(pages)||pages<1||pages>1000)throw Error('Invalid PDF or edition');
     if(String.fromCharCode(...new Uint8Array(await file.slice(0,5).arrayBuffer()))!=='%PDF-')throw Error('Invalid PDF');
     const old=await getBook();
-    if(old.file_path&&old.version===version)throw Error('Use a new edition number for replacement');
+    if((old.file_path||old.database_asset)&&old.version===version)throw Error('Use a new edition number for replacement');
     const objectPath=id+'/'+crypto.randomUUID()+'.pdf';
     await storagePDF(objectPath,'POST',file);
     const changed=await request(endpoint+'books'+byBook,'PATCH',{file_path:objectPath,version,pages,updated_at:new Date().toISOString()},{Prefer:'return=representation'});
@@ -120,9 +122,25 @@ globalThis.CzechlyCloud=(()=>{
    }
    if(path==='edu/open'&&method==='POST'){
     const b=await getBook();
-    if(!b.file_path||(!b.visible&&u.role!=='admin')||(!u.ageConfirmed&&u.role!=='admin'))throw Error('Book unavailable');
+    if((!b.file_path&&!b.database_asset)||(!b.visible&&u.role!=='admin')||(!u.ageConfirmed&&u.role!=='admin'))throw Error('Book unavailable');
     if(u.role!=='admin'&&!(await rows('edu_grants','select=book_id&book_id=eq.'+enc(id)+'&user_id=eq.'+enc(u.id))).length)throw Error('Editorial access required');
-    return {book:b,bytes:await storagePDF(b.file_path),userId:u.id};
+    if(b.file_path)return {book:b,bytes:await storagePDF(b.file_path),userId:u.id};
+    if(!uuid.test(b.database_asset)||!Number.isInteger(b.database_bytes)||b.database_bytes<5||b.database_bytes>5242880||!/^[a-f0-9]{64}$/.test(b.database_sha256||''))throw Error('Invalid edition metadata');
+    const token=session?.access_token,bytes=new Uint8Array(b.database_bytes),partSize=45000,total=Math.ceil(bytes.length/partSize);
+    // Each batch is independently protected by RLS; no unauthenticated URL.
+    for(let start=0;start<total;start+=5){
+     const rowsBatch=await request(endpoint+'pdf_chunks?select=part,payload&asset_id=eq.'+enc(b.database_asset)+'&book_id=eq.'+enc(id)+'&version=eq.'+enc(b.version)+'&part=gte.'+start+'&part=lt.'+Math.min(start+5,total)+'&order=part','GET');
+     if(!Array.isArray(rowsBatch)||rowsBatch.length!==Math.min(5,total-start)||session?.access_token!==token)throw Error('Edition unavailable or session changed');
+     for(let i=0;i<rowsBatch.length;i++){
+      const row=rowsBatch[i],part=start+i,expected=Math.min(partSize,bytes.length-part*partSize);
+      if(row.part!==part||typeof row.payload!=='string'||row.payload.length!==Math.ceil(expected/3)*4)throw Error('Invalid PDF segment');
+      const chunk=Uint8Array.from(atob(row.payload),c=>c.charCodeAt(0));
+      if(chunk.length!==expected)throw Error('Invalid PDF segment size');bytes.set(chunk,part*partSize);
+     }
+    }
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+    if(digest!==b.database_sha256||String.fromCharCode(...bytes.slice(0,5))!=='%PDF-'||session?.access_token!==token)throw Error('PDF integrity check failed');
+    return {book:b,bytes,userId:u.id};
    }
    if(path==='edu/reading'){
     const version=data?.version;
@@ -198,7 +216,7 @@ globalThis.CzechlyCloud=(()=>{
   if(path==='auth/google'){if(!data.age15)throw Error('15+');return startGoogle()}
   if(path==='auth/sms'){if(!sms||!data.age15)throw Error('SMS provider not enabled');if(!/^\+[1-9]\d{7,14}$/.test(data.phone))throw Error('International phone number required');return request('/auth/v1/otp','POST',{phone:data.phone,create_user:registration},{},false)}
   if(path==='auth/verify-sms'){if(!sms)throw Error('SMS provider not enabled');let result=await request('/auth/v1/verify','POST',{phone:data.phone,token:data.code,type:'sms'},{},false);setSession(result);return user()}
-  if(path==='auth/recover'){await request('/auth/v1/recover?redirect_to='+enc(redirect),'POST',{email:data.email},{},false);return {}}
+  if(path==='auth/recover'){if(location.origin==='https://czechly-edu.vercel.app')throw Error('Use the main Czechly website for recovery');await request('/auth/v1/recover?redirect_to='+enc(redirect),'POST',{email:data.email},{},false);return {}}
   if(path==='auth/login'&&!String(data.email).includes('@')){const result=await request('/functions/v1/czechly-username-login','POST',{username:data.email,password:data.password},{},false);setSession(result);return user()}
   if(path==='auth/login'){let s=await request('/auth/v1/token?grant_type=password','POST',{email:data.email,password:data.password},{},false);setSession(s);return user()}
   if(path==='auth/register'){if(!registration)throw Error('Registration not yet open');if(!data.age15)throw Error('15+');if(data.password.length<8)throw Error('Password must have at least 8 characters');let s=await request('/auth/v1/signup?redirect_to='+enc(redirect),'POST',{email:data.email,password:data.password,data:{age15:true}},{},false);if(s.access_token){persist(null);throw Error('Email verification must be enabled in Supabase')}return {pending:true}}

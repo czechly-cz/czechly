@@ -16,6 +16,15 @@
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
 
+## Czechly 7.5.0 — separate Czechly EDU publisher site
+
+- Existing study room: https://czechly-sigma.vercel.app/#books
+- Standalone publisher: https://czechly-sigma.vercel.app/edu/ and https://czechly-edu.vercel.app/ (redirects to /edu/ on that domain only).
+- Three v0.4 full books are loaded as bounded verified base64 chunks into the RLS-protected `czechly_edu_pdf_chunks` table. This is separate from the Storage metadata system. `supabase/czechly-edu-75.sql` defines the tables and policies but contains no book bytes. All three SHA-256 hashes were checked against the source PDFs before linking them to the catalogue.
+- Original administrator and individually granted test readers may open linked books. Future uploads via the admin UI still use the private Storage bucket. Never include full PDFs or database seed payloads in the public repo. Private APIs use no-store requests and no service key in the browser.
+- The standalone page on the main domain shares existing login sessions. The new domain uses the same database with its own browser session; email/password login works on that domain. Google, new registrations and recovery remain on the existing verified auth callback origin until the additional redirect is configured in Supabase. Link to the main site is provided.
+- Existing student zone, public materials and original audio URLs are preserved. No payment or tracking service was added.
+
 ## Czechly 7.4.0 — Czechly EDU editorial library
 
 - Catalogue integrated at [Studovna → Czechly EDU](https://czechly-sigma.vercel.app/#books), with a shared CZ/RU/UA/EN UI. The current books contain Czech and Russian, not four separate translations.
