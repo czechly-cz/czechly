@@ -51,4 +51,7 @@ test('EDU administration offers live reader search by username or account ID',()
  assert.match(source,/data-edu-user-empty/);
  assert.match(source,/readerQuery=ev\.target\.value/);
  assert.match(source,/row\.dataset\.search\.includes\(readerQuery\)/);
+ const styles=fs.readFileSync('apps/web/public/edu/edu.css','utf8');
+ assert.match(styles,/\\.edu-reader-search\\{display:grid/);
+ assert.match(styles,/\\.edu-user-empty/);
 });
