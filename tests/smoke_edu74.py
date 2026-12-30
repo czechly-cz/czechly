@@ -20,10 +20,11 @@ with sync_playwright() as p:
  errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
  page.goto(base+'?lang=cs#books')
  page.locator('.edu-card').first.wait_for()
+ page.wait_for_load_state('networkidle')
  assert page.locator('.edu-card').count()==3
  assert page.locator('a[href*="reader.html"]').count()==0
  page.get_by_role('button',name='Ukázka',exact=True).first.click()
- assert page.locator('dialog[open] img').is_visible()
+ page.locator('dialog[open] img').wait_for(state='visible')
  page.get_by_role('button',name='Zavřít',exact=True).click()
  page.screenshot(path='/tmp/czechly-edu-desktop.png',full_page=True)
  for lang in ['ru','uk','en']:

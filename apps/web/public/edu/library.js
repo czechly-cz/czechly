@@ -31,11 +31,11 @@ globalThis.CzechlyEDU=(()=>{
    loaded=false;grants=[];failed=false;draw();
    if(!full){failed=true;draw();return;}
    try{const b=await api('edu/books');if(!el.isConnected)return;catalog=b; if(me){try{grants=(await api('edu/grants')).map(x=>x.book_id)}catch{grants=[]}}loaded=true;}catch{failed=true}
-   if(el.isConnected)draw();
+   if(el.isConnected&&!el.querySelector('dialog[open]'))draw();
   }
   el.onchange=ev=>{if(ev.target.matches('[data-edu-filter]')){filter=ev.target.value;draw()}};
   el.onclick=ev=>{const action=ev.target.closest('[data-edu]')?.dataset.edu;if(action==='refresh')void load();
-   if(action?.startsWith('sample:')){const b=books.find(x=>x.id===action.slice(7));if(!b)return;const d=document.createElement('dialog');d.className='edu-preview';d.innerHTML='<div class="edu-preview-top"><h3>'+e(title(b,lang))+' · '+tr(9)+' · v0.4'+'</h3><button class="edu-btn" autofocus>'+tr(21)+'</button></div><img src="'+base+b.id+'-sample.webp" alt="'+tr(9)+'">';el.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()}
+   if(action?.startsWith('sample:')){const b=books.find(x=>x.id===action.slice(7));if(!b)return;const d=document.createElement('dialog');d.className='edu-preview';d.innerHTML='<div class="edu-preview-top"><h3>'+e(title(b,lang))+' · '+tr(9)+' · v0.4'+'</h3><button class="edu-btn" autofocus>'+tr(21)+'</button></div><img src="'+base+b.id+'-sample.webp" alt="'+tr(9)+'">';el.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>{d.remove();draw()};d.showModal()}
   };
   void load();
  }

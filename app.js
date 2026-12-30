@@ -1370,6 +1370,7 @@ const fetchPublic40=async(name)=>{
  finally{if(timer!==null)clearTimeout(timer)}
 };
 function paintStartup40(){
+ if(screen==='books'&&document.querySelector('.edu-preview[open]'))return;
  if(lab50?.changedOwner?.()&&screen==='conversation'){render();return}
  if(lab50?.active()||['lesson','worksheet','game'].includes(screen)||playing41||document.activeElement?.matches('input,textarea,select'))return;
  render()
