@@ -14,7 +14,7 @@
 ## Nasazovací realita
 Vercel nyní publikuje `apps/web/public` (viz `vercel.json`). Proto veřejné rozhraní Czechly EDU patří do `apps/web/public/edu/`. Citlivé knihy ani jejich zdrojové soubory se do této složky, veřejného repozitáře ani statického buildu nesmějí ukládat.
 
-## Bezpečnostní návrh — před povolením plného obsahu
+## Integrační riziko zjištěné při kontrole API\nStávající `apps/api/src/auth.ts` vytváří vlastní Prisma účty a session cookie; neověřuje Supabase JWT. To je v rozporu s potvrzeným rozhodnutím o jediném společném účtu. Před EDU checkoutem, správou objednávek nebo chráněným obsahem je nutné nahradit či rozšířit API autentizaci o serverové ověření Supabase access tokenu a mapování `auth.users.id` na interní uživatele. Nepoužívat paralelní registraci ani samostatné heslo pro EDU.\n\n## Bezpečnostní návrh — před povolením plného obsahu
 1. Uchovávat knihy v privátním Supabase Storage bucketu (samostatném od existujícího veřejného `czechly-pdf`).
 2. Vytvořit tabulky pro publikace, vydání a granty přístupu. RLS musí vynucovat vlastníka/grant a redakční role; klient nesmí rozhodovat o přístupu jen podle UI.
 3. Podepisovat krátkodobé URL až po serverovém ověření identity a oprávnění. Service-role klíč nesmí být v browseru.
