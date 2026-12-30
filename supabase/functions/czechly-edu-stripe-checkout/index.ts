@@ -91,6 +91,7 @@ Deno.serve(async (req: Request) => {
     const siteBase = origin === "https://czechly-cz.github.io" ? origin + "/czechly" : origin;
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      payment_method_types: ["card"],
       locale,
       customer_email: user.email,
       client_reference_id: orderId,
