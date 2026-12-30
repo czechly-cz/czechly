@@ -40,6 +40,12 @@
 <div class="actions wide"><button class="primary" type="submit">Uložit cenu</button></div>
 </form><p class="muted">Balíčky se vytvářejí jako produkt typu „Balíček“. Vztahy na knihy budou spravovány po dokončení samostatného editoru balíčků.</p></section>
 
+<section class="panel"><h2>Obsah balíčku</h2><form id="bundle-form" class="grid">
+<div class="field"><label for="bundle-id">ID balíčku</label><input id="bundle-id" required></div>
+<div class="field"><label for="bundle-book-id">ID knihy, kterou přidat</label><input id="bundle-book-id" required></div>
+<div class="actions wide"><button class="primary" type="submit">Přidat knihu do balíčku</button></div>
+</form><div id="bundle-items" class="list" style="margin-top:14px"></div></section>
+
 <section class="panel"><h2>Privátní soubory</h2><form id="asset-form" class="grid">
 <div class="field wide"><label for="asset-product">ID produktu (kniha)</label><input id="asset-product" required></div>
 <div class="field"><label for="asset-pdf">Plná kniha PDF</label><input id="asset-pdf" type="file" accept="application/pdf"></div>
