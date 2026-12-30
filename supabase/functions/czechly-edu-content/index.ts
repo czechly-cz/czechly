@@ -54,6 +54,8 @@ Deno.serve(async (req: Request) => {
     let payload: unknown;
     try { payload = JSON.parse(raw); } catch { return respond({ error: "invalid_json" }, 400); }
     const bookId = (payload as { bookId?: unknown })?.bookId;
+    const assetType = (payload as { assetType?: unknown })?.assetType ?? "book";
+    if (assetType !== "book" && assetType !== "audio") return respond({ error: "invalid_asset_type" }, 400);
     if (typeof bookId !== "string" ||
         !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(bookId)) {
       return respond({ error: "invalid_book_id" }, 400);
@@ -71,15 +73,16 @@ Deno.serve(async (req: Request) => {
 
     const { data: asset, error: assetError } = await admin
       .from("czechly_edu_private_assets")
-      .select("full_content_path")
+      .select("full_content_path,audio_path")
       .eq("product_id", bookId)
       .maybeSingle();
     if (assetError) throw assetError;
-    if (!asset?.full_content_path) return respond({ error: "book_content_unavailable" }, 404);
+    const objectPath = assetType === "audio" ? asset?.audio_path : asset?.full_content_path;
+    if (!objectPath) return respond({ error: assetType === "audio" ? "audio_unavailable" : "book_content_unavailable" }, 404);
 
     const { data: signed, error: signedError } = await admin.storage
       .from("czechly-edu-private")
-      .createSignedUrl(asset.full_content_path, 120);
+      .createSignedUrl(objectPath, 120);
     if (signedError || !signed?.signedUrl) throw signedError || new Error("Unable to sign content URL");
 
     return respond({ url: signed.signedUrl, expiresIn: 120 });
