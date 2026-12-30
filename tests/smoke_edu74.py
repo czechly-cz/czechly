@@ -1,0 +1,66 @@
+"""Public catalogue and authenticated reader UI. A mock service uses a synthetic PDF, never a real account."""
+import os, json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+base=os.environ.get('CZECHLY_URL','http://127.0.0.1:8765/')
+# Build a tiny valid 2-page PDF in memory with xref. No third-party PDF test dependency.
+objs=[b'<< /Type /Catalog /Pages 2 0 R >>',b'<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>',b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R >> >> /Contents 5 0 R >>',b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R >> >> /Contents 6 0 R >>']
+for content in [b'BT /F1 24 Tf 50 700 Td (Czechly test page one) Tj ET',b'BT /F1 24 Tf 50 700 Td (Czechly test page two) Tj ET']:
+ objs.append(b'<< /Length '+str(len(content)).encode()+b' >>\nstream\n'+content+b'\nendstream')
+objs.append(b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>')
+pdf=bytearray(b'%PDF-1.4\n'); offsets=[0]
+for i,obj in enumerate(objs,1):
+ offsets.append(len(pdf));pdf+=str(i).encode()+b' 0 obj\n'+obj+b'\nendobj\n'
+xref=len(pdf);pdf+=b'xref\n0 8\n0000000000 65535 f \n'
+for i in offsets[1:]:pdf+=f'{i:010d} 00000 n \n'.encode()
+pdf+=f'trailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n'.encode()
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--no-sandbox'])
+ page=browser.new_page(viewport={'width':1360,'height':1000},service_workers='block')
+ errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
+ page.goto(base+'?lang=cs#books')
+ page.locator('.edu-card').first.wait_for()
+ assert page.locator('.edu-card').count()==3
+ assert page.locator('a[href*="reader.html"]').count()==0
+ page.get_by_role('button',name='Ukázka',exact=True).first.click()
+ assert page.locator('dialog[open] img').is_visible()
+ page.get_by_role('button',name='Zavřít',exact=True).click()
+ page.screenshot(path='/tmp/czechly-edu-desktop.png',full_page=True)
+ for lang in ['ru','uk','en']:
+  page.goto(base+'?lang='+lang+'#books');page.locator('.edu-card').first.wait_for()
+  assert page.locator('.edu-card').count()==3 and 'undefined' not in page.locator('.edu74').inner_text()
+ page.set_viewport_size({'width':375,'height':812})
+ page.goto(base+'?lang=cs#books');page.locator('.edu-card').first.wait_for()
+ assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+ page.screenshot(path='/tmp/czechly-edu-mobile.png',full_page=True)
+ page.goto(base+'edu/reader.html?book=textbook&lang=cs')
+ page.get_by_text('Přístup nebyl ověřen nebo soubor není dostupný.',exact=True).wait_for()
+ # Simulate the server returning a valid granted book. Use real local v0.4 file only in
+ # the explicit local test when available; GitHub CI uses the in-memory fake document.
+ sample=Path(os.environ['EDU_TEST_PDF']) if os.environ.get('EDU_TEST_PDF') else None
+ actual=sample.read_bytes() if sample else bytes(pdf)
+ pages=278 if sample else 2
+ mock="""globalThis.CzechlyCloud={trustedOrigin:true,api:async(p,m,d)=>{
+ const b={id:'textbook',title:'Učebnice',version:'0.4',pages:PAGES,visible:true,file_path:'test'};
+ const me={id:'mock-user',role:'student',ageConfirmed:true};
+ if(p==='me')return me;
+ if(p==='edu/open')return {book:b,bytes:new Uint8Array(BYTES),userId:me.id};
+ if(p==='edu/reading'&&m==='GET')return null;
+ if(p==='edu/reading'&&m==='PUT'){window.__saved=d;return null;}
+ if(p==='edu/books')return [b];if(p==='edu/grants')return [{book_id:'textbook'}];throw Error('not mocked');
+ }};""".replace('PAGES',str(pages)).replace('BYTES',json.dumps(list(actual)))
+ page.route('**/cloud.js?v=74',lambda route:route.fulfill(body=mock,content_type='application/javascript'))
+ page.goto(base+'edu/reader.html?book=textbook&lang=cs')
+ page.locator('canvas').wait_for(timeout=30000)
+ page.wait_for_function("document.querySelector('#text')?.textContent.length > 10",timeout=30000)
+ assert page.locator('canvas').evaluate('(c)=>c.width>100 && c.height>100')
+ page.get_by_role('button',name='Další ›').click()
+ page.wait_for_function("window.__saved?.page===2")
+ page.get_by_role('button',name='Přidat záložku').click()
+ page.wait_for_function("window.__saved?.bookmarks.includes(2)")
+ page.locator('#note').fill('Test poznámky');page.get_by_role('button',name='Uložit poznámku').click()
+ page.wait_for_function("window.__saved?.notes['2']==='Test poznámky'")
+ page.screenshot(path='/tmp/czechly-edu-reader.png',full_page=True)
+ assert not errors,errors
+ print('PASS: public preview; four languages; mobile layout; guest blocked; actual PDF.js rendering, page navigation, bookmarked page and note sync.')
+ browser.close()

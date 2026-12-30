@@ -69,6 +69,75 @@ globalThis.CzechlyCloud=(()=>{
  function rows(table,query=''){return request('/rest/v1/czechly_'+table+'?'+query)}
  async function user(){if(!session)return null;let u=await request('/auth/v1/user');let roles=await rows('roles','select=role&user_id=eq.'+u.id);let p=await rows('profiles','select=*&user_id=eq.'+u.id);return {id:u.id,role:roles[0]?.role||'student',username:p[0]?.username||'',ageConfirmed:p[0]?.age_confirmed===true}}
  async function api(path,method='GET',data){
+  // EDU uses authenticated Storage requests and database RLS; no public document URLs.
+  if(path.startsWith('edu/')){
+   const ids=['textbook','workbook','dictionary'], id=data?.book_id, bookOK=ids.includes(id);
+   const endpoint='/rest/v1/czechly_edu_', uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+   const byBook='?id=eq.'+enc(id);
+   if(path==='edu/books'&&method==='GET')return rows('edu_books','select=*&order=id');
+   const u=await user(); if(!u)throw Error('Not signed in');
+   if(data?.expectedUser&&data.expectedUser!==u.id)throw Error('Session changed');
+   if(path.startsWith('edu/admin/')&&u.role!=='admin')throw Error('Forbidden');
+   if(path==='edu/grants'&&method==='GET')return rows('edu_grants','select=book_id&user_id=eq.'+enc(u.id));
+   if(path==='edu/admin/users'&&method==='GET')return rows('profiles','select=user_id,username&age_confirmed=eq.true&order=username&limit=1000');
+   if(path==='edu/admin/grants'){
+    if(method==='GET')return rows('edu_grants','select=user_id,book_id&limit=1000');
+    if(!bookOK||!uuid.test(data?.user_id))throw Error('Invalid grant');
+    if(method==='POST')return request(endpoint+'grants','POST',{book_id:id,user_id:data.user_id},{Prefer:'resolution=ignore-duplicates,return=minimal'});
+    if(method==='DELETE')return request(endpoint+'grants?book_id=eq.'+enc(id)+'&user_id=eq.'+enc(data.user_id),'DELETE');
+   }
+   if(!bookOK)throw Error('Invalid book');
+   const getBook=async()=>{const b=(await rows('edu_books','select=*&id=eq.'+enc(id)))[0];if(!b)throw Error('Book unavailable');return b};
+   if(path==='edu/admin/edit'&&method==='PATCH'){
+    const {title,description,visible}=data;
+    if(typeof title!=='string'||!title.trim()||title.length>120||typeof description!=='string'||!description.trim()||description.length>1000||typeof visible!=='boolean')throw Error('Invalid metadata');
+    const changed=await request(endpoint+'books'+byBook,'PATCH',{title:title.trim(),description:description.trim(),visible,updated_at:new Date().toISOString()},{Prefer:'return=representation'});
+    if(changed?.length!==1)throw Error('Not saved');return changed[0];
+   }
+   async function storagePDF(objectPath,method='GET',file){
+    if(!new RegExp('^'+id+'/[a-f0-9-]{36}\\.pdf$','i').test(objectPath))throw Error('Invalid asset');
+    const token=session?.access_token;if(!token)throw Error('Not signed in');
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000);
+    try{
+     const r=await fetch(url+'/storage/v1/object/'+(method==='GET'?'authenticated/':'')+'czechly-edu-private/'+objectPath.split('/').map(enc).join('/'),{method,headers:{apikey:key,Authorization:'Bearer '+token,...(method==='POST'?{'Content-Type':'application/pdf','x-upsert':'false','cache-control':'no-store'}:{})},...(file?{body:file}:{}),signal:ctl.signal,cache:'no-store'});
+     if(!r.ok)throw Error('Storage access denied / unavailable ('+r.status+')');
+     if(method==='POST')return;
+     const bytes=new Uint8Array(await r.arrayBuffer());
+     if(bytes.length>5242880||String.fromCharCode(...bytes.slice(0,5))!=='%PDF-')throw Error('Invalid document');
+     if(session?.access_token!==token)throw Error('Session changed');return bytes;
+    }finally{clearTimeout(timer)}
+   }
+   if(path==='edu/admin/upload'&&method==='POST'){
+    const {file,version,pages}=data;
+    if(!(file instanceof File)||file.size<5||file.size>5242880||!/^\d+\.\d+(\.\d+)?$/.test(version)||version.length>16||!Number.isInteger(pages)||pages<1||pages>1000)throw Error('Invalid PDF or edition');
+    if(String.fromCharCode(...new Uint8Array(await file.slice(0,5).arrayBuffer()))!=='%PDF-')throw Error('Invalid PDF');
+    const old=await getBook();
+    if(old.file_path&&old.version===version)throw Error('Use a new edition number for replacement');
+    const objectPath=id+'/'+crypto.randomUUID()+'.pdf';
+    await storagePDF(objectPath,'POST',file);
+    const changed=await request(endpoint+'books'+byBook,'PATCH',{file_path:objectPath,version,pages,updated_at:new Date().toISOString()},{Prefer:'return=representation'});
+    if(changed?.length!==1)throw Error('File uploaded privately, but edition was not linked');return changed[0];
+   }
+   if(path==='edu/open'&&method==='POST'){
+    const b=await getBook();
+    if(!b.file_path||(!b.visible&&u.role!=='admin')||(!u.ageConfirmed&&u.role!=='admin'))throw Error('Book unavailable');
+    if(u.role!=='admin'&&!(await rows('edu_grants','select=book_id&book_id=eq.'+enc(id)+'&user_id=eq.'+enc(u.id))).length)throw Error('Editorial access required');
+    return {book:b,bytes:await storagePDF(b.file_path),userId:u.id};
+   }
+   if(path==='edu/reading'){
+    const version=data?.version;
+    if(typeof version!=='string'||!/^\d+\.\d+(\.\d+)?$/.test(version)||version.length>16)throw Error('Invalid edition');
+    const filter='?user_id=eq.'+enc(u.id)+'&book_id=eq.'+enc(id)+'&version=eq.'+enc(version);
+    if(method==='GET')return (await request(endpoint+'reading'+filter))[0]||null;
+    if(method==='DELETE')return request(endpoint+'reading'+filter,'DELETE');
+    if(method==='PUT'){
+     const {page,bookmarks,notes}=data;
+     if(!Number.isInteger(page)||page<1||page>1000||!Array.isArray(bookmarks)||bookmarks.length>150||!bookmarks.every(x=>Number.isInteger(x)&&x>=1&&x<=1000)||!notes||Object.getPrototypeOf(notes)!==Object.prototype||!Object.entries(notes).every(([k,v])=>/^\d{1,4}$/.test(k)&&typeof v==='string'&&v.length<=1500)||new TextEncoder().encode(JSON.stringify(notes)).length>20000)throw Error('Invalid reading state');
+     return request(endpoint+'reading','POST',{user_id:u.id,book_id:id,version,page,bookmarks:[...new Set(bookmarks)],notes,updated_at:new Date().toISOString()},{Prefer:'resolution=merge-duplicates,return=minimal'});
+    }
+   }
+   throw Error('Unsupported EDU operation');
+  }
   if(path==='admin/info73'&&method==='PUT'){
    const u=await user();if(u?.role!=='admin')throw Error('Forbidden');
    const keys=['mission','story','roadmap','status'].flatMap(k=>['cs','ru','uk','en'].map(l=>k+'73_'+l));
