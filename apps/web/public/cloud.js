@@ -339,6 +339,8 @@ globalThis.CzechlyCloud=(()=>{
    const u=await user();if(!['admin','editor'].includes(u?.role))throw Error('Forbidden');
    const p=data||{};
    if(typeof p.slug!=='string'||!/^[a-z0-9-]{2,100}$/.test(p.slug)||!['book','bundle'].includes(p.kind)||!['draft','published','archived'].includes(p.status)||!p.title||typeof p.title!=='object'||typeof p.description!=='object')throw Error('Invalid product');
+   if(p.cover_path&&!/^[a-f0-9-]{36}\\.(jpg|jpeg|png|webp)$/i.test(p.cover_path))throw Error('Invalid cover path');
+   if(p.sample_path&&!/^[a-f0-9-]{36}\\.pdf$/i.test(p.sample_path))throw Error('Invalid sample path');
    return request('/rest/v1/czechly_edu_products?on_conflict=id','POST',p,{Prefer:'resolution=merge-duplicates,return=representation'});
   }
   if(path==='edu/admin/bundle-items'&&method==='GET'){
@@ -394,5 +396,18 @@ globalThis.CzechlyCloud=(()=>{
   if(!r.ok)throw Error('Upload failed');
   return name;
  }
- return {trustedOrigin,api,eduUpload,get registration(){return registration},get google(){return google},get sms(){return sms},get callbackMessage(){return callbackMessage},get onboarding(){return onboarding}};
+ async function eduUploadPreview(file){
+  const u=await user();if(!['admin','editor'].includes(u?.role))throw Error('Forbidden');
+  const types={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+  if(!(file instanceof File)||!types[file.type]||file.size<1||file.size>25*1024*1024)throw Error('Unsupported preview file or file too large');
+  const name=crypto.randomUUID()+'.'+types[file.type];
+  const r=await fetch(url+'/storage/v1/object/czechly-edu-previews/'+name,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+session.access_token,'Content-Type':file.type,'x-upsert':'false'},body:file});
+  if(!r.ok)throw Error('Preview upload failed');
+  return name;
+ }
+ function eduPublicUrl(path){
+  if(typeof path!=='string'||!/^[a-f0-9-]{36}\\.(pdf|jpg|jpeg|png|webp)$/i.test(path))throw Error('Invalid preview path');
+  return url+'/storage/v1/object/public/czechly-edu-previews/'+path;
+ }
+ return {trustedOrigin,api,eduUpload,eduUploadPreview,eduPublicUrl,get registration(){return registration},get google(){return google},get sms(){return sms},get callbackMessage(){return callbackMessage},get onboarding(){return onboarding}};
 })();
