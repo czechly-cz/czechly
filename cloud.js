@@ -97,10 +97,10 @@ globalThis.CzechlyCloud=(()=>{
      if(!grants.some(g=>g.book_id==='textbook'||g.book_id==='workbook'))throw Error('Editorial access required');
     }
     const token=session?.access_token;
-    const records=await request(endpoint+'audio?select=track,audio_b64,byte_count,sha256&track=eq.'+track);
+    const records=await request(endpoint+'audio?select=track,transcript,audio_b64,byte_count,sha256&track=eq.'+track);
     if(session?.access_token!==token)throw Error('Session changed');
     const row=Array.isArray(records)?records[0]:null;
-    if(!row||row.track!==track||typeof row.audio_b64!=='string'||row.audio_b64.length>500000||
+    if(!row||row.track!==track||typeof row.transcript!=='string'||row.transcript.length<1||row.transcript.length>10000||typeof row.audio_b64!=='string'||row.audio_b64.length>500000||
        !Number.isInteger(row.byte_count)||row.byte_count<1||row.byte_count>400000||
        !/^[a-f0-9]{64}$/.test(row.sha256||''))throw Error('Audio unavailable');
     const raw=atob(row.audio_b64);
@@ -109,7 +109,7 @@ globalThis.CzechlyCloud=(()=>{
     for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
     const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
     if(digest!==row.sha256||session?.access_token!==token)throw Error('Audio integrity check failed');
-    return {track,bytes};
+    return {track,bytes,transcript:row.transcript};
    }
    if(!bookOK)throw Error('Invalid book');
    const getBook=async()=>{const b=(await rows('edu_books','select=*&id=eq.'+enc(id)))[0];if(!b)throw Error('Book unavailable');return b};
