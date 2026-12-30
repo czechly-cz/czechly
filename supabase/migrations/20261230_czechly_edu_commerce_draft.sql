@@ -87,6 +87,9 @@ create table if not exists public.czechly_edu_orders (
   status text not null default 'pending_payment'
     check (status in ('pending_payment','payment_review','paid','cancelled','refunded')),
   payment_method text not null check (payment_method in ('bank_transfer','card')),
+  payment_provider text check (payment_provider in ('stripe')),
+  provider_reference text,
+  payment_url text,
   customer_email text not null,
   created_at timestamptz not null default now(),
   paid_at timestamptz,
@@ -362,6 +365,53 @@ end;
 $$;
 revoke all on function public.czechly_edu_admin_confirm_bank_transfer(uuid) from public,anon;
 grant execute on function public.czechly_edu_admin_confirm_bank_transfer(uuid) to authenticated;
+
+-- Stripe webhook fulfillment. Execute permission is limited to the service_role used
+-- by the signature-verified Edge Function; browser clients cannot mark orders paid.
+create or replace function public.czechly_edu_mark_card_paid(p_order_id uuid,p_session_id text)
+returns void
+language plpgsql security definer
+set search_path=public,pg_temp
+as $
+declare
+  v_order public.czechly_edu_orders%rowtype;
+  v_item public.czechly_edu_order_items%rowtype;
+  v_book_id uuid;
+begin
+  select * into v_order from public.czechly_edu_orders
+    where id=p_order_id for update;
+  if not found then raise exception 'order_not_found' using errcode='P0002'; end if;
+  if v_order.payment_method<>'card' or v_order.payment_provider<>'stripe'
+     or v_order.provider_reference is distinct from p_session_id then
+    raise exception 'payment_session_mismatch' using errcode='22023';
+  end if;
+  if v_order.status='paid' then return; end if;
+  if v_order.status<>'pending_payment' then
+    raise exception 'order_not_payable' using errcode='22023';
+  end if;
+  update public.czechly_edu_orders set status='paid',paid_at=now() where id=v_order.id;
+  for v_item in select * from public.czechly_edu_order_items where order_id=v_order.id loop
+    if v_item.product_id is null then raise exception 'purchased_product_missing' using errcode='P0002'; end if;
+    if v_item.product_kind='book' then
+      v_book_id := v_item.product_id;
+      insert into public.czechly_edu_access_grants(user_id,book_id,order_id,source)
+      values(v_order.user_id,v_book_id,v_order.id,'purchase')
+      on conflict (user_id,book_id) where revoked_at is null do nothing;
+    else
+      for v_book_id in select book_id from public.czechly_edu_bundle_items where bundle_id=v_item.product_id loop
+        insert into public.czechly_edu_access_grants(user_id,book_id,order_id,source)
+        values(v_order.user_id,v_book_id,v_order.id,'bundle')
+        on conflict (user_id,book_id) where revoked_at is null do nothing;
+      end loop;
+    end if;
+  end loop;
+  insert into public.czechly_edu_audit_events(actor_id,event_type,target_type,target_id,details)
+  values(null,'stripe_payment_confirmed','order',v_order.id::text,
+    jsonb_build_object('order_number',v_order.order_number,'stripe_session_id',p_session_id));
+end;
+$;
+revoke all on function public.czechly_edu_mark_card_paid(uuid,text) from public,anon,authenticated;
+grant execute on function public.czechly_edu_mark_card_paid(uuid,text) to service_role;
 
 create or replace function public.czechly_edu_admin_grant_book(p_user_id uuid,p_book_id uuid)
 returns uuid
