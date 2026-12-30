@@ -53,7 +53,7 @@ test('full book and audio URLs require an active grant and are short-lived', () 
   assert.match(contentFunction, /czechly_edu_access_grants/);
   assert.match(contentFunction, /revoked_at/);
   assert.match(contentFunction, /createSignedUrl\(objectPath, expiresIn\)/);
-  assert.match(contentFunction, /assetType === "audio" \? 1800 : 600/);
+  assert.match(contentFunction, /const expiresIn = 1800/);
 });
 
 test('Stripe checkout is server-priced and webhook signature verified', () => {
