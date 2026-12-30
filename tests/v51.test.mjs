@@ -94,6 +94,12 @@ test('XP merges across devices, resolves retries, transfers legacy data and isol
   assert.match(run("write(deviceKey33('plan40'),{track:'"+k+"',goal:1});lab50.dailyBox()"),new RegExp('· '+l+'[12]'))
  }
 });
+test('Exact millisecond ties merge deterministically across devices',()=>{
+ const {run}=boot();
+ run("globalThis.tieA={v:51,best:{'s/work1/0':-1700000000000}};globalThis.tieB={v:51,best:{'s/work1/0':1700000000000}}");
+ assert.equal(run('sync51.merge(tieA,tieB).miss.length'),0);
+ assert.equal(run('sync51.merge(tieB,tieA).miss.length'),0);
+});
 test('60 deep links resolve and all 180 model answers reach the result screen',async()=>{
  const {env,run,root}=boot();
  const all=[...env.Scenes50,...env.Scenes51];

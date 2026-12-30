@@ -78,8 +78,8 @@ test('matching server accepts bounded feature ids only, validates origin and has
 test('navigation and mobile offline assets include all studio files',()=>{
  const sw=source('sw.js');
  for(const name of ['scenes.js','studio.js','app.js','coach.js','cloud.js','style.css']){
-  assert.ok(sw.includes(name+(['app.js','cloud.js'].includes(name)?'?v=81':'?v=studio62')));
-  assert.ok(source('index.html').includes(name+(['app.js','cloud.js'].includes(name)?'?v=81':'?v=studio62')));
+  assert.ok(sw.includes(name+(['app.js','studio.js'].includes(name)?'?v=82':name==='cloud.js'?'?v=81':'?v=studio62')));
+  assert.ok(source('index.html').includes(name+(['app.js','studio.js'].includes(name)?'?v=82':name==='cloud.js'?'?v=81':'?v=studio62')));
   assert.equal(source(name),fs.readFileSync(name,'utf8'))
  }
  assert.doesNotMatch(sw,/api\/coach/);

@@ -19,7 +19,8 @@ globalThis.practice51=()=>{
    if(Number.isSafeInteger(src.plan?.[0])&&src.plan[0]>plan[0]&&tracks30.includes(src.plan[1])&&[1,2,3].includes(src.plan[2]))plan=src.plan.slice(0,3);
    for(const [d,ids] of Object.entries(src.events||{}))if(day(d))events[d]=unique([...(events[d]||[]),...unique(ids,valid)],valid);
    for(const [d,n] of Object.entries(src.scores||{}))if(day(d)&&Number.isSafeInteger(n)&&n>=0)scores[d]=Math.max(scores[d]||0,n);
-   for(const [id,n] of Object.entries(src.best||{}))if(valid(id)&&Number.isSafeInteger(n)&&Math.abs(n)<=Date.now()+86400000&&Math.abs(n)>=Math.abs(best[id]||0))best[id]=n;
+   // Simultaneous events from separate devices are resolved deterministically: a correct answer wins an exact timestamp tie.
+   for(const [id,n] of Object.entries(src.best||{}))if(valid(id)&&Number.isSafeInteger(n)&&Math.abs(n)<=Date.now()+86400000&&(Math.abs(n)>Math.abs(best[id]||0)||(Math.abs(n)===Math.abs(best[id]||0)&&n>(best[id]||0))))best[id]=n;
    if(src.v!==51){
     const d=Array.isArray(src.days)&&src.days.at(-1),known=day(d)?unique(src.known,valid):[];
     if(known.length)events[d]=unique([...(events[d]||[]),...known],valid);
