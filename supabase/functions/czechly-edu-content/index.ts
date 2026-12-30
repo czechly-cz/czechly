@@ -80,7 +80,7 @@ Deno.serve(async (req: Request) => {
     const objectPath = assetType === "audio" ? asset?.audio_path : asset?.full_content_path;
     if (!objectPath) return respond({ error: assetType === "audio" ? "audio_unavailable" : "book_content_unavailable" }, 404);
 
-    const expiresIn = assetType === "audio" ? 1800 : 600;
+    const expiresIn = 1800;
     const { data: signed, error: signedError } = await admin.storage
       .from("czechly-edu-private")
       .createSignedUrl(objectPath, expiresIn);
