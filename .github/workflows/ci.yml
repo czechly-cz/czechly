@@ -34,7 +34,22 @@ jobs:
       - run: npm run build -w apps/web
       - run: node --check apps/web/public/app.js
       - run: node --check apps/web/public/cloud.js
-      - run: node --test tests/cloud-auth.test.mjs tests/english.test.mjs tests/features32.test.mjs tests/features33.test.mjs tests/mobile10.test.mjs tests/start40.test.mjs tests/voice41.test.mjs tests/studio50.test.mjs tests/v51.test.mjs tests/analytics63.test.mjs tests/features70.test.mjs tests/features71.test.mjs tests/features73.test.mjs
+      - run: node --check apps/web/public/edu/edu.js
+      - run: node --check apps/web/public/edu/admin.js
+      - run: node --input-type=module --check < apps/web/public/edu/reader.js
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno check supabase/functions/czechly-edu-content/index.ts supabase/functions/czechly-edu-stripe-checkout/index.ts supabase/functions/czechly-edu-stripe-webhook/index.ts
+      - run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-client
+          fi
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE DATABASE czechly_edu_test"
+          EDU_TEST_DATABASE_URL="${DATABASE_URL%/*}/czechly_edu_test"
+          psql "$EDU_TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/edu-migration.sql
+      - run: node --test tests/cloud-auth.test.mjs tests/english.test.mjs tests/features32.test.mjs tests/features33.test.mjs tests/mobile10.test.mjs tests/start40.test.mjs tests/voice41.test.mjs tests/studio50.test.mjs tests/v51.test.mjs tests/analytics63.test.mjs tests/features70.test.mjs tests/features71.test.mjs tests/features73.test.mjs tests/edu.test.mjs
       - run: node scripts/voice-lines.mjs --check
       - run: python3 scripts/voice-build.py check
       - run: npx prisma migrate deploy --schema apps/api/prisma/schema.prisma
@@ -59,3 +74,4 @@ jobs:
           python tests/smoke_studio50.py
           python tests/smoke51.py
           python tests/smoke_analytics63.py
+          python tests/smoke_edu.py
