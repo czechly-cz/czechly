@@ -19,7 +19,11 @@ with sync_playwright() as p:
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   page.goto(url+'edu/index.html?lang=cs');page.locator('.edu-brand-hero82').wait_for();page.wait_for_function("document.querySelector('.edu-landing-brand img')?.naturalWidth > 0")
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-  page.goto(url+'en/');page.locator('.brand img').wait_for();assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  page.goto(url+'en/')
+  if w <= 760: page.locator('#menuToggle').click()
+  page.locator('.brand img').wait_for()
+  page.wait_for_function("document.querySelector('.brand img')?.naturalWidth > 0")
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
  page.goto(url+'?lang=ru#ai');page.locator('#tutorInput').fill('Как войти?');page.locator('#ask button').click();page.get_by_text('Аккаунт доступен с 15 лет.',exact=False).wait_for()
  assert not errors,errors
  print('PASS: Czechly, EDU, English, responsive layouts, website guide and multilingual navigation.')
