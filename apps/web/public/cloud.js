@@ -228,6 +228,18 @@ globalThis.CzechlyCloud=(()=>{
    if(!/^[a-f0-9-]{36}$/i.test(productId)||!['UAH','CZK','EUR','GBP'].includes(currency))throw Error('Invalid order');
    return request('/rest/v1/rpc/czechly_edu_create_bank_transfer_order','POST',{p_product_id:productId,p_currency:currency});
   }
+  if(path==='edu/payment-settings'&&method==='GET'){
+   const currency=String(data?.currency||'CZK').toUpperCase();
+   if(!['UAH','CZK','EUR','GBP'].includes(currency))throw Error('Unsupported currency');
+   const rows=await request('/rest/v1/czechly_edu_payment_settings?select=currency,account_holder,iban,bic,bank_name,instructions&currency=eq.'+enc(currency)+'&enabled=eq.true','GET',undefined,{},false);
+   return rows[0]||null;
+  }
+  if(path==='edu/order-detail'&&method==='GET'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const orderId=String(data?.orderId||'');if(!/^[a-f0-9-]{36}$/i.test(orderId))throw Error('Invalid order');
+   const rows=await request('/rest/v1/czechly_edu_orders?select=id,order_number,currency,total_minor,status,payment_method,created_at&id=eq.'+enc(orderId),'GET');
+   return rows[0]||null;
+  }
   if(path==='edu/orders'&&method==='GET'){
    const u=await user();if(!u)throw Error('Sign in required');
    return request('/rest/v1/czechly_edu_orders?select=id,order_number,currency,total_minor,status,payment_method,created_at,paid_at&order=created_at.desc','GET');
