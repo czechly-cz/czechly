@@ -1,0 +1,73 @@
+/* Czechly 8.1 — unified visual identity layer. Additive CSS only; no application behavior changes. */
+:root{
+  --czechly-navy:#102747;
+  --czechly-blue:#1e5ab4;
+  --czechly-red:#d92d3b;
+  --czechly-paper:#ffffff;
+  --czechly-line:color-mix(in srgb,var(--border) 82%,#9fb5d1);
+}
+html:not([data-theme=dark]) body{background:linear-gradient(180deg,#f6f8fc 0%,var(--ice) 42%,#f2f5fb 100%)}
+.shell>aside{background:var(--white);border-right-color:var(--border);box-shadow:8px 0 28px #10274708}
+.shell>aside .brand{padding:7px 8px 15px}
+.shell>aside .brand img{box-shadow:0 3px 12px #10274716}
+.shell>aside .brand strong{font-size:24px;letter-spacing:-.055em}
+.shell>aside .brand small{letter-spacing:.015em}
+.shell .nav11>button,.shell .nav11 .toggle61{border-radius:12px;transition:background .16s ease,color .16s ease,transform .16s ease}
+.shell .nav11>button:hover,.shell .nav11 .toggle61:hover{transform:translateX(2px)}
+.shell .nav11>.active{box-shadow:inset 3px 0 0 var(--red)}
+.topbar{backdrop-filter:saturate(140%) blur(14px);border-bottom-color:var(--border)}
+.content{max-width:1320px;padding-top:clamp(22px,3vw,38px)}
+.banner62{min-height:clamp(285px,30vw,360px);border-radius:26px;box-shadow:0 18px 44px #10274720}
+.banner62:before{background-position:62% 52%;transform:scale(1.015);filter:saturate(.88) contrast(1.04)}
+.banner62:after{background:linear-gradient(90deg,#0b2048 0%,#0b2048f5 27%,#0b2048c9 46%,#0b20485c 64%,#0b20480a 86%),linear-gradient(0deg,#0b20482b,transparent 55%)}
+.copy62{position:relative;z-index:1;width:min(62%,680px);padding:clamp(28px,4vw,48px)}
+.copy62 h1{max-width:14ch;font-size:clamp(36px,4.7cqi,59px);letter-spacing:-.052em;text-wrap:balance}
+.copy62 p{max-width:34ch;line-height:1.55}
+.over62{letter-spacing:.105em}
+.flag62{box-shadow:0 1px 5px #0003}
+.copy62 .start62.button.red{border-radius:13px;background:linear-gradient(135deg,#e13b49,var(--red));box-shadow:0 8px 20px #9f1c2b45;transition:transform .16s ease,box-shadow .16s ease}
+.copy62 .start62.button.red:hover{transform:translateY(-2px);box-shadow:0 12px 25px #9f1c2b50;filter:none}
+.duo62{gap:18px;margin-top:20px}
+.goal62,.room62 .today50,.course62,.dest62{border-color:var(--czechly-line);box-shadow:0 5px 18px #10274709;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.goal62:hover,.room62 .today50:hover,.course62:hover,.dest62:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 42%,var(--border));box-shadow:0 12px 28px #10274712}
+.content .card{border-color:var(--czechly-line);box-shadow:0 5px 20px #10274708}
+.content .section-title{margin-top:36px;margin-bottom:17px}
+.content .section-title h2,.content h2{letter-spacing:-.035em}
+.content .button{border-radius:12px;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.content .button:not(:disabled):hover{transform:translateY(-1px)}
+.content .button:not(.ghost):not(.outline){box-shadow:0 4px 12px #174c9c20}
+.content .button.red{background:linear-gradient(135deg,#e23b49,#c91f32)}
+.content .button.ghost{background:var(--soft62);border:1px solid color-mix(in srgb,var(--blue) 12%,transparent)}
+.content :is(input,textarea,select,.field){border-radius:11px}
+.content :is(.card,.panel,.goal62,.course62,.dest62){overflow-wrap:anywhere}
+.footer11{padding-top:18px;border-top:1px solid var(--border)}
+html[data-theme=dark] body{background:linear-gradient(180deg,#0d1729,#101c30 60%,#0d1729)}
+html[data-theme=dark] .shell>aside{box-shadow:8px 0 28px #0002}
+html[data-theme=dark] .banner62{box-shadow:0 18px 44px #0004}
+html[data-theme=dark] .banner62:after{background:linear-gradient(90deg,#08172f 0%,#08172ff5 28%,#08172fc9 48%,#08172f60 68%,#08172f0a 90%)}
+html[data-theme=dark] .content .card{border-color:var(--border);box-shadow:0 5px 20px #0002}
+html[data-theme=dark] .copy62 .start62.button.red{color:#fff}
+@media(max-width:850px){
+ .content{padding-top:18px}
+ .banner62{min-height:0;border-radius:22px}
+ .banner62:before{left:0;background-position:65% center}
+ .banner62:after{background:linear-gradient(90deg,#0b2048f5 0%,#0b2048df 48%,#0b20489c 100%),linear-gradient(0deg,#0b204866,transparent)}
+ .copy62{width:min(90%,620px);padding:30px 24px}
+ .copy62 h1{font-size:clamp(34px,8vw,48px)}
+ .duo62{gap:12px}
+}
+@media(max-width:600px){
+ .content{padding-left:14px;padding-right:14px}
+ .banner62{border-radius:19px}
+ .copy62{width:100%;padding:25px 20px}
+ .copy62 h1{max-width:13ch;font-size:clamp(32px,9vw,43px)}
+ .copy62 p{max-width:29ch;font-size:15px}
+ .duo62{grid-template-columns:1fr}
+ .goal62,.room62 .today50{padding:15px}
+ .content .section-title{align-items:flex-start}
+ .content .section-title h2{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .shell .nav11>button,.shell .nav11 .toggle61,.goal62,.room62 .today50,.course62,.dest62,.content .button{transition:none}
+ .shell .nav11>button:hover,.shell .nav11 .toggle61:hover,.goal62:hover,.room62 .today50:hover,.course62:hover,.dest62:hover,.content .button:not(:disabled):hover{transform:none}
+}
