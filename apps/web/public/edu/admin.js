@@ -28,6 +28,10 @@
     }
     byId('price-product').value = p.id;
     byId('asset-product').value = p.id;
+    byId('product-cover-path').value = p.cover_path || '';
+    byId('product-sample-path').value = p.sample_path || '';
+    byId('product-cover-file').value = '';
+    byId('product-sample-file').value = '';
   }
 
   async function loadProducts() {
@@ -106,8 +110,22 @@
     try {
       const id = value('product-id');
       if (id && !uuid(id)) throw new Error('Neplatné ID produktu.');
+      let cover_path = value('product-cover-path') || null;
+      let sample_path = value('product-sample-path') || null;
+      const coverFile = byId('product-cover-file').files[0];
+      const sampleFile = byId('product-sample-file').files[0];
+      if (coverFile) {
+        if (!['image/jpeg','image/png','image/webp'].includes(coverFile.type)) throw new Error('Obálka musí být JPG, PNG nebo WebP.');
+        cover_path = await globalThis.CzechlyCloud.eduUploadPreview(coverFile);
+      }
+      if (sampleFile) {
+        if (sampleFile.type !== 'application/pdf') throw new Error('Ukázka musí být PDF.');
+        sample_path = await globalThis.CzechlyCloud.eduUploadPreview(sampleFile);
+      }
       const payload = {
         ...(id ? { id } : {}),
+        cover_path,
+        sample_path,
         kind: value('product-kind'),
         slug: value('product-slug'),
         level: value('product-level') || null,
@@ -126,6 +144,10 @@
     byId('product-form').reset();
     byId('product-id').value = '';
     byId('product-sort').value = '0';
+    byId('product-cover-path').value = '';
+    byId('product-sample-path').value = '';
+    byId('product-cover-file').value = '';
+    byId('product-sample-file').value = '';
   });
 
   byId('price-form').addEventListener('submit', async event => {
