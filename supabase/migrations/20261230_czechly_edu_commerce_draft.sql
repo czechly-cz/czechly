@@ -297,6 +297,7 @@ begin
   select amount_minor into v_amount from public.czechly_edu_product_prices
     where product_id=p_product_id and currency=p_currency;
   if not found then raise exception 'price_unavailable' using errcode='P0002'; end if;
+  if v_amount <= 0 then raise exception 'paid_product_must_have_positive_price' using errcode='22023'; end if;
   if v_product.kind='bundle' and not exists(
     select 1 from public.czechly_edu_bundle_items bi
     join public.czechly_edu_products book on book.id=bi.book_id
