@@ -274,7 +274,7 @@ globalThis.CzechlyCloud=(()=>{
    const u=await user();if(!['admin','editor'].includes(u?.role))throw Error('Forbidden');
    const p=data||{};
    if(typeof p.slug!=='string'||!/^[a-z0-9-]{2,100}$/.test(p.slug)||!['book','bundle'].includes(p.kind)||!['draft','published','archived'].includes(p.status)||!p.title||typeof p.title!=='object'||typeof p.description!=='object')throw Error('Invalid product');
-   return request('/rest/v1/czechly_edu_products?on_conflict=slug','POST',p,{Prefer:'resolution=merge-duplicates,return=representation'});
+   return request('/rest/v1/czechly_edu_products?on_conflict=id','POST',p,{Prefer:'resolution=merge-duplicates,return=representation'});
   }
   if(path==='edu/admin/save-price'&&method==='POST'){
    const u=await user();if(!['admin','editor'].includes(u?.role))throw Error('Forbidden');
