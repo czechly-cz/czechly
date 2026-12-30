@@ -68,6 +68,7 @@ Draft migrace `supabase/migrations/20261230_czechly_edu_commerce_draft.sql` nen�
 - [x] SQL funkce v draftu pro vytvoření objednávky bankovním převodem/kartou, administrátorské potvrzení, Stripe webhook fulfillment, ruční grant a odvolání grantu.
 - [x] Edge Function pro Stripe Checkout a samostatný podpisově ověřený webhook.
 - [x] Základní administrační UI pro produkty, ceny, privátní PDF/audio, balíčky, bankovní údaje, objednávky a ruční granty.
+- [x] PDF.js online čtečka s uloženou pozicí čtení, záložkami a poznámkami; knihovna nabízí i chráněné audio přehrávání.
 
 ### Stále chybí — blokuje produkční spuštění
 - [ ] Nezávislá SQL revize, testy na čistém Supabase projektu a potvrzení kompatibility s existujícím `czechly_roles`.
@@ -78,7 +79,7 @@ Draft migrace `supabase/migrations/20261230_czechly_edu_commerce_draft.sql` nen�
 - [ ] Doplnit a otestovat refundace/disputes, bezpečné odvolání přístupů při refundaci a účetní export.
 - [ ] Automatické a transakční přidělení grantů po ověřené platbě.
 - [ ] Osobní knihovna, stav objednávek a historie nákupů.
-- [ ] Online čtečka, kapitoly, pozice čtení, záložky a audio.
+- [ ] Pokročilé funkce čtečky: vyhledávání v knize, zvýrazňování textu, anotace v textu, přístupnost a ověřené chování na mobilních prohlížečích. Základní čtečka, pozice, záložky a poznámky už jsou připravené.
 - [ ] EDU administrace: publikace, překlady, ceny, balíčky, soubory, objednávky, platby, granty a audit.
 - [ ] Kompletní CS/RU/UA/EN UI a obsahové fallbacky.
 - [ ] Testy RLS, checkoutu, plateb, storage, přístupových scénářů a regresní testy hlavního webu.
@@ -107,7 +108,7 @@ Provozní aktivace stále vyžaduje Stripe účet, `STRIPE_SECRET_KEY`, `STRIPE_
 3. Frontend katalog napojený na DB, košík a bankovní převod.
 4. Osobní knihovna a zabezpečená čtečka.
 5. Administrace a audit.
-6. Karta a webhook po výběru poskytovatele a konfiguraci secrets.
+6. Aktivace Stripe secrets/webhooku, refundace a sporové události.
 7. Lokalizace, accessibility, mobilní testy a bezpečnostní testy.
 8. Vercel Preview, UAT, záloha a až poté produkční nasazení.
 
