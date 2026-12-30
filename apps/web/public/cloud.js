@@ -273,6 +273,10 @@ globalThis.CzechlyCloud=(()=>{
    const u=await user();if(!['admin','editor'].includes(u?.role))throw Error('Forbidden');
    return request('/rest/v1/czechly_edu_products?select=*&order=sort_order.asc,created_at.desc','GET');
   }
+  if(path==='edu/admin/payment-settings'&&method==='GET'){
+   const u=await user();if(u?.role!=='admin')throw Error('Administrator required');
+   return request('/rest/v1/czechly_edu_payment_settings?select=*&order=currency','GET');
+  }
   if(path==='edu/admin/orders'&&method==='GET'){
    const u=await user();if(u?.role!=='admin')throw Error('Forbidden');
    return request('/rest/v1/czechly_edu_orders?select=*&order=created_at.desc&limit=100','GET');
