@@ -54,6 +54,19 @@
     }
   }
 
+  async function loadBankSettings() {
+    const rows = await api('edu/admin/payment-settings');
+    const setting = rows.find(x => x.currency === value('bank-currency'));
+    byId('bank-holder').value = setting?.account_holder || '';
+    byId('bank-name').value = setting?.bank_name || '';
+    byId('bank-iban').value = setting?.iban || '';
+    byId('bank-bic').value = setting?.bic || '';
+    byId('bank-enabled').checked = setting?.enabled === true;
+    for (const lang of ['cs','ru','uk','en']) {
+      byId('bank-instructions-'+lang).value = setting?.instructions?.[lang] || '';
+    }
+  }
+
   async function loadOrders() {
     if (byId('orders-panel').hidden) return;
     const orders = await api('edu/admin/orders');
@@ -228,6 +241,8 @@
       }
       byId('admin').hidden = false;
       if (user.role === 'admin') {
+        byId('bank-currency').addEventListener('change', () => loadBankSettings().catch(e => say(e?.message || 'Bankovní údaje se nepodařilo načíst.', true)));
+        await loadBankSettings();
         byId('bank-panel').hidden = false;
         byId('orders-panel').hidden = false;
         byId('grant-panel').hidden = false;
