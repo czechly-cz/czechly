@@ -254,8 +254,9 @@ globalThis.CzechlyCloud=(()=>{
   }
   if(path==='edu/content-url'&&method==='POST'){
    const u=await user();if(!u)throw Error('Sign in required');
-   const bookId=String(data?.bookId||'');if(!/^[a-f0-9-]{36}$/i.test(bookId))throw Error('Invalid book');
-   return request('/functions/v1/czechly-edu-content','POST',{bookId});
+   const bookId=String(data?.bookId||''),assetType=data?.assetType||'book';
+   if(!/^[a-f0-9-]{36}$/i.test(bookId)||!['book','audio'].includes(assetType))throw Error('Invalid content request');
+   return request('/functions/v1/czechly-edu-content','POST',{bookId,assetType});
   }
   if(path==='edu/admin/confirm-transfer'&&method==='POST'){
    const u=await user();if(u?.role!=='admin')throw Error('Administrator required');
