@@ -11,6 +11,15 @@ const allowedOrigins = new Set([
   "https://czechly-sigma.vercel.app",
   "https://czechly-cz.github.io",
 ]);
+const isAllowedOrigin = (origin: string | null) => {
+  if (!origin) return false;
+  if (allowedOrigins.has(origin)) return true;
+  try {
+    const parsed = new URL(origin);
+    return parsed.protocol === "https:" && parsed.port === "" &&
+      parsed.hostname.startsWith("czechly-") && parsed.hostname.endsWith(".vercel.app");
+  } catch { return false; }
+};
 const admin = createClient(supabaseUrl, serviceKey, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
@@ -27,7 +36,7 @@ Deno.serve(async (req: Request) => {
   const respond = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers });
 
-  if (!origin || !allowedOrigins.has(origin)) {
+  if (!isAllowedOrigin(origin)) {
     return respond({ error: "origin_not_allowed" }, 403);
   }
   headers["Access-Control-Allow-Origin"] = origin;
