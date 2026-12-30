@@ -183,6 +183,42 @@
     } catch(e) { say(e?.message || 'Přístup se nepodařilo odebrat.', true); }
   });
 
+  async function loadBundleItems() {
+    const [items, products] = await Promise.all([api('edu/admin/bundle-items'), api('edu/admin/products')]);
+    const list = byId('bundle-items'); list.replaceChildren();
+    const names = new Map(products.map(p => [p.id, titleOf(p)]));
+    for (const item of items) {
+      const row = document.createElement('div'); row.className = 'item';
+      const text = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.textContent = (names.get(item.bundle_id) || item.bundle_id) + ' ← ' + (names.get(item.book_id) || item.book_id);
+      const small = document.createElement('small');
+      small.textContent = 'Balíček: ' + item.bundle_id + ' · Kniha: ' + item.book_id;
+      text.append(strong, small);
+      const remove = document.createElement('button'); remove.type = 'button';
+      remove.className = 'secondary'; remove.textContent = 'Odebrat';
+      remove.addEventListener('click', async () => {
+        remove.disabled = true;
+        try {
+          await api('edu/admin/remove-bundle-item','POST',item);
+          say('Kniha odebrána z balíčku.'); await loadBundleItems();
+        } catch(e) { say(e?.message || 'Položku se nepodařilo odebrat.', true); remove.disabled = false; }
+      });
+      row.append(text,remove); list.append(row);
+    }
+    if (!items.length) list.append(document.createTextNode('Zatím nejsou vytvořené žádné vazby balíčků.'));
+  }
+
+  byId('bundle-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    try {
+      const bundle_id = value('bundle-id'), book_id = value('bundle-book-id');
+      if (!uuid(bundle_id) || !uuid(book_id) || bundle_id === book_id) throw new Error('Zadej dvě různá platná UUID.');
+      await api('edu/admin/add-bundle-item','POST',{bundle_id,book_id});
+      say('Kniha byla přidána do balíčku.'); await loadBundleItems();
+    } catch(e) { say(e?.message || 'Položku se nepodařilo přidat.', true); }
+  });
+
   (async () => {
     try {
       const user = await api('me');
@@ -198,6 +234,7 @@
       }
       await loadProducts();
       await loadOrders();
+      await loadBundleItems();
     } catch {
       byId('denied').hidden = false;
     }
