@@ -146,7 +146,10 @@ grant usage,select on sequence public.czechly_edu_audit_events_id_seq to authent
 
 -- Public catalogue only. Private object paths live in a separate staff-only table.
 create policy edu_products_public_catalog on public.czechly_edu_products
-  for select to anon,authenticated using (status='published');
+  for select to anon,authenticated using (
+    status='published' or (kind='book' and exists(
+      select 1 from public.czechly_edu_access_grants g
+      where g.book_id=id and g.user_id=(select auth.uid()) and g.revoked_at is null)));
 create policy edu_products_staff_manage on public.czechly_edu_products
   for all to authenticated
   using (exists(select 1 from public.czechly_roles r
