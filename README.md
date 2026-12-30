@@ -16,6 +16,15 @@
   [![Czechly checks](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/czechly-cz/czechly/actions/workflows/ci.yml)
 </div>
 
+## Czechly 7.4.0 — Czechly EDU editorial library
+
+- Catalogue integrated at [Studovna → Czechly EDU](https://czechly-sigma.vercel.app/#books), with a shared CZ/RU/UA/EN UI. The current books contain Czech and Russian, not four separate translations.
+- Three v0.4 publications: textbook (278 pp.), workbook (211 pp.), dictionary and grammar (240 pp.). Covers and one sample page each are public; full editions must never enter this public Git repository.
+- Apply `supabase/czechly-edu-74.sql` once after the existing Supabase schema. The separate `czechly-edu-private` bucket is private; access checks use server-side RLS and the existing roles/profile tables. An administrator can link PDF editions and grant or revoke access individually for confirmed users. No payment or commerce modules are included.
+- Upload the three local editorial PDFs using **Administration → Learning → Czechly EDU**; select the book, retain edition 0.4 and its page count, then upload (max 5 MiB). To replace a linked document, use a new version. Grant specific test readers only after their profile is confirmed. Admins can read without a separate grant. The storage object path is not a credential; Storage RLS checks every authenticated fetch. The reader checks the version/page count and rechecks access periodically. Notes, bookmarks and current page sync to per-user/per-edition records.
+- Reader uses local PDF.js 5.6.205 (Apache-2.0; license in edu/vendor), no PDF CDN. No PDF is stored by the public service-worker cache; reading requires internet. Browser controls do not provide absolute DRM and cannot prevent all copying/screenshots. Do not promise otherwise. The existing public listening URLs remain unchanged.
+- The books are editorial drafts until linguistic and pedagogical review is complete. No payments, public full-books or B1–C2 editions are activated.
+
 ## Czechly 7.3.0 — Project & Information
 
 - **CZ:** Projekt založil Oleksandr Kukushkin. Czechly vyrostlo z nápadu na krátké výukové příspěvky a pracovní listy v interaktivní bezplatnou studovnu. Pomáhá lidem v Česku skládat správné věty, trénovat jazyk a mluvit s větší jistotou.
