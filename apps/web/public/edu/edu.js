@@ -319,18 +319,8 @@
         row.append(el('strong', '', localized(item.book.title, item.book.slug)));
         const open = el('button', 'secondary', t('openBook'));
         open.type = 'button';
-        open.addEventListener('click', async () => {
-          open.disabled = true;
-          const popup = window.open('about:blank', '_blank');
-          if (popup) popup.opener = null;
-          try {
-            const result = await api('edu/content-url', 'POST', { bookId: item.book_id });
-            if (popup) popup.location.href = result.url;
-            else window.location.assign(result.url);
-          } catch (error) {
-            if (popup) popup.close();
-            say(error?.message || 'Knihu se nepodařilo otevřít.', true);
-          } finally { open.disabled = false; }
+        open.addEventListener('click', () => {
+          window.location.assign('/edu/reader.html?bookId=' + encodeURIComponent(item.book_id));
         });
         row.append(open);
         const audioButton = el('button', 'secondary', t('playAudio'));
