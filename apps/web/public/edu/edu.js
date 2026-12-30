@@ -44,8 +44,7 @@
   };
 
   const paymentResult = new URLSearchParams(location.search).get('payment');
-  if (paymentResult === 'success') say('Děkujeme. Platba se ověřuje; přístup se objeví v knihovně po potvrzení platebním serverem.');
-  else if (paymentResult === 'cancelled') say('Platba nebyla dokončena. Objednávku můžeš zkusit znovu.', true);
+  
 
   const translations = {
     cs: {
@@ -147,11 +146,15 @@
       const selected = ['cs','ru','uk','en'].includes(languagePicker.value) ? languagePicker.value : 'cs';
       document.documentElement.lang = selected;
       try { localStorage.setItem('czechly_edu_language', selected); } catch (_) {}
-      if (!localStorage.getItem('czechly_edu_currency')) {
+      let savedCurrency = null;
+      try { savedCurrency = localStorage.getItem('czechly_edu_currency'); } catch (_) {}
+      if (!savedCurrency) {
         currencyEl.value = selected === 'uk' ? 'UAH' : selected === 'cs' ? 'CZK' : selected === 'en' ? 'GBP' : 'EUR';
         document.documentElement.dataset.currency = currencyEl.value;
       }
       applyLanguage();
+  if (paymentResult === 'success') say(t('paymentSuccess'));
+  else if (paymentResult === 'cancelled') say(t('paymentCancelled'), true);
       loadCatalog();
       loadPrivate();
     });
@@ -170,15 +173,15 @@
   function showPayment(order, settings) {
     paymentPanel.replaceChildren();
     paymentPanel.hidden = false;
-    paymentPanel.append(el('h2', '', 'Objednávka čeká na bankovní převod'));
+    paymentPanel.append(el('h2', '', t('bankTitle')));
     paymentPanel.append(el('p', '', 'Objednávka č. ' + order.order_number));
     paymentPanel.append(el('p', '', 'Částka: ' + money(order.total_minor, order.currency)));
     const fields = [
-      ['Příjemce', settings.account_holder],
-      ['Banka', settings.bank_name],
-      ['IBAN', settings.iban],
-      ['BIC / SWIFT', settings.bic],
-      ['Variabilní symbol / reference', String(order.order_number)]
+      [t('recipient'), settings.account_holder],
+      [t('bank'), settings.bank_name],
+      [t('iban'), settings.iban],
+      [t('bic'), settings.bic],
+      [t('reference'), String(order.order_number)]
     ];
     for (const [label, value] of fields) {
       if (!value) continue;
@@ -188,8 +191,8 @@
     }
     const instructions = localized(settings.instructions, '');
     if (instructions) paymentPanel.append(el('p', '', instructions));
-    paymentPanel.append(el('p', '', 'Přístup ke knize bude aktivován až po ověření přijaté platby.'));
-    const close = el('button', 'secondary', 'Zavřít');
+    paymentPanel.append(el('p', '', t('accessAfterPayment')));
+    const close = el('button', 'secondary', t('close'));
     close.type = 'button';
     close.addEventListener('click', () => { paymentPanel.hidden = true; });
     paymentPanel.append(close);
@@ -199,22 +202,22 @@
   function renderCatalog(products, currency) {
     booksEl.replaceChildren();
     if (!products.length) {
-      booksEl.append(el('p', '', 'V této měně zatím nejsou publikované produkty.'));
+      booksEl.append(el('p', '', t('noProducts')));
       return;
     }
     for (const product of products) {
       const card = el('article', 'bookcard');
-      const kind = product.kind === 'bundle' ? 'Balíček' : 'Digitální kniha';
+      const kind = product.kind === 'bundle' ? t('bundle') : t('book');
       card.append(el('span', 'tag', product.level ? product.level + ' · ' + kind : kind));
       card.append(el('h3', '', localized(product.title, product.slug)));
       card.append(el('p', '', localized(product.description, 'Digitální publikace Czechly EDU.')));
       const bottom = el('div', 'cardbottom');
       const price = product.price
         ? money(product.price.amount_minor, currency)
-        : 'Cena není dostupná';
+        : t('noPrice');
       bottom.append(el('strong', '', price));
       const actions = el('div', 'edu-actions');
-      const button = el('button', 'primary edu-buy', product.price ? 'Objednat převodem' : 'Není v prodeji');
+      const button = el('button', 'primary edu-buy', product.price ? t('buyTransfer') : t('noPrice'));
       button.type = 'button';
       button.disabled = !product.price;
       button.addEventListener('click', async () => {
@@ -222,9 +225,9 @@
         say('');
         try {
           const user = await api('me');
-          if (!user?.id) throw new Error('Přihlas se ke svému účtu Czechly a potom nákup opakuj.');
+          if (!user?.id) throw new Error(t('signInRequired'));
           const settings = await api('edu/payment-settings', 'GET', { currency });
-          if (!settings) throw new Error('Bankovní převod v této měně zatím není aktivní. Objednávku jsme nevytvořili.');
+          if (!settings) throw new Error(t('bankUnavailable'));
           const orderId = await api('edu/create-order', 'POST', { productId: product.id, currency });
           const order = await api('edu/order-detail', 'GET', { orderId });
           if (!order) throw new Error('Objednávku se nepodařilo načíst.');
@@ -241,7 +244,7 @@
           button.disabled = !product.price;
         }
       });
-      const cardButton = el('button', 'secondary edu-buy', 'Zaplatit kartou');
+      const cardButton = el('button', 'secondary edu-buy', t('buyCard'));
       cardButton.type = 'button';
       cardButton.disabled = !product.price;
       cardButton.addEventListener('click', async () => {
@@ -272,7 +275,7 @@
       renderCatalog(products, currency);
       say('');
     } catch {
-      say('Katalog se nyní nepodařilo načíst. Databázová část Czechly EDU ještě nemusí být nasazena.', true);
+      say(t('catalogError'), true);
     }
   }
 
@@ -283,11 +286,11 @@
     if (!area) {
       area = el('section', 'edu-personal-area');
       area.id = 'edu-personal-area';
-      area.append(el('h2', '', 'Moje knihovna'));
+      area.append(el('h2', '', t('libraryTitle')));
       const library = el('div', 'edu-library-list');
       library.id = 'edu-library-list';
       area.append(library);
-      area.append(el('h3', '', 'Moje objednávky'));
+      area.append(el('h3', '', t('ordersTitle')));
       const orders = el('div', 'edu-orders-list');
       orders.id = 'edu-orders-list';
       area.append(orders);
@@ -310,11 +313,11 @@
     ordersEl.replaceChildren();
     try {
       const [library, orders] = await Promise.all([api('edu/library'), api('edu/orders')]);
-      if (!library.length) libraryEl.append(el('p', '', 'Zatím nemáš zakoupené žádné knihy.'));
+      if (!library.length) libraryEl.append(el('p', '', t('emptyLibrary')));
       for (const item of library) {
         const row = el('div', 'edu-library-item');
         row.append(el('strong', '', localized(item.book.title, item.book.slug)));
-        const open = el('button', 'secondary', 'Otevřít knihu');
+        const open = el('button', 'secondary', t('openBook'));
         open.type = 'button';
         open.addEventListener('click', async () => {
           open.disabled = true;
@@ -330,7 +333,7 @@
           } finally { open.disabled = false; }
         });
         row.append(open);
-        const audioButton = el('button', 'secondary', 'Přehrát audio');
+        const audioButton = el('button', 'secondary', t('playAudio'));
         audioButton.type = 'button';
         audioButton.addEventListener('click', async () => {
           audioButton.disabled = true;
@@ -353,7 +356,7 @@
         row.append(audioButton);
         libraryEl.append(row);
       }
-      if (!orders.length) ordersEl.append(el('p', '', 'Zatím nemáš žádné objednávky.'));
+      if (!orders.length) ordersEl.append(el('p', '', t('emptyOrders')));
       for (const order of orders) {
         ordersEl.append(el('p', '', 'Objednávka č. ' + order.order_number + ' · ' +
           money(order.total_minor, order.currency) + ' · ' + order.status));
