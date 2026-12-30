@@ -13,6 +13,15 @@ const messages={
  en:{auth:'Sign in to your account and try opening the book again.',access:'You do not have confirmed access to this edition. Contact the administrator.',download:'The book could not be loaded. Check your internet connection and try again.',pdf:'The book downloaded but the reader could not open it. Reload or update your browser.',retry:'Try again',loading:'Loading protected publication…',changed:'Your session or access changed. Open the book again.'}
 };
 const msg=messages[lang];
+const reader83={
+cs:['Průběh čtení','Tmavý režim','Světlý režim','Poznámky v knize','Zatím žádné poznámky.','Změněná poznámka není uložená. Chceš přejít na jinou stranu?','Změnu nejdřív ulož nebo zruš.'],
+ru:['Ход чтения','Тёмный режим','Светлый режим','Заметки в книге','Заметок пока нет.','Заметка изменена, но не сохранена. Перейти на другую страницу?','Сначала сохраните или отмените изменения.'],
+uk:['Хід читання','Темний режим','Світлий режим','Нотатки у книжці','Нотаток поки немає.','Змінену нотатку не збережено. Перейти на іншу сторінку?','Спочатку збережіть або скасуйте зміни.'],
+en:['Reading position','Dark mode','Light mode','Notes in this book','No notes yet.','Your edited note is not saved. Go to a different page?','Save or discard your edit first.']
+}[lang];
+let theme83=document.body.dataset.theme==='dark';
+try{const saved=localStorage.getItem('czechly:edu-reader-theme');if(saved==='dark'||saved==='light')theme83=saved==='dark'}catch{}
+document.body.dataset.theme=theme83?'dark':'light';
 const reader80={
 cs:['Dvojstrana','Soustředěné čtení','Celá obrazovka','Najít v knize','Hledat','Prohledávám','Výsledky','Nic nenalezeno','Ukončit hledání'],
 ru:['Разворот','Режим чтения','Полный экран','Поиск в книге','Найти','Поиск','Результаты','Ничего не найдено','Отменить поиск'],
@@ -28,16 +37,31 @@ function stop(reason='changed'){
 }
 
 function shell(){
- root.innerHTML='<header class="edu-reader-top"><a class="edu-btn" href="'+back+'">‹ '+tr(41)+'</a><h1><img src="../brand/czechly-edu.webp" alt=""> Czechly EDU · '+e(title(b,lang))+'</h1><small>A1–B1 · v'+e(b.version)+'</small></header><p class="edu-notice">'+tr(54)+'</p><section class="edu-panel edu-reader-controls" style="display:flex">'+btn('‹ '+tr(43),'prev')+'<label>'+tr(42)+' <input class="edu-input" id="page" type="number" min="1" max="'+doc.numPages+'" value="'+page+'"> / '+doc.numPages+'</label>'+btn(tr(44)+' ›','next')+'<select class="edu-input" id="zoom" aria-label="Zoom"><option value="1">100% · Fit</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select>'+btn(tr(45),'bookmark')+'<div class="edu-reader-tools80">'+btn(e(reader80[0]),'spread')+btn(e(reader80[1]),'focus')+btn(e(reader80[2]),'fullscreen')+'</div></section><div class="edu-reader-area"><div><div class="edu-reader-paper"><canvas aria-label="'+tr(42)+'"></canvas></div><div class="edu-panel edu-reader-links" id="links" hidden></div></div><aside class="edu-reader-side"><section class="edu-panel edu-reader-search80"><h3>'+e(reader80[3])+'</h3><form id="search80" class="edu-reader-search80"><input type="search" class="edu-input" aria-label="'+e(reader80[3])+'" maxlength="100" required><button type="submit" class="edu-btn">'+e(reader80[4])+'</button></form><p id="searchStatus80" role="status"></p><div id="searchResults80" class="edu-reader-list"></div>'+btn(e(reader80[8]),'stopsearch')+'</section><section class="edu-panel"><details open><summary>'+({cs:'Obsah knihy',ru:'Содержание',uk:'Зміст',en:'Contents'}[lang])+'</summary><div id="outline" class="edu-reader-list"></div></details></section><section class="edu-panel"><h3>'+tr(47)+'</h3><div id="bookmarks" class="edu-reader-list"></div></section><section class="edu-panel"><h3>'+tr(48)+'</h3><textarea class="edu-input" id="note" maxlength="1500" aria-label="'+tr(48)+'"></textarea>'+btn(tr(49),'note')+'<p class="edu-status" id="status" role="status"></p></section><section class="edu-panel"><details><summary>'+tr(51)+'</summary><div id="text" class="edu-reader-text"></div></details><p><small>'+tr(53)+'</small></p><p><small>'+tr(58)+'</small></p>'+btn(tr(56),'reset')+'</section></aside></div>';
+ root.innerHTML='<header class="edu-reader-top"><a class="edu-btn" href="'+back+'">‹ '+tr(41)+'</a><h1><img src="../brand/czechly-edu.webp" alt=""> Czechly EDU · '+e(title(b,lang))+'</h1><small>A1–B1 · v'+e(b.version)+'</small></header><p class="edu-notice">'+tr(54)+'</p><section class="edu-panel edu-reader-controls" style="display:flex">'+btn('‹ '+tr(43),'prev')+'<label>'+tr(42)+' <input class="edu-input" id="page" type="number" min="1" max="'+doc.numPages+'" value="'+page+'"> / '+doc.numPages+'</label>'+btn(tr(44)+' ›','next')+'<select class="edu-input" id="zoom" aria-label="Zoom"><option value="1">100% · Fit</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select>'+btn(tr(45),'bookmark')+'<div class="edu-reader-tools80">'+btn(e(reader80[0]),'spread')+btn(e(reader80[1]),'focus')+btn(e(reader80[2]),'fullscreen')+btn(e(reader83[theme83?2:1]),'theme')+'</div></section><div class="edu-reader-progress83" aria-label="'+e(reader83[0])+'"><progress id="reader-progress83" max="'+doc.numPages+'" value="'+page+'"></progress><span id="reader-position83"></span></div><div class="edu-reader-area"><div><div class="edu-reader-paper"><canvas aria-label="'+tr(42)+'"></canvas></div><div class="edu-panel edu-reader-links" id="links" hidden></div></div><aside class="edu-reader-side"><section class="edu-panel edu-reader-search80"><h3>'+e(reader80[3])+'</h3><form id="search80" class="edu-reader-search80"><input type="search" class="edu-input" aria-label="'+e(reader80[3])+'" maxlength="100" required><button type="submit" class="edu-btn">'+e(reader80[4])+'</button></form><p id="searchStatus80" role="status"></p><div id="searchResults80" class="edu-reader-list"></div>'+btn(e(reader80[8]),'stopsearch')+'</section><section class="edu-panel"><details open><summary>'+({cs:'Obsah knihy',ru:'Содержание',uk:'Зміст',en:'Contents'}[lang])+'</summary><div id="outline" class="edu-reader-list"></div></details></section><section class="edu-panel"><h3>'+tr(47)+'</h3><div id="bookmarks" class="edu-reader-list"></div></section><section class="edu-panel"><h3>'+tr(48)+'</h3><textarea class="edu-input" id="note" maxlength="1500" aria-label="'+tr(48)+'"></textarea>'+btn(tr(49),'note')+'<p class="edu-status" id="status" role="status"></p></section><section class="edu-panel"><details><summary>'+e(reader83[3])+'</summary><div id="notes83" class="edu-reader-list"></div></details></section><section class="edu-panel"><details><summary>'+tr(51)+'</summary><div id="text" class="edu-reader-text"></div></details><p><small>'+tr(53)+'</small></p><p><small>'+tr(58)+'</small></p>'+btn(tr(56),'reset')+'</section></aside></div>';
 }
 function save(){
  if(stopped||!doc)return;
  const payload={...data,expectedUser:me.id,version:b.version,page,bookmarks:[...bookmarks],notes:{...notes}};
  saveQueue=saveQueue.catch(()=>{}).then(async()=>{if(stopped)return;try{await api('edu/reading','PUT',payload);if(el('#status'))el('#status').textContent=t(lang,37)}catch{if(el('#status'))el('#status').textContent=t(lang,38)}});
 }
-function controls(){
+function renderNotes83(){
+ const list=el('#notes83');if(!list)return;
+ list.replaceChildren();
+ const entries=Object.entries(notes).sort((a,b)=>Number(a[0])-Number(b[0]));
+ if(!entries.length){list.textContent=reader83[4];return}
+ for(const [n,note] of entries){
+  const button=document.createElement('button');button.type='button';button.className='edu-btn';button.dataset.r='goto:'+n;
+  button.textContent=t(lang,42)+' '+n;
+  const excerpt=document.createElement('small');excerpt.textContent=note.slice(0,100);button.append(excerpt);list.append(button);
+ }
+}
+function controls(resetNote=false){
  el('#page').value=page;
- el('#note').value=notes[page]||'';
+ if(resetNote||el('#note').dataset.page!==String(page)){el('#note').value=notes[page]||'';el('#note').dataset.page=String(page)}
+ el('#reader-progress83').value=page;
+ el('#reader-position83').textContent=t(lang,42)+' '+page+' / '+doc.numPages;
+ el('[data-r=theme]').textContent=reader83[theme83?2:1];el('[data-r=theme]').setAttribute('aria-pressed',String(theme83));
+ renderNotes83();
  el('[data-r=prev]').disabled=page===1;el('[data-r=next]').disabled=page+(spread?1:0)>=doc.numPages;
  el('[data-r=spread]').setAttribute('aria-pressed',String(spread));el('[data-r=focus]').setAttribute('aria-pressed',String(root.classList.contains('focus80')));
  el('[data-r=bookmark]').textContent=t(lang,bookmarks.includes(page)?46:45);
@@ -72,6 +96,7 @@ function go(n){
  if(!doc||stopped)return;
  const next=Math.max(1,Math.min(doc.numPages,Math.trunc(Number(n))||page));
  if(next===page){controls();return}
+ const note=el('#note');if(note&&note.value.trim()!==(notes[page]||'')&&!window.confirm(reader83[5])){el('#page').value=page;return}
  page=next;void render();save();
 }
 root.addEventListener('click',ev=>{
@@ -80,10 +105,15 @@ root.addEventListener('click',ev=>{
  else if(a==='spread'){spread=!spread;void render()}
  else if(a==='focus'){root.classList.toggle('focus80');void render()}
  else if(a==='fullscreen'){if(document.fullscreenElement){void document.exitFullscreen().catch(()=>{})}else if(root.requestFullscreen){void root.requestFullscreen().catch(()=>{root.classList.add('focus80');void render()})}else{root.classList.toggle('focus80');void render()}}
+ else if(a==='theme'){theme83=!theme83;document.body.dataset.theme=theme83?'dark':'light';try{localStorage.setItem('czechly:edu-reader-theme',theme83?'dark':'light')}catch{}controls()}
  else if(a==='stopsearch'){searchEpoch++;el('#searchStatus80').textContent=''}
  else if(a==='bookmark'){if(bookmarks.includes(page))bookmarks=bookmarks.filter(x=>x!==page);else if(bookmarks.length<150)bookmarks.push(page);controls();save()}
- else if(a==='reset'){if(!window.confirm(t(lang,57)))return;saveQueue=saveQueue.catch(()=>{}).then(async()=>{try{await api('edu/reading','DELETE',{...data,version:b.version});if(stopped)return;page=1;bookmarks=[];notes={};void render();el('#status').textContent=t(lang,37)}catch{if(el('#status'))el('#status').textContent=t(lang,38)}})}
- else if(a==='note'){const value=el('#note').value.trim();const next={...notes};if(value)next[page]=value;else delete next[page];if(new TextEncoder().encode(JSON.stringify(next)).length>20000){el('#status').textContent=t(lang,38);return}notes=next;save()}
+ else if(a==='reset'){if(!window.confirm(t(lang,57)))return;saveQueue=saveQueue.catch(()=>{}).then(async()=>{try{await api('edu/reading','DELETE',{...data,version:b.version});if(stopped)return;page=1;bookmarks=[];notes={};controls(true);void render();el('#status').textContent=t(lang,37)}catch{if(el('#status'))el('#status').textContent=t(lang,38)}})}
+ else if(a==='note'){const value=el('#note').value.trim();const next={...notes};if(value)next[page]=value;else delete next[page];if(new TextEncoder().encode(JSON.stringify(next)).length>20000){el('#status').textContent=t(lang,38);return}notes=next;renderNotes83();save()}
+});
+document.addEventListener('keydown',ev=>{
+ if(!doc||stopped||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.defaultPrevented||ev.target.closest?.('input,textarea,select,button,a,[contenteditable=true]'))return;
+ if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){ev.preventDefault();go(page+(ev.key==='ArrowRight'?1:-1)*(spread?2:1))}
 });
 root.addEventListener('submit',async ev=>{
  if(ev.target.id!=='search80')return;ev.preventDefault();if(!doc||stopped)return;

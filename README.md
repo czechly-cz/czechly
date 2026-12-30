@@ -17,6 +17,13 @@
 </div>
 
 
+## Czechly 8.3.0 — Digital publishing workspace
+- A dedicated catalogue on both Czechly domains, with search, sort, edition planning, personal reading progress, and filtering of 20 existing public learning PDFs.
+- Volume I (A1–B1) remains the current editorial edition. Volume II (B1–C2) is planned, not published. Three original magazine readings introduce practical comprehension tasks with answer keys.
+- Reader: current page indicator, dark interface, keyboard page navigation, saved note index and protection against accidentally discarding edited notes. Existing bookmarks, search, contents, focus and two-page modes remain.
+- EDU administration: overview, publications/files, readers/permissions and publishing plan. Uses existing private catalogue and permission APIs; does not introduce payment processing or unlock books; no new database migration.
+- The four-language website guide knows the expanded catalogue. It remains a non-generative assistant using predefined public knowledge and existing curriculum retrieval.
+
 ## Czechly 8.2.0 — Czechly & Czechly EDU identity / website guide
 - `brand/czechly.webp` and `brand/czechly-edu.webp`: two distinct brand symbols; PNG wordmarks and the archived original are in `brand/`.
 - Refreshed desktop/mobile workspace, course pages, EDU catalogue, reader and English course. The public PWA cache was versioned; existing study data and book grants are unchanged.

@@ -23,6 +23,23 @@ with sync_playwright() as p:
  page.wait_for_load_state('networkidle')
  assert page.locator('.edu-card').count()==3
  assert page.locator('a[href*="reader.html"]').count()==0
+ page.locator('[data-edu-search]').fill('ucebnice')
+ assert page.locator('.edu-card').count()==1
+ page.locator('[data-edu-search]').fill('xyzz000')
+ assert page.locator('.edu-card').count()==0
+ page.locator('[data-edu-search]').fill('')
+ page.locator('[data-edu-filter]').select_option('mine')
+ assert page.locator('.edu-card').count()==0
+ page.locator('[data-edu-filter]').select_option('all')
+ assert page.locator('.edu-card').count()==3
+ assert page.locator('[data-edu-resources] article').count()==20
+ page.locator('[data-edu-resource-filter=type]').select_option('grammar')
+ assert page.locator('[data-edu-resources] article').count()==3
+ page.locator('[data-edu-resource-filter=level]').select_option('profi')
+ assert page.locator('[data-edu-resources] article').count()==1
+ assert page.locator('[data-edu-resources] a').get_attribute('href').endswith('czechly-v3-register.pdf')
+ assert page.locator('#magazine83 article').count()==3
+
  page.get_by_role('button',name='Ukázka',exact=True).first.click()
  page.locator('dialog[open] img').wait_for(state='visible')
  page.get_by_role('button',name='Zavřít',exact=True).click()
@@ -57,7 +74,7 @@ with sync_playwright() as p:
  const me={id:'mock-user',role:'student',ageConfirmed:true};
  if(p==='me')return me;
  if(p==='edu/open')return {book:b,bytes:new Uint8Array(BYTES),userId:me.id};
- if(p==='edu/reading'&&m==='GET')return null;
+ if(p==='edu/reading'&&m==='GET')return window.__saved||null;
  if(p==='edu/reading'&&m==='PUT'){window.__saved=d;return null;}
  if(p==='edu/books')return [b];if(p==='edu/grants')return [{book_id:'textbook'}];throw Error('not mocked');
  }};""".replace('PAGES',str(pages)).replace('BYTES',json.dumps(list(actual)))
@@ -93,7 +110,32 @@ with sync_playwright() as p:
  page.wait_for_function("window.__saved?.bookmarks.includes(2)")
  page.locator('#note').fill('Test poznámky');page.get_by_role('button',name='Uložit poznámku').click()
  page.wait_for_function("window.__saved?.notes['2']==='Test poznámky'")
+ assert page.locator('#reader-progress83').evaluate('(p)=>p.value')==2
+ page.get_by_role('button',name='Tmavý režim',exact=True).click()
+ assert page.locator('body').get_attribute('data-theme')=='dark'
+ page.get_by_role('button',name='Světlý režim',exact=True).click()
+ assert page.locator('body').get_attribute('data-theme')=='light'
+ page.locator('#notes83').locator('..').locator('summary').click()
+ assert page.locator('#notes83 button').count()==1
+ page.locator('#note').fill('Neuložená změna')
+ page.once('dialog',lambda dialog:dialog.dismiss())
+ page.get_by_role('button',name='‹ Předchozí',exact=True).click()
+ assert page.locator('#page').input_value()=='2'
+ assert page.locator('#note').input_value()=='Neuložená změna'
+ page.locator('#note').fill('Test poznámky')
+
  page.screenshot(path='/tmp/czechly-edu-reader.png',full_page=True)
+ # Stable mocked library response with an existing reading position.
+ page.unroute('**/cloud.js?v=81')
+ resume=mock.replace("return window.__saved||null;","return {page:2,bookmarks:[2],notes:{}};")
+ page.route('**/cloud.js?v=81',lambda route:route.fulfill(body=resume,content_type='application/javascript'))
+ page.goto(base+'edu/index.html?lang=cs')
+ page.get_by_role('link',name='Pokračovat ve čtení',exact=True).wait_for()
+ page.locator('[data-edu-filter]').select_option('started')
+ assert page.locator('.edu-card').count()==1
+ page.unroute('**/cloud.js?v=81')
+ page.route('**/cloud.js?v=81',lambda route:route.fulfill(body=mock,content_type='application/javascript'))
+
  assert not errors,errors
  print('PASS: public preview; four languages; mobile layout; guest blocked; actual PDF.js rendering, page navigation, bookmarked page and note sync.')
  # A PDF decode error must not be reported as a failed account login.

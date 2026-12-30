@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const ctx=vm.createContext({});
+vm.runInContext(fs.readFileSync('edu/library.js','utf8'),ctx);
+const {books,filterBooks83,filterResources83}=ctx.CzechlyEDU;
+test('Catalogue search ignores Czech diacritics; filters and ordering never expose ungranted books in personal views',()=>{
+ const list=[...books].map(b=>({...b}));
+ assert.equal(filterBooks83(list,{query:'ucebnice'})[0].id,'textbook');
+ assert.equal(filterBooks83(list,{lang:'ru',query:'тетрадь'})[0].id,'workbook');
+ assert.equal(filterBooks83(list,{sort:'pages'})[0].id,'textbook');
+ assert.equal(filterBooks83(list,{filter:'mine',allowed:b=>b.id==='dictionary'})[0].id,'dictionary');
+ assert.equal(filterBooks83(list,{filter:'started',allowed:b=>b.id==='dictionary',reading:{textbook:{page:15}}}).length,0);
+ assert.equal(filterBooks83(list,{filter:'started',allowed:b=>b.id==='dictionary',reading:{dictionary:{page:15}}})[0].id,'dictionary');
+ list[0].visible=false;
+ assert.equal(filterBooks83(list).length,2);
+ assert.equal(filterBooks83(list,{admin:true}).length,3);
+ assert.equal(filterBooks83([...list,{id:'arbitrary',published:true,visible:true}]).length,2);
+});
+test('Every public material has a real, matching PDF and language/level filters',()=>{
+ const all=filterResources83();assert.equal(all.length,20);
+ for(const r of all){const p='pdf/czechly-'+r.id+'.pdf';assert.ok(fs.existsSync(p),p);assert.equal(fs.readFileSync(p).subarray(0,5).toString(),'%PDF-');assert.equal(fs.readFileSync(p).compare(fs.readFileSync('apps/web/public/'+p)),0)}
+ assert.equal(filterResources83({type:'grammar',level:'profi'})[0].id,'v3-register');
+ const practice=filterResources83({type:'practice',lang:'en',level:'beginner'});assert.equal(practice.length,2);
+ assert.ok(practice.every(r=>r.lang==='en'));
+ assert.equal(filterResources83({type:'nope'}).length,0);
+});
+test('Public cache and both hosting trees stay synchronized; private reader content remains uncached',()=>{
+ for(const p of ['edu/library.js','edu/edu.css','edu/reader.js','edu/reader.html','edu/landing.js','edu/index.html','guide82.js','app.html','index.html','sw.js'])assert.equal(fs.readFileSync(p).compare(fs.readFileSync('apps/web/public/'+p)),0,p);
+ const sw=fs.readFileSync('sw.js','utf8');assert.match(sw,/8\.3\.0/);assert.doesNotMatch(sw,/edu\/reader\.html|edu\/audio-player|edu\/a1-b1\/audio\/|api\/coach/);
+});
