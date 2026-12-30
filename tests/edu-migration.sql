@@ -100,6 +100,27 @@ begin
 end;
 $$;
 
+-- Student can save progress, bookmarks and notes only for books with an active grant.
+set role authenticated;
+select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false);
+insert into public.czechly_edu_reading_progress(user_id,book_id,last_page)
+values ('10000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001',3);
+insert into public.czechly_edu_bookmarks(user_id,book_id,page_number,label)
+values ('10000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001',3,'Test bookmark');
+insert into public.czechly_edu_notes(user_id,book_id,page_number,note)
+values ('10000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001',3,'Test note');
+do $
+begin
+  begin
+    insert into public.czechly_edu_reading_progress(user_id,book_id,last_page)
+    values ('10000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000004',1);
+    raise exception 'unentitled_progress_write_was_allowed';
+  exception when insufficient_privilege then null;
+  end;
+end;
+$;
+reset role;
+
 -- Card order and webhook fulfillment are idempotent.
 do $$
 declare v_order uuid;
