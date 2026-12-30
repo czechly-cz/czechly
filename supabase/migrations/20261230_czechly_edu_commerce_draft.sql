@@ -120,6 +120,34 @@ create table if not exists public.czechly_edu_access_grants (
   revoked_at timestamptz
 );
 
+create table if not exists public.czechly_edu_reading_progress (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  book_id uuid not null references public.czechly_edu_products(id) on delete cascade,
+  last_page integer not null default 1 check (last_page >= 1),
+  updated_at timestamptz not null default now(),
+  primary key(user_id,book_id)
+);
+
+create table if not exists public.czechly_edu_bookmarks (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  book_id uuid not null references public.czechly_edu_products(id) on delete cascade,
+  page_number integer not null check (page_number >= 1),
+  label text not null default '',
+  created_at timestamptz not null default now(),
+  unique(user_id,book_id,page_number)
+);
+
+create table if not exists public.czechly_edu_notes (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  book_id uuid not null references public.czechly_edu_products(id) on delete cascade,
+  page_number integer not null check (page_number >= 1),
+  note text not null check (length(trim(note)) between 1 and 10000),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
 create table if not exists public.czechly_edu_audit_events (
   id bigint generated always as identity primary key,
   actor_id uuid references auth.users(id) on delete set null,
@@ -149,12 +177,15 @@ alter table public.czechly_edu_payment_settings enable row level security;
 alter table public.czechly_edu_orders enable row level security;
 alter table public.czechly_edu_order_items enable row level security;
 alter table public.czechly_edu_access_grants enable row level security;
+alter table public.czechly_edu_reading_progress enable row level security;
+alter table public.czechly_edu_bookmarks enable row level security;
+alter table public.czechly_edu_notes enable row level security;
 alter table public.czechly_edu_audit_events enable row level security;
 
 revoke all on public.czechly_edu_products,public.czechly_edu_private_assets,
   public.czechly_edu_product_prices,public.czechly_edu_payment_settings,public.czechly_edu_bundle_items,
   public.czechly_edu_orders,public.czechly_edu_order_items,
-  public.czechly_edu_access_grants,public.czechly_edu_audit_events
+  public.czechly_edu_access_grants,public.czechly_edu_reading_progress,public.czechly_edu_bookmarks,public.czechly_edu_notes,public.czechly_edu_audit_events
   from anon,authenticated;
 
 grant select,insert,update,delete on public.czechly_edu_products,
@@ -164,6 +195,8 @@ grant select on public.czechly_edu_products,public.czechly_edu_product_prices,
   public.czechly_edu_bundle_items,public.czechly_edu_payment_settings to anon;
 grant select on public.czechly_edu_orders,public.czechly_edu_order_items,
   public.czechly_edu_access_grants to authenticated;
+grant select,insert,update,delete on public.czechly_edu_reading_progress,
+  public.czechly_edu_bookmarks,public.czechly_edu_notes to authenticated;
 grant select on public.czechly_edu_audit_events to authenticated;
 grant usage,select on sequence public.czechly_edu_audit_events_id_seq to authenticated;
 
@@ -233,6 +266,25 @@ create policy edu_grants_owner_or_admin_read on public.czechly_edu_access_grants
   for select to authenticated using (
     user_id=(select auth.uid()) or exists(select 1 from public.czechly_roles r
       where r.user_id=(select auth.uid()) and r.role='admin'));
+create policy edu_progress_owner on public.czechly_edu_reading_progress
+  for all to authenticated
+  using (user_id=(select auth.uid()) and exists(select 1 from public.czechly_edu_access_grants g
+    where g.user_id=(select auth.uid()) and g.book_id=czechly_edu_reading_progress.book_id and g.revoked_at is null))
+  with check (user_id=(select auth.uid()) and exists(select 1 from public.czechly_edu_access_grants g
+    where g.user_id=(select auth.uid()) and g.book_id=czechly_edu_reading_progress.book_id and g.revoked_at is null));
+create policy edu_bookmarks_owner on public.czechly_edu_bookmarks
+  for all to authenticated
+  using (user_id=(select auth.uid()) and exists(select 1 from public.czechly_edu_access_grants g
+    where g.user_id=(select auth.uid()) and g.book_id=czechly_edu_bookmarks.book_id and g.revoked_at is null))
+  with check (user_id=(select auth.uid()) and exists(select 1 from public.czechly_edu_access_grants g
+    where g.user_id=(select auth.uid()) and g.book_id=czechly_edu_bookmarks.book_id and g.revoked_at is null));
+create policy edu_notes_owner on public.czechly_edu_notes
+  for all to authenticated
+  using (user_id=(select auth.uid()) and exists(select 1 from public.czechly_edu_access_grants g
+    where g.user_id=(select auth.uid()) and g.book_id=czechly_edu_notes.book_id and g.revoked_at is null))
+  with check (user_id=(select auth.uid()) and exists(select 1 from public.czechly_edu_access_grants g
+    where g.user_id=(select auth.uid()) and g.book_id=czechly_edu_notes.book_id and g.revoked_at is null));
+
 create policy edu_audit_admin_read on public.czechly_edu_audit_events
   for select to authenticated using (exists(select 1 from public.czechly_roles r
     where r.user_id=(select auth.uid()) and r.role='admin'));
