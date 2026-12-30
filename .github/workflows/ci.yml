@@ -74,3 +74,4 @@ jobs:
           python tests/smoke_studio50.py
           python tests/smoke51.py
           python tests/smoke_analytics63.py
+          python tests/smoke_edu.py
