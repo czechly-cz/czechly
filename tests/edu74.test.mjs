@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { createHash, webcrypto } from 'node:crypto';
 const code=fs.readFileSync('cloud.js','utf8');
 const book={id:'textbook',title:'Učebnice',version:'0.4',pages:278,visible:true,file_path:'textbook/12345678-1234-1234-1234-123456789abc.pdf'};
-const audioFixture=Buffer.from('ID3\\u0004\\u0000\\u0000Czechly audio test');
+const audioFixture=Buffer.from([0x49,0x44,0x33,0x04,0x00,0x00,0x43,0x7a]);
 const audioRow={track:1,audio_b64:audioFixture.toString('base64'),byte_count:audioFixture.length,sha256:createHash('sha256').update(audioFixture).digest('hex')};
 function boot({role='student',grant=false,ageConfirmed=true,loggedIn=true}={}){
  const calls=[];
@@ -71,8 +71,8 @@ test('Editorial listening pages no longer embed or link public MP3 files and rem
   const web=fs.readFileSync('apps/web/public/edu/a1-b1/'+id+'.html','utf8');
   assert.equal(root,web,id);
   assert.match(root,new RegExp('data-track="'+n+'"'));
-  assert.match(root,/audio-player\\.js/);
-  assert.doesNotMatch(root,/(?:src|href)="audio\\/\\d{2}\\.mp3"/);
+  assert.match(root,/audio-player\.js/);
+  assert.doesNotMatch(root,/(?:src|href)="audio\/\d{2}\.mp3"/);
  }
  for(const p of ['edu/a1-b1/index.html','apps/web/public/edu/a1-b1/index.html']){
   const html=fs.readFileSync(p,'utf8');
