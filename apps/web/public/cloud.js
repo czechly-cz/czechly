@@ -222,6 +222,12 @@ globalThis.CzechlyCloud=(()=>{
    ]);
    return products.map(p=>({...p,price:prices.find(x=>x.product_id===p.id)||null,books:bundles.filter(x=>x.bundle_id===p.id).map(x=>x.book_id)}));
   }
+  if(path==='edu/card-checkout'&&method==='POST'){
+   const u=await user();if(!u)throw Error('Sign in required');
+   const productId=String(data?.productId||''),currency=String(data?.currency||'').toUpperCase();
+   if(!/^[a-f0-9-]{36}$/i.test(productId)||!['UAH','CZK','EUR','GBP'].includes(currency))throw Error('Invalid order');
+   return request('/functions/v1/czechly-edu-stripe-checkout','POST',{productId,currency});
+  }
   if(path==='edu/create-order'&&method==='POST'){
    const u=await user();if(!u)throw Error('Sign in required');
    const productId=String(data?.productId||''),currency=String(data?.currency||'').toUpperCase();
