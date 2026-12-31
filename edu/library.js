@@ -108,7 +108,7 @@ globalThis.CzechlyEDU=(()=>{
   const content=d.querySelector('[data-preview-content]'), prev=d.querySelector('[data-preview-prev]'), next=d.querySelector('[data-preview-next]');
   function render(){
    const p=pages[page-1];
-   content.innerHTML=page===0?'<p class="edu-sample-label841">'+e(copy[1])+'</p><img src="'+e(base+b.id+'-sample.webp')+'" alt="'+e(copy[1])+'">':'<article class="edu-sample-paper841"><p class="edu-sample-label841">'+e(copy[2])+'</p><small>'+e(p[0])+'</small><h2 lang="cs">'+e(p[1])+'</h2><p lang="cs">'+e(p[2])+'</p><aside lang="ru">'+e(p[3])+'</aside><h3>'+e(copy[3])+'</h3><p lang="cs">'+e(p[4])+'</p><details><summary>'+e(copy[4])+'</summary><p lang="cs">'+e(p[5])+'</p></details></article>';
+   content.innerHTML=page===0?'<p class="edu-sample-label841">'+e(copy[1])+'</p><img src="'+e(base+b.id+'-sample.webp')+'" alt="'+e(copy[1])+'">':'<article class="edu-sample-paper841"><p class="edu-sample-label841">'+e(copy[2])+'</p><small>'+e(p[0])+'</small><h2 lang="cs">'+e(p[1])+'</h2><p lang="cs">'+e(p[2])+'</p><div class="edu-sample-hint841" lang="ru">'+e(p[3])+'</div><h3>'+e(copy[3])+'</h3><p lang="cs">'+e(p[4])+'</p><details><summary>'+e(copy[4])+'</summary><p lang="cs">'+e(p[5])+'</p></details></article>';
    d.querySelector('[data-preview-page]').textContent=t(lang,42)+' '+(page+1)+' / '+total;
    prev.disabled=page===0;next.disabled=page===total-1;content.scrollTop=0;
   }
