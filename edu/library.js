@@ -74,6 +74,43 @@ globalThis.CzechlyEDU=(()=>{
   if(sort==='recommended')items.sort((a,b)=>i(a)-i(b));
   return items;
  }
+ // Public preview manifest: only these selected editorial v0.4 pages are published.
+ const preview85=Object.freeze({
+  textbook:[[14,'A1','Kdo jsem?'],[15,'A1','Rozhovor v praxi'],[16,'A1','Být v přítomnosti'],[95,'A2','Rozhovor v praxi'],[96,'A2','Průběh a jednorázový výsledek'],[183,'B1','Rozhovor v praxi'],[184,'B1','Vid: jak se liší perspektiva']],
+  workbook:[[12,'A1','Kdo jsem?'],[13,'A1','Gramatika v praxi'],[17,'A1','Klíč k řešení'],[70,'A2','Vzpomínky a příběhy'],[71,'A2','Gramatika v praxi'],[134,'B1','Děj a výsledek'],[135,'B1','Gramatika v praxi']],
+  dictionary:[[12,'A1','Kdo jsem?'],[14,'A1','Být v přítomnosti'],[15,'A1','Zápor, otázka a původ'],[66,'A2','Vzpomínky a příběhy'],[68,'A2','Průběh a jednorázový výsledek'],[126,'B1','Děj a výsledek'],[128,'B1','Vid: jak se liší perspektiva']]
+ });
+ const previewCopy85={
+  cs:['7 stran zdarma','Vybrané strany redakčního vydání v0.4 · A1, A2, B1.','Ukázka','Strana v knize','Zvětšit stranu','Stránku se nepodařilo načíst.','Vybrat stranu'],
+  ru:['7 страниц бесплатно','Избранные страницы редакционного издания v0.4 · A1, A2, B1.','Урывок','Страница книги','Увеличить страницу','Не удалось загрузить страницу.','Выбрать страницу'],
+  uk:['7 сторінок безплатно','Вибрані сторінки редакційного видання v0.4 · A1, A2, B1.','Уривок','Сторінка книжки','Збільшити сторінку','Не вдалося завантажити сторінку.','Вибрати сторінку'],
+  en:['7 free pages','Selected pages from editorial edition v0.4 · A1, A2, B1.','Preview','Book page','Enlarge page','Unable to load the page.','Choose a page']
+ };
+ function openPreview85(el,b,{lang,base,after}){
+  const pages=preview85[b.id];if(!pages)return;
+  const c=previewCopy85[lang]||previewCopy85.cs,tr=n=>e(t(lang,n));
+  const d=document.createElement('dialog');d.className='edu-preview edu-preview85';d.setAttribute('aria-labelledby','previewTitle85');
+  d.innerHTML='<header class="edu-preview-top"><div><h3 id="previewTitle85">'+e(title(b,lang))+' · '+tr(9)+'</h3><p>'+e(c[1])+'</p></div><button type="button" class="edu-btn" data-preview-close autofocus>'+tr(21)+'</button></header><nav class="edu-preview-nav85" aria-label="'+e(c[6])+'"><button type="button" class="edu-btn" data-preview-prev>'+tr(43)+'</button><output aria-live="polite" data-preview-count></output><button type="button" class="edu-btn" data-preview-next>'+tr(44)+'</button></nav><div class="edu-preview-pages85" role="group" aria-label="'+e(c[6])+'">'+pages.map(([n,level],i)=>'<button type="button" class="edu-btn" data-preview-i="'+i+'" aria-label="'+e(c[3]+' '+n+', '+level)+'">'+e(level)+' · '+n+'</button>').join('')+'</div><p class="edu-preview-caption85" data-preview-caption></p><div class="edu-preview-paper85"><img alt="" decoding="async" width="1150" height="1627"><p role="status" data-preview-error hidden>'+e(c[5])+'</p></div><footer class="edu-preview-foot85"><a class="edu-btn" data-preview-zoom target="_blank" rel="noopener noreferrer">'+e(c[4])+' ↗</a></footer>';
+  el.append(d);
+  const $=s=>d.querySelector(s),img=$('img'),prev=$('[data-preview-prev]'),next=$('[data-preview-next]'),err=$('[data-preview-error]'),zoom=$('[data-preview-zoom]');let ix=0;
+  function show(n){
+   ix=Math.max(0,Math.min(pages.length-1,n));const [page,level,heading]=pages[ix];
+   const src=base+'previews/'+b.id+'-'+String(page).padStart(3,'0')+'.webp';
+   err.hidden=true;img.hidden=false;img.alt=heading+' · '+c[3]+' '+page;img.src=src;zoom.href=src;
+   $('[data-preview-count]').textContent=c[2]+' '+(ix+1)+' / '+pages.length;
+   $('[data-preview-caption]').textContent=level+' · '+c[3]+' '+page+' · '+heading;
+   prev.disabled=ix===0;next.disabled=ix===pages.length-1;
+   for(const btn of d.querySelectorAll('[data-preview-i]')){btn.setAttribute('aria-pressed',String(Number(btn.dataset.previewI)===ix))}
+   d.scrollTop=0;
+  }
+  img.onerror=()=>{img.hidden=true;err.hidden=false};
+  $('[data-preview-close]').onclick=()=>d.close();
+  prev.onclick=()=>show(ix-1);next.onclick=()=>show(ix+1);
+  for(const btn of d.querySelectorAll('[data-preview-i]'))btn.onclick=()=>show(Number(btn.dataset.previewI));
+  d.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();show(ix+(ev.key==='ArrowRight'?1:-1))}});
+  d.onclose=()=>{d.remove();after?.()};
+  show(0);d.showModal();
+ }
  const mounted83=new WeakMap();
  function mount(el,{lang='cs',me=null,cloudMode=false,online=false,assetBase='./edu/',loginHref='#login',standalone=false}={}){
   if(!el)return; const tr=n=>e(t(lang,n)), c=catalog83[lang]||catalog83.cs, ct=n=>e(c[n]), pub=publishing83[lang]||publishing83.cs, pt=n=>e(pub[n]), base=assetBase, full=cloudMode&&online;
@@ -90,7 +127,7 @@ globalThis.CzechlyEDU=(()=>{
    el.querySelector('[data-edu-count]').textContent=c[9]+': '+select.length+' / '+catalog.filter(b=>b.visible||me?.role==='admin').length;
    grid.innerHTML=select.map(b=>{
     const open=allowed(b),pos=open?reading[b.id]?.page:0,ratio=pos?Math.max(1,Math.min(100,Math.round(pos/Math.max(1,b.pages)*100))):0;
-    return '<article class="edu-card"><div class="edu-art"><img src="'+base+b.id+'-cover.webp" alt="'+e(title(b,lang))+'"></div><div class="edu-card-body"><span class="edu-tag">A1–B1 · v'+e(b.version)+'</span><h3>'+e(title(b,lang))+'</h3><p>'+e(description(b,lang))+'</p><small>'+e(b.pages)+' '+tr(5)+' · '+(open?tr(10):loaded&&!exists(b)?tr(13):tr(12))+'</small>'+(pos?'<div class="edu-read-progress83"><small>'+ct(8)+' '+e(pos)+' / '+e(b.pages)+'</small><progress max="100" value="'+ratio+'" aria-label="'+ct(17)+'"></progress></div>':'')+'<div class="edu-card-actions">'+button(t(lang,9),'sample:'+b.id)+(open?'<a class="edu-btn primary" href="'+href(b)+'">'+(pos?ct(7):tr(10))+'</a>':!me?'<a class="edu-btn primary" href="'+e(loginHref)+'">'+tr(11)+'</a>':'<button class="edu-btn" disabled>'+tr(12)+'</button>')+'</div></div></article>'
+    return '<article class="edu-card"><div class="edu-art"><img src="'+base+b.id+'-cover.webp" alt="'+e(title(b,lang))+'"></div><div class="edu-card-body"><span class="edu-tag">A1–B1 · v'+e(b.version)+'</span><h3>'+e(title(b,lang))+'</h3><p>'+e(description(b,lang))+'</p><small>'+e(b.pages)+' '+tr(5)+' · '+(open?tr(10):loaded&&!exists(b)?tr(13):tr(12))+'</small>'+(pos?'<div class="edu-read-progress83"><small>'+ct(8)+' '+e(pos)+' / '+e(b.pages)+'</small><progress max="100" value="'+ratio+'" aria-label="'+ct(17)+'"></progress></div>':'')+'<div class="edu-card-actions">'+'<small class="edu-free-preview85">'+e((previewCopy85[lang]||previewCopy85.cs)[0])+'</small>'+button(t(lang,9),'sample:'+b.id)+(open?'<a class="edu-btn primary" href="'+href(b)+'">'+(pos?ct(7):tr(10))+'</a>':!me?'<a class="edu-btn primary" href="'+e(loginHref)+'">'+tr(11)+'</a>':'<button class="edu-btn" disabled>'+tr(12)+'</button>')+'</div></div></article>'
    }).join('')||'<div class="edu-empty83"><p>'+tr(40)+'</p>'+button(c[10],'clear')+'</div>';
    const summary=el.querySelector('[data-edu-reading-summary]');if(summary){
     const started=catalog.filter(b=>allowed(b)&&reading[b.id]?.page>0);
@@ -129,7 +166,7 @@ globalThis.CzechlyEDU=(()=>{
   el.onchange=ev=>{if(ev.target.matches('[data-edu-filter]')){filter=ev.target.value;drawResults()}if(ev.target.matches('[data-edu-sort]')){sort=ev.target.value;drawResults()}if(ev.target.matches('[data-edu-resource-filter]')){resourceFilters[ev.target.dataset.eduResourceFilter]=ev.target.value;drawResources()}};
   el.onclick=ev=>{const action=ev.target.closest('[data-edu]')?.dataset.edu;if(action==='refresh')void load();if(action==='catalog')el.querySelector('#catalog83')?.scrollIntoView({block:'start'});
    if(action==='clear'){query='';filter='all';sort='recommended';draw();el.querySelector('[data-edu-search]')?.focus()}
-   if(action?.startsWith('sample:')){const b=books.find(x=>x.id===action.slice(7));if(!b)return;const d=document.createElement('dialog');d.className='edu-preview';d.innerHTML='<div class="edu-preview-top"><h3>'+e(title(b,lang))+' · '+tr(9)+' · v0.4'+'</h3><button class="edu-btn" autofocus>'+tr(21)+'</button></div><img src="'+base+b.id+'-sample.webp" alt="'+tr(9)+'">';el.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>{d.remove();drawResults()};d.showModal()}
+   if(action?.startsWith('sample:')){const b=books.find(x=>x.id===action.slice(7));if(!b)return;openPreview85(el,b,{lang,base,after:()=>{drawResults();el.querySelector('[data-edu="sample:'+b.id+'"]')?.focus()}})}
   };
   void load();
  }
@@ -154,5 +191,5 @@ globalThis.CzechlyEDU=(()=>{
   el.onclick=ev=>{const section=ev.target.closest('[data-edu-admin-tab]')?.dataset.eduAdminTab;if(section){if(!busy){tab=section;showTab()}return}const action=ev.target.closest('[data-edu]')?.dataset.edu; if(!action)return;const [kind,user_id]=action.split(':');if(['grant','revoke'].includes(kind))void act(()=>api('edu/admin/grants',kind==='grant'?'POST':'DELETE',{book_id:id,user_id,expectedUser:me.id}))};
   draw(t(lang,39));void load();
  }
- return Object.freeze({mount,admin,t,e,books,title,api,filterBooks83,filterResources83});
+ return Object.freeze({mount,admin,t,e,books,title,api,filterBooks83,filterResources83,preview85});
 })();

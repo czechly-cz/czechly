@@ -17,6 +17,12 @@
 </div>
 
 
+## Czechly 8.5.0 — extended public book previews
+
+- Seven selected pages from each Czechly EDU editorial v0.4 publication: textbook, workbook and dictionary (21 public WebP pages). Authentic excerpts span A1, A2 and B1.
+- Keyboard, direct page selection and next/previous navigation, original page numbering, full-size view and four interface languages.
+- Only selected public images are deployed, not full PDFs or companion audio; existing access controls remain unchanged.
+
 ## Czechly 8.4.0 — study workspace and learning resources
 
 - Device-local saved lessons and recently opened lessons, scoped to the signed-in user or guest; no cross-device sync or partially finished quiz restoration.
