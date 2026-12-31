@@ -38,7 +38,8 @@ with sync_playwright() as p:
  page.locator('[data-edu-resource-filter=level]').select_option('profi')
  assert page.locator('[data-edu-resources] article').count()==1
  assert page.locator('[data-edu-resources] a').get_attribute('href').endswith('czechly-v3-register.pdf')
- assert page.locator('#magazine83 article').count()==3
+ assert page.locator('#magazine83 article').count()==5
+ assert page.locator('#teachers84 article').count()==3
 
  page.get_by_role('button',name='Ukázka',exact=True).first.click()
  page.locator('dialog[open] img').wait_for(state='visible')

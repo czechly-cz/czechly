@@ -12,9 +12,9 @@
  const $=s=>document.querySelector(s),account=$('#edu-account'),mount=$('#edu-library'),trusted=!!CzechlyCloud.trustedOrigin;let me=null;
  document.documentElement.lang=lang;document.title='Czechly EDU — '+CzechlyEDU.t(lang,0);$('#edu-lang').value=lang;$('#edu-lang').onchange=ev=>location.assign('./index.html?lang='+ev.target.value);
  try{if(JSON.parse(localStorage.getItem('czechly:theme33'))==='dark')document.documentElement.dataset.theme='dark'}catch{}
- $('#edu-nav').innerHTML=link(app+'#home',c[0])+link('#catalog83',c[1])+link('#editions83',nav83[0])+link('#resources83',nav83[1])+link('#magazine83',nav83[2])+link('./a1-b1/index.html',c[2]);
+ $('#edu-nav').innerHTML=link(app+'#home',c[0])+link('#catalog83',c[1])+link('#editions83',nav83[0])+link('#resources83',nav83[1])+link('#magazine83',nav83[2])+link('#teachers84',({cs:'Pro lektory',ru:'Преподавателям',uk:'Викладачам',en:'For teachers'})[lang])+link('./a1-b1/index.html?lang='+lang,c[2]);
  $('#edu-next').innerHTML='<small>'+e(c[9])+'</small><h2>'+e(c[10])+'</h2><p>'+e(c[11])+'</p>';
- $('#edu-footer').innerHTML='<span>© Czechly EDU · Czech Learning Platform</span><div>'+link(app+'#privacy',c[12])+link(app+'#terms',c[13])+'</div>';
+ $('#edu-footer').innerHTML='<span>© Czechly EDU · Czech Learning Platform</span><div>'+link(app+'#cooperation',({cs:'Spolupráce',ru:'Сотрудничество',uk:'Співпраця',en:'Collaboration'})[lang])+link(app+'#privacy',c[12])+link(app+'#terms',c[13])+'</div>';
  function draw(){
   account.innerHTML=me?'<div><strong>'+e(me.username||c[3])+'</strong><small>'+e(me.role==='admin'?c[7]:c[8])+'</small></div><div class="edu-account-actions">'+(me.role==='admin'?link(app+'#admin',c[15]):'')+link(app+'#profile',c[3])+'<button type="button" class="edu-btn" id="edu-logout">'+e(c[4])+'</button></div>':'<div><strong>'+t(12)+'</strong><small>'+t(14)+'</small></div><div class="edu-account-actions">'+link(login,c[5],'primary')+(alias?link(mainLibrary,c[6]):'')+'</div>';
   if(alias)account.insertAdjacentHTML('beforeend','<p class="edu-account-info">'+e(c[14])+' <a href="'+e(mainLibrary)+'">'+e(c[16])+' ↗</a></p>');
