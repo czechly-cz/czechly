@@ -43,6 +43,16 @@ with sync_playwright() as p:
 
  page.get_by_role('button',name='Ukázka',exact=True).first.click()
  page.locator('dialog[open] img').wait_for(state='visible')
+ page.locator('[data-preview-next]').click()
+ assert '2 / 4' in page.locator('[data-preview-page]').inner_text()
+ assert page.locator('.edu-sample-paper841').is_visible()
+ page.locator('.edu-sample-paper841 summary').click()
+ assert page.locator('.edu-sample-paper841 details').get_attribute('open') is not None
+ page.locator('[data-preview-next]').click()
+ page.locator('[data-preview-next]').click()
+ assert page.locator('[data-preview-next]').is_disabled()
+ page.locator('[data-preview-prev]').click()
+ assert '3 / 4' in page.locator('[data-preview-page]').inner_text()
  page.get_by_role('button',name='Zavřít',exact=True).click()
  page.screenshot(path='/tmp/czechly-edu-desktop.png',full_page=True)
  for lang in ['ru','uk','en']:

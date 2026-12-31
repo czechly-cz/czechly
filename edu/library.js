@@ -74,6 +74,50 @@ globalThis.CzechlyEDU=(()=>{
   if(sort==='recommended')items.sort((a,b)=>i(a)-i(b));
   return items;
  }
+
+ // Public companion previews are original short lessons, not extracts from private PDFs.
+ const previews841={
+ textbook:[
+ ['A1 · Seznamování','Kdo jsem?','Dobrý den, jmenuji se Olena. Jsem z Ukrajiny, ale teď bydlím v Brně. Učím se česky a pracuji v obchodě.','Глагол být: jsem, jsi, je, jsme, jste, jsou. Для происхождения используем z + родительный падеж: z Ukrajiny, z Česka.','Doplň: Já ___ student. Odkud ___ vy?','Jsem; jste.'],
+ ['A2 · Každodenní situace','Cesta vlakem','Dobrý den, chtěl bych jednu jízdenku do Brna. Jede vlak přímo, nebo musím přestoupit? — Je to přímý vlak, odjíždí v devět hodin z druhého nástupiště.','Вежливая просьба: chtěl bych (м.), chtěla bych (ж.). Do + родительный падеж обозначает направление: do Brna, do Prahy.','Zeptej se, odkud vlak odjíždí.','Z kterého nástupiště vlak odjíždí?'],
+ ['B1 · Komunikace','Domluva v práci','V úterý mám domluvenou návštěvu u lékaře, proto bych potřeboval přijít později. Mohl bych si chybějící hodinu nahradit ve středu? Děkuji za pochopení.','Proto выражает следствие, protože — причину. Mohl bych / mohla bych — вежливая форма просьбы.','Přepiš první větu s protože.','Potřeboval bych přijít později, protože mám v úterý domluvenou návštěvu u lékaře.']
+ ],
+ workbook:[
+ ['A1 · Slovesa','Být a mít','1. Já ___ doma.  2. My ___ dva sourozence.  3. Oni ___ ve škole.  4. Ty ___ čas?  5. Vy ___ z Brna?','Вставьте подходящую форму být или mít.','Napiš dvě věty o sobě se slovesy být a mít.','1. jsem; 2. máme; 3. jsou; 4. máš; 5. jste. Např. Jsem student. Mám kytaru.'],
+ ['A2 · Pády','Kam a kde?','1. Jdu do ___ (škola).  2. Čekám na ___ (zastávka).  3. Bydlím v ___ (Brno).  4. Jedeme k ___ (lékař).  5. Přijdu z ___ (práce).','Вставьте существительные в нужном падеже. Обратите внимание на предлоги.','Přidej větu s předložkou v a větu s do.','1. školy; 2. zastávce; 3. Brně; 4. lékaři; 5. práce. Např. Jsem v knihovně. Jdu do knihovny.'],
+ ['B1 · Souvětí','Spojování vět','1. Prší. Vezmu si deštník. (proto)  2. Nemohl přijít. Byl nemocný. (protože)  3. Je unavená. Půjde ven. (přestože)','Соедините предложения, используя указанный союз или связующее слово.','Napiš vlastní souvětí s aby.','1. Prší, proto si vezmu deštník. 2. Nemohl přijít, protože byl nemocný. 3. Přestože je unavená, půjde ven. Např. Učím se, abych lépe rozuměl česky.']
+ ],
+ dictionary:[
+ ['A1 · Lidé a domov','Základní slovní zásoba','bydlet — жить; pokoj — комната; byt — квартира; soused — сосед; klíč — ключ; adresa — адрес; patro — этаж; dveře — дверь.','Rod: ten byt (м.), ta adresa (ж.), to patro (ср.). Dveře — существительное во множественном числе.','Jak se zeptáš na adresu?','Jaká je vaše adresa?'],
+ ['A2 · Doprava','Slova a spojení','jízdenka — билет; nástupiště — платформа; přestoupit — сделать пересадку; zpoždění — задержка; odjezd — отправление; příjezd — прибытие; spoj — рейс; zastávka — остановка.','Užitečné spojení: vlak má zpoždění; koupit si jízdenku; nastoupit do vlaku; vystoupit z vlaku.','Doplň: Vlak má deset minut ___.','zpoždění'],
+ ['B1 · Gramatická příručka','Slovesný vid','číst → přečíst; psát → napsat; dělat → udělat; kupovat → koupit; učit se → naučit se. Čtu knihu. Přečetl jsem knihu.','Несовершенный вид описывает процесс или повторение; совершенный — завершённое действие или результат. Не все пары образуются одинаково.','Vyber: Včera jsem (psal / napsal) e-mail a hned ho odeslal.','napsal']
+ ]};
+ const previewCopy841={
+ cs:['Rozšířená ukázka','Strana z vydání v0.4','Doplňková ukázka vytvořená pro web (nikoli výňatek z knihy).','Úkol','Zobrazit řešení','ukázka: 4 strany'],
+ ru:['Расширенная демонстрация','Страница из издания v0.4','Дополнительный материал для сайта (не отрывок из книги).','Задание','Показать ответы','фрагмент: 4 страницы'],
+ uk:['Розширений зразок','Сторінка з видання v0.4','Додатковий матеріал для сайту (не уривок із книжки).','Завдання','Показати відповіді','зразок: 4 сторінки'],
+ en:['Extended preview','Page from edition v0.4','Supplementary material made for the website (not an extract from the book).','Exercise','Show answers','preview: 4 pages']
+ };
+ function previewPages841(id){return Object.hasOwn(previews841,id)?previews841[id].slice():[]}
+ function openPreview841(el,b,lang,base,onClose){
+  const copy=previewCopy841[lang]||previewCopy841.cs, pages=previewPages841(b.id), total=pages.length+1;
+  let page=0;
+  const d=document.createElement('dialog');d.className='edu-preview edu-preview841';
+  d.setAttribute('aria-label',title(b,lang)+' · '+copy[0]);
+  d.innerHTML='<header class="edu-preview-top"><div><small>Czechly EDU</small><h3>'+e(title(b,lang))+'</h3></div><button type="button" class="edu-btn" data-preview-close autofocus>'+e(t(lang,21))+'</button></header><div class="edu-preview-content841" data-preview-content></div><footer class="edu-preview-nav841"><button type="button" class="edu-btn" data-preview-prev>'+e(t(lang,43))+'</button><span data-preview-page role="status"></span><button type="button" class="edu-btn primary" data-preview-next>'+e(t(lang,44))+'</button></footer>';
+  const content=d.querySelector('[data-preview-content]'), prev=d.querySelector('[data-preview-prev]'), next=d.querySelector('[data-preview-next]');
+  function render(){
+   const p=pages[page-1];
+   content.innerHTML=page===0?'<p class="edu-sample-label841">'+e(copy[1])+'</p><img src="'+e(base+b.id+'-sample.webp')+'" alt="'+e(copy[1])+'">':'<article class="edu-sample-paper841"><p class="edu-sample-label841">'+e(copy[2])+'</p><small>'+e(p[0])+'</small><h2 lang="cs">'+e(p[1])+'</h2><p lang="cs">'+e(p[2])+'</p><aside lang="ru">'+e(p[3])+'</aside><h3>'+e(copy[3])+'</h3><p lang="cs">'+e(p[4])+'</p><details><summary>'+e(copy[4])+'</summary><p lang="cs">'+e(p[5])+'</p></details></article>';
+   d.querySelector('[data-preview-page]').textContent=t(lang,42)+' '+(page+1)+' / '+total;
+   prev.disabled=page===0;next.disabled=page===total-1;content.scrollTop=0;
+  }
+  prev.onclick=()=>{if(page>0){page--;render();if(prev.disabled)next.focus()}};
+  next.onclick=()=>{if(page<total-1){page++;render();if(next.disabled)prev.focus()}};
+  d.querySelector('[data-preview-close]').onclick=()=>d.close();
+  d.onclose=()=>{d.remove();onClose()};
+  el.append(d);render();d.showModal();
+ }
  const mounted83=new WeakMap();
  function mount(el,{lang='cs',me=null,cloudMode=false,online=false,assetBase='./edu/',loginHref='#login',standalone=false}={}){
   if(!el)return; const tr=n=>e(t(lang,n)), c=catalog83[lang]||catalog83.cs, ct=n=>e(c[n]), pub=publishing83[lang]||publishing83.cs, pt=n=>e(pub[n]), base=assetBase, full=cloudMode&&online;
@@ -90,7 +134,7 @@ globalThis.CzechlyEDU=(()=>{
    el.querySelector('[data-edu-count]').textContent=c[9]+': '+select.length+' / '+catalog.filter(b=>b.visible||me?.role==='admin').length;
    grid.innerHTML=select.map(b=>{
     const open=allowed(b),pos=open?reading[b.id]?.page:0,ratio=pos?Math.max(1,Math.min(100,Math.round(pos/Math.max(1,b.pages)*100))):0;
-    return '<article class="edu-card"><div class="edu-art"><img src="'+base+b.id+'-cover.webp" alt="'+e(title(b,lang))+'"></div><div class="edu-card-body"><span class="edu-tag">A1–B1 · v'+e(b.version)+'</span><h3>'+e(title(b,lang))+'</h3><p>'+e(description(b,lang))+'</p><small>'+e(b.pages)+' '+tr(5)+' · '+(open?tr(10):loaded&&!exists(b)?tr(13):tr(12))+'</small>'+(pos?'<div class="edu-read-progress83"><small>'+ct(8)+' '+e(pos)+' / '+e(b.pages)+'</small><progress max="100" value="'+ratio+'" aria-label="'+ct(17)+'"></progress></div>':'')+'<div class="edu-card-actions">'+button(t(lang,9),'sample:'+b.id)+(open?'<a class="edu-btn primary" href="'+href(b)+'">'+(pos?ct(7):tr(10))+'</a>':!me?'<a class="edu-btn primary" href="'+e(loginHref)+'">'+tr(11)+'</a>':'<button class="edu-btn" disabled>'+tr(12)+'</button>')+'</div></div></article>'
+    return '<article class="edu-card"><div class="edu-art"><img src="'+base+b.id+'-cover.webp" alt="'+e(title(b,lang))+'"></div><div class="edu-card-body"><span class="edu-tag">A1–B1 · v'+e(b.version)+'</span><h3>'+e(title(b,lang))+'</h3><p>'+e(description(b,lang))+'</p><small>'+e(b.pages)+' '+tr(5)+' · '+(open?tr(10):loaded&&!exists(b)?tr(13):tr(12))+' · '+e((previewCopy841[lang]||previewCopy841.cs)[5])+'</small>'+(pos?'<div class="edu-read-progress83"><small>'+ct(8)+' '+e(pos)+' / '+e(b.pages)+'</small><progress max="100" value="'+ratio+'" aria-label="'+ct(17)+'"></progress></div>':'')+'<div class="edu-card-actions">'+button(t(lang,9),'sample:'+b.id)+(open?'<a class="edu-btn primary" href="'+href(b)+'">'+(pos?ct(7):tr(10))+'</a>':!me?'<a class="edu-btn primary" href="'+e(loginHref)+'">'+tr(11)+'</a>':'<button class="edu-btn" disabled>'+tr(12)+'</button>')+'</div></div></article>'
    }).join('')||'<div class="edu-empty83"><p>'+tr(40)+'</p>'+button(c[10],'clear')+'</div>';
    const summary=el.querySelector('[data-edu-reading-summary]');if(summary){
     const started=catalog.filter(b=>allowed(b)&&reading[b.id]?.page>0);
@@ -129,7 +173,7 @@ globalThis.CzechlyEDU=(()=>{
   el.onchange=ev=>{if(ev.target.matches('[data-edu-filter]')){filter=ev.target.value;drawResults()}if(ev.target.matches('[data-edu-sort]')){sort=ev.target.value;drawResults()}if(ev.target.matches('[data-edu-resource-filter]')){resourceFilters[ev.target.dataset.eduResourceFilter]=ev.target.value;drawResources()}};
   el.onclick=ev=>{const action=ev.target.closest('[data-edu]')?.dataset.edu;if(action==='refresh')void load();if(action==='catalog')el.querySelector('#catalog83')?.scrollIntoView({block:'start'});
    if(action==='clear'){query='';filter='all';sort='recommended';draw();el.querySelector('[data-edu-search]')?.focus()}
-   if(action?.startsWith('sample:')){const b=books.find(x=>x.id===action.slice(7));if(!b)return;const d=document.createElement('dialog');d.className='edu-preview';d.innerHTML='<div class="edu-preview-top"><h3>'+e(title(b,lang))+' · '+tr(9)+' · v0.4'+'</h3><button class="edu-btn" autofocus>'+tr(21)+'</button></div><img src="'+base+b.id+'-sample.webp" alt="'+tr(9)+'">';el.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>{d.remove();drawResults()};d.showModal()}
+   if(action?.startsWith('sample:')){const b=books.find(x=>x.id===action.slice(7));if(!b)return;openPreview841(el,b,lang,base,()=>{drawResults();el.querySelector('[data-edu="sample:'+b.id+'"]')?.focus();})}
   };
   void load();
  }
@@ -154,5 +198,5 @@ globalThis.CzechlyEDU=(()=>{
   el.onclick=ev=>{const section=ev.target.closest('[data-edu-admin-tab]')?.dataset.eduAdminTab;if(section){if(!busy){tab=section;showTab()}return}const action=ev.target.closest('[data-edu]')?.dataset.edu; if(!action)return;const [kind,user_id]=action.split(':');if(['grant','revoke'].includes(kind))void act(()=>api('edu/admin/grants',kind==='grant'?'POST':'DELETE',{book_id:id,user_id,expectedUser:me.id}))};
   draw(t(lang,39));void load();
  }
- return Object.freeze({mount,admin,t,e,books,title,api,filterBooks83,filterResources83});
+ return Object.freeze({mount,admin,t,e,books,title,api,filterBooks83,filterResources83,previewPages841});
 })();
