@@ -19,6 +19,8 @@
 
 ## Czechly 8.4.0 — study workspace and learning resources
 
+- EDU extended previews: four pages per title (one original public editorial sample and three original supplementary web lessons), Czech text with Russian support, translated controls, answers, and responsive page navigation. Full editions and permissions remain unchanged.
+
 - Device-local saved lessons and recently opened lessons, scoped to the signed-in user or guest; no cross-device sync or partially finished quiz restoration.
 - Collaboration information in all four languages, focused on educational feedback and accessibility.
 - EDU: two new advanced reading texts with exercises, three classroom activities, audio index filters by level and track/title. Book and audio permissions are unchanged.

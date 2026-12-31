@@ -30,3 +30,14 @@ test('Public cache and both hosting trees stay synchronized; private reader cont
  for(const p of ['edu/library.js','edu/edu.css','edu/reader.js','edu/reader.html','edu/landing.js','edu/index.html','guide82.js','app.html','index.html','sw.js'])assert.equal(fs.readFileSync(p).compare(fs.readFileSync('apps/web/public/'+p)),0,p);
  const sw=fs.readFileSync('sw.js','utf8');assert.match(sw,/8\.4\.0/);assert.doesNotMatch(sw,/edu\/reader\.html|edu\/audio-player|edu\/a1-b1\/audio\/|api\/coach/);
 });
+
+test('Each extended preview has three free companion pages with tasks and answers',()=>{
+ for(const b of books){
+  const pages=ctx.CzechlyEDU.previewPages841(b.id);
+  assert.equal(pages.length,3);
+  assert.ok(pages.every(p=>p.length===6&&p.every(x=>typeof x==='string'&&x.length>0)));
+  assert.deepEqual(Array.from(pages,p=>p[0].slice(0,2)),['A1','A2','B1']);
+ }
+ assert.equal(ctx.CzechlyEDU.previewPages841('unknown').length,0);
+ assert.equal(ctx.CzechlyEDU.previewPages841('__proto__').length,0);
+});
