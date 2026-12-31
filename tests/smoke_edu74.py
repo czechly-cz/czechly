@@ -41,9 +41,26 @@ with sync_playwright() as p:
  assert page.locator('#magazine83 article').count()==5
  assert page.locator('#teachers84 article').count()==3
 
- page.get_by_role('button',name='Ukázka',exact=True).first.click()
- page.locator('dialog[open] img').wait_for(state='visible')
- page.get_by_role('button',name='Zavřít',exact=True).click()
+ for book,start,end in [('textbook','014','184'),('workbook','012','135'),('dictionary','012','128')]:
+  page.locator('[data-edu="sample:'+book+'"]').click()
+  d=page.locator('dialog[open]')
+  d.locator('img').wait_for(state='visible')
+  assert d.locator('[data-preview-count]').inner_text().endswith('1 / 7')
+  assert d.locator('img').get_attribute('src').endswith(book+'-'+start+'.webp')
+  page.wait_for_function("document.querySelector('dialog[open] img').naturalWidth > 0")
+  assert d.locator('[data-preview-prev]').is_disabled()
+  d.locator('[data-preview-next]').click()
+  assert d.locator('[data-preview-count]').inner_text().endswith('2 / 7')
+  d.locator('[data-preview-i="6"]').click()
+  assert d.locator('[data-preview-count]').inner_text().endswith('7 / 7')
+  assert d.locator('[data-preview-next]').is_disabled()
+  assert d.locator('img').get_attribute('src').endswith(book+'-'+end+'.webp')
+  page.wait_for_function("document.querySelector('dialog[open] img').naturalWidth > 0")
+  d.locator('[data-preview-prev]').click()
+  assert d.locator('[data-preview-count]').inner_text().endswith('6 / 7')
+  d.locator('[data-preview-close]').click()
+  assert d.count()==0
+
  page.screenshot(path='/tmp/czechly-edu-desktop.png',full_page=True)
  for lang in ['ru','uk','en']:
   page.goto(base+'?lang='+lang+'#books');page.locator('.edu-card').first.wait_for()
@@ -62,9 +79,26 @@ with sync_playwright() as p:
  assert page.locator('.edu-landing-brand').is_visible()
  assert page.locator('#edu-next').is_visible()
  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
- page.get_by_role('button',name='Ukázka',exact=True).first.click()
- page.locator('dialog[open] img').wait_for(state='visible')
- page.get_by_role('button',name='Zavřít',exact=True).click()
+ for book,start,end in [('textbook','014','184'),('workbook','012','135'),('dictionary','012','128')]:
+  page.locator('[data-edu="sample:'+book+'"]').click()
+  d=page.locator('dialog[open]')
+  d.locator('img').wait_for(state='visible')
+  assert d.locator('[data-preview-count]').inner_text().endswith('1 / 7')
+  assert d.locator('img').get_attribute('src').endswith(book+'-'+start+'.webp')
+  page.wait_for_function("document.querySelector('dialog[open] img').naturalWidth > 0")
+  assert d.locator('[data-preview-prev]').is_disabled()
+  d.locator('[data-preview-next]').click()
+  assert d.locator('[data-preview-count]').inner_text().endswith('2 / 7')
+  d.locator('[data-preview-i="6"]').click()
+  assert d.locator('[data-preview-count]').inner_text().endswith('7 / 7')
+  assert d.locator('[data-preview-next]').is_disabled()
+  assert d.locator('img').get_attribute('src').endswith(book+'-'+end+'.webp')
+  page.wait_for_function("document.querySelector('dialog[open] img').naturalWidth > 0")
+  d.locator('[data-preview-prev]').click()
+  assert d.locator('[data-preview-count]').inner_text().endswith('6 / 7')
+  d.locator('[data-preview-close]').click()
+  assert d.count()==0
+
  # Simulate the server returning a valid granted book. Use real local v0.4 file only in
  # the explicit local test when available; GitHub CI uses the in-memory fake document.
  sample=Path(os.environ['EDU_TEST_PDF']) if os.environ.get('EDU_TEST_PDF') else None

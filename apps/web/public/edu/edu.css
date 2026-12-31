@@ -122,3 +122,21 @@ html[data-theme=dark] .edu-landing-body{background:#121c2c}
 .edu-teachers84 details{margin-top:auto;padding-top:10px;border-top:1px solid var(--edu-line)}
 .edu-teachers84 summary{cursor:pointer;color:var(--edu-blue);font-weight:650}.edu-teachers84 details p{margin-top:8px}
 @media(max-width:850px){.edu-teachers84{grid-template-columns:1fr}}
+
+/* 8.5 — free, multi-page editorial excerpts */
+.edu-free-preview85{flex-basis:100%;font-weight:700;color:var(--edu-blue)!important}
+.edu-preview85{width:min(94vw,790px);max-width:94vw;max-height:92dvh;padding:clamp(12px,2.4vw,25px);overflow:auto}
+.edu-preview85 .edu-preview-top{align-items:flex-start;margin-bottom:16px}
+.edu-preview85 .edu-preview-top h3{margin:0 0 5px;font-size:clamp(18px,3vw,24px)}
+.edu-preview85 .edu-preview-top p{font-size:13px;color:var(--edu-muted)}
+.edu-preview-nav85{display:grid;grid-template-columns:1fr minmax(0,1.05fr) 1fr;gap:8px;align-items:center;margin-bottom:12px}
+.edu-preview-nav85 output{font-size:14px;font-weight:700;text-align:center}
+.edu-preview-nav85 button{justify-content:center;min-height:44px}
+.edu-preview-pages85{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.edu-preview-pages85 button{min-height:36px;font-size:12px;padding:7px 9px}
+.edu-preview-pages85 button[aria-pressed=true]{background:var(--edu-blue);color:var(--edu-paper);border-color:var(--edu-blue);font-weight:700}
+.edu-preview-caption85{font-size:13px;font-weight:600;text-align:center;margin:14px 0 10px!important;color:var(--edu-muted)}
+.edu-preview-paper85{background:var(--edu-tint);border-radius:11px;padding:clamp(5px,1.8vw,16px);min-height:170px}
+.edu-preview85 .edu-preview-paper85 img{width:100%;max-width:660px;height:auto;box-shadow:0 4px 12px #0001;background:#fff}
+.edu-preview-foot85{display:flex;justify-content:center;margin-top:12px}
+@media(max-width:480px){.edu-preview85{max-height:94dvh;padding:12px}.edu-preview-nav85{gap:4px}.edu-preview-nav85 button{padding:9px 5px;font-size:12px}.edu-preview-nav85 output{font-size:12px}.edu-preview-pages85{gap:4px}.edu-preview-pages85 button{padding:6px;font-size:11px}.edu-preview85 .edu-preview-top button{min-width:auto;padding:8px}.edu-preview-caption85{font-size:12px}}
