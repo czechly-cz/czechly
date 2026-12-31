@@ -114,3 +114,11 @@ html[data-theme=dark] .edu-landing-body{background:#121c2c}
 .edu74 #catalog83{scroll-margin-top:85px}
 .edu-landing-top nav{min-width:0}
 @media(max-width:650px){.edu-landing-top nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:5px;scrollbar-width:thin}.edu-landing-top nav .edu-btn{flex:0 0 auto;white-space:nowrap;min-height:40px}}
+
+/* 8.4 — editorial resources */
+.edu-teachers84{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:16px}
+.edu-teachers84 .edu-panel{display:flex;flex-direction:column;gap:12px;border-top:3px solid var(--edu-blue)}
+.edu-teachers84 ol{padding-inline-start:20px;margin-block:0;line-height:1.6}.edu-teachers84 li+li{margin-top:8px}
+.edu-teachers84 details{margin-top:auto;padding-top:10px;border-top:1px solid var(--edu-line)}
+.edu-teachers84 summary{cursor:pointer;color:var(--edu-blue);font-weight:650}.edu-teachers84 details p{margin-top:8px}
+@media(max-width:850px){.edu-teachers84{grid-template-columns:1fr}}

@@ -17,6 +17,12 @@
 </div>
 
 
+## Czechly 8.4.0 — study workspace and learning resources
+
+- Device-local saved lessons and recently opened lessons, scoped to the signed-in user or guest; no cross-device sync or partially finished quiz restoration.
+- Collaboration information in all four languages, focused on educational feedback and accessibility.
+- EDU: two new advanced reading texts with exercises, three classroom activities, audio index filters by level and track/title. Book and audio permissions are unchanged.
+
 ## Czechly 8.3.0 — Digital publishing workspace
 - A dedicated catalogue on both Czechly domains, with search, sort, edition planning, personal reading progress, and filtering of 20 existing public learning PDFs.
 - Volume I (A1–B1) remains the current editorial edition. Volume II (B1–C2) is planned, not published. Three original magazine readings introduce practical comprehension tasks with answer keys.
