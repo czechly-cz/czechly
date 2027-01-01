@@ -96,7 +96,7 @@ with sync_playwright() as p:
   response=route.fetch()
   route.fulfill(response=response,body=compat+'\n'+response.text(),content_type='application/javascript')
  page.route('**/pdf.worker.min.mjs?v=76',old_worker)
- page.route('**/cloud.js?v=81',lambda route:route.fulfill(body=mock,content_type='application/javascript'))
+ page.route('**/cloud.js?v=87',lambda route:route.fulfill(body=mock,content_type='application/javascript'))
  page.goto(base+'edu/reader.html?book=textbook&lang=cs')
  page.locator('canvas').wait_for(timeout=30000)
  page.wait_for_function("document.querySelector('#text')?.textContent.length > 10",timeout=30000)
@@ -137,22 +137,22 @@ with sync_playwright() as p:
 
  page.screenshot(path='/tmp/czechly-edu-reader.png',full_page=True)
  # Stable mocked library response with an existing reading position.
- page.unroute('**/cloud.js?v=81')
+ page.unroute('**/cloud.js?v=87')
  resume=mock.replace("return window.__saved||null;","return {page:2,bookmarks:[2],notes:{}};")
- page.route('**/cloud.js?v=81',lambda route:route.fulfill(body=resume,content_type='application/javascript'))
+ page.route('**/cloud.js?v=87',lambda route:route.fulfill(body=resume,content_type='application/javascript'))
  page.goto(base+'edu/index.html?lang=cs')
  page.get_by_role('link',name='Pokračovat ve čtení',exact=True).wait_for()
  page.locator('[data-edu-filter]').select_option('started')
  assert page.locator('.edu-card').count()==1
- page.unroute('**/cloud.js?v=81')
- page.route('**/cloud.js?v=81',lambda route:route.fulfill(body=mock,content_type='application/javascript'))
+ page.unroute('**/cloud.js?v=87')
+ page.route('**/cloud.js?v=87',lambda route:route.fulfill(body=mock,content_type='application/javascript'))
 
  assert not errors,errors
  print('PASS: public preview; four languages; mobile layout; guest blocked; actual PDF.js rendering, page navigation, bookmarked page and note sync.')
  # A PDF decode error must not be reported as a failed account login.
  invalid=mock.replace('new Uint8Array('+json.dumps(list(actual))+')','new Uint8Array([37,80,68,70,45])')
- page.unroute('**/cloud.js?v=81')
- page.route('**/cloud.js?v=81',lambda route:route.fulfill(body=invalid,content_type='application/javascript'))
+ page.unroute('**/cloud.js?v=87')
+ page.route('**/cloud.js?v=87',lambda route:route.fulfill(body=invalid,content_type='application/javascript'))
  page.goto(base+'edu/reader.html?book=textbook&lang=cs')
  page.get_by_text('EDU-PDF',exact=True).wait_for(timeout=30000)
  assert page.get_by_role('button',name='Zkusit znovu',exact=True).is_visible()

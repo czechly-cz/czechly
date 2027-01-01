@@ -20,7 +20,7 @@ with sync_playwright() as p:
  if(p==='edu/audio')return {track:1,bytes:new Uint8Array([0x49,0x44,0x33]),transcript:'Chráněný testovací přepis'};
  throw Error('Not mocked');
  }};"""
- page.route('**/cloud.js?v=81',lambda r:r.fulfill(body=mock,content_type='application/javascript'))
+ page.route('**/cloud.js?v=87',lambda r:r.fulfill(body=mock,content_type='application/javascript'))
  page.reload()
  page.locator('[data-audio-player]').wait_for(state='visible')
  assert page.locator('audio').get_attribute('src').startswith('blob:')
@@ -28,7 +28,7 @@ with sync_playwright() as p:
  page.evaluate("window.dispatchEvent(new StorageEvent('storage',{key:'czechly:cloud-session'}))")
  assert page.locator('[data-audio-player]').is_hidden()
  assert page.locator('[data-transcript-text]').text_content()==''
- page.unroute('**/cloud.js?v=81')
+ page.unroute('**/cloud.js?v=87')
  # Render in a controlled page using the actual public admin component.
  page.goto(base+'edu/index.html?lang=cs')
  page.evaluate("""() => {
