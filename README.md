@@ -1,3 +1,10 @@
+## Czechly 8.6.0 — study-first interface and search
+
+- Global keyboard-accessible search (Ctrl/Cmd+K) covers published lesson titles, vocabulary, examples and accessible sections; queries are processed locally and not saved.
+- Reorganized study room: quick links and course progress first, weekly routine and personal study list, clearer responsive cards and dark mode.
+- Course catalogue supports saved-only lessons, title/recent sorting and vocabulary search. Existing lesson progress, access control, offline policy and EDU 1.0 remain unchanged.
+- New automated regression tests cover published-content search, role filtering, sorting, mobile search, keyboard navigation and cache mirroring.
+
 ## Czechly EDU — Česky mezi lidmi, first edition 1.0 (January 2027)
 
 - Volume I A1–B1: textbook (282 pp.), workbook (215 pp.), dictionary and grammar (242 pp.), 739 pages total. Updated content, practical appendices, cover and publication metadata; all 104 PDF QR codes decoded successfully. Internal review only, no independent didactic review or accreditation.

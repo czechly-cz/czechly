@@ -12,7 +12,7 @@ test('Distinct, consistent Czechly and EDU symbols and archived legacy image',()
  assert.notEqual(fs.readFileSync('brand/czechly.webp').compare(fs.readFileSync('brand/czechly-edu.webp')),0);
  for(const name of ['edu/index.html','edu/reader.html',...fs.readdirSync('edu/a1-b1').filter(x=>x.endsWith('.html')).map(x=>'edu/a1-b1/'+x)])assert.match(read(name),/brand\/czechly-edu\.webp/,name);
  for(const name of ['index.html','app.html','en/index.html','guide82.js','brand82.css','edu/library.js','edu/edu.css','sw.js','app.js'])assert.equal(read(name),read('apps/web/public/'+name),name);
- assert.match(read('sw.js'),/8\.5\.0/);assert.match(read('sw.js'),/brand82\.css\?v=82/);assert.match(read('sw.js'),/guide82\.js\?v=83/);assert.doesNotMatch(read('sw.js'),/edu\/audio-player|edu\/a1-b1\/audio\/|edu\/reader\.html|api\/coach/);
+ assert.match(read('sw.js'),/8\.6\.0/);assert.match(read('sw.js'),/brand82\.css\?v=82/);assert.match(read('sw.js'),/guide82\.js\?v=83/);assert.doesNotMatch(read('sw.js'),/edu\/audio-player|edu\/a1-b1\/audio\/|edu\/reader\.html|api\/coach/);
 });
 test('Guide knows platform, is multilingual, and exposes only predefined public routes',()=>{
  const queries=[['Jak se přihlásit?','account'],['Kde najdu knihovnu?','books'],['Jak začít od nuly?','start'],['Как войти?','account'],['Де підручник?','books'],['How do I install the app?','offline'],['Where is the library?','books'],['Jak funguje výslovnost?','listening'],['GDPR','privacy'],['Как связаться с поддержкой?','support'],['Який рівень?','levels']];
