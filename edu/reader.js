@@ -88,7 +88,7 @@ async function render(){
    texts.push(content.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join(''));annotations.push(...ann);
   }
   el('#text').textContent=texts.join('\n\n');
-  const links=[...new Set(annotations.flatMap(a=>{try{const u=new URL(a.url);return u.protocol==='https:'&&['czechly-sigma.vercel.app','czechly-cz.github.io','czechly-edu.vercel.app'].includes(u.hostname)?[u.href]:[]}catch{return []}}))];
+  const links=[...new Set(annotations.flatMap(a=>{try{const u=new URL(a.url);return u.protocol==='https:'&&['czechly-sigma.vercel.app','czechly-learn.vercel.app','czechly-cz.github.io','czechly-edu.vercel.app'].includes(u.hostname)?[u.href]:[]}catch{return []}}))];
   el('#links').hidden=!links.length;el('#links').innerHTML='<h3>'+tr(50)+'</h3>'+links.map(u=>'<a class="edu-btn" href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(new URL(u).pathname.split('/').pop()||t(lang,19))+' ↗</a>').join('');
  }catch(err){if(seq===renderEpoch&&!stopped&&err?.name!=='RenderingCancelledException'){el('#status').textContent=t(lang,38);console.error('EDU page rendering failed',err?.name)}}
 }

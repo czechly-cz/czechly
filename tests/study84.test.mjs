@@ -61,3 +61,12 @@ test('Saved filtering and sorting retain correct original lesson IDs and do not 
  assert.ok(sorted.indexOf('lesson:a')<sorted.indexOf('lesson:z'));
  assert.equal(run('JSON.stringify(progress)'),'{}');
 });
+
+test('Progress overview uses only published catalog results, sorts recent and weak items and leaves original results untouched',()=>{
+ const run=boot();run("lang='cs';lessons=[{id:'one',title:'Vlak',track:'beginner',published:true},{id:'two',title:'Auto',track:'advanced',published:true},{id:'three',title:'Dům',track:'beginner',published:true},{id:'draft',title:'Tajné',track:'beginner',published:false}];progress={one:{score:3,maxScore:10,updatedAt:'2026-12-31'},two:{score:9,maxScore:10,updatedAt:'2027-01-01'},draft:{score:0,maxScore:10,updatedAt:'2027-01-01'},removed:{score:4,maxScore:10}}");
+ assert.equal(run("progress87Rows().levels[0].percent"),50);assert.equal(run("progress87Rows().recent[0].l.id"),'two');
+ assert.equal(run("progress87Rows().review.length"),1);assert.equal(run("progress87Rows().review[0].l.id"),'one');
+ const before=run('JSON.stringify(progress)');
+ for(const lang of ['cs','ru','uk','en']){run('lang='+JSON.stringify(lang));const html=run('progress87()');assert.match(html,/go:beginner/);assert.match(html,/lesson:one/);assert.doesNotMatch(html,/Tajné|undefined|NaN/)}
+ assert.equal(run('JSON.stringify(progress)'),before)
+});
