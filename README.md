@@ -17,6 +17,11 @@
 </div>
 
 
+## Czechly 8.5.0 — personal weekly routine
+
+- Home page: a three-step daily self-checklist (lesson, five words, conversation), quick links to the existing learning tools, and a Monday–Sunday overview in Prague calendar time. Activity is manually marked, separate from quiz results, progress and XP. Checklist data is device-local and separated by account/guest, with a retained 14-day window. No new API, payments or database changes.
+- Responsive checklist cards, daily completion indicator, weekly activity and dark-theme styling; educational content and permissions unchanged.
+
 ## Czechly 8.4.0 — study workspace and learning resources
 
 - EDU extended previews: four pages per title (one original public editorial sample and three original supplementary web lessons), Czech text with Russian support, translated controls, answers, and responsive page navigation. Full editions and permissions remain unchanged.

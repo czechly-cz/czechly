@@ -8,6 +8,16 @@ with sync_playwright() as p:
  errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
  page.goto(base+'?lang=cs#home')
  page.locator('.studyHub84').wait_for()
+ page.locator('.routine85').wait_for()
+ assert page.locator('.routine-score85 strong').inner_text()=='0/3'
+ page.locator('[data-act="routine85:words"]').click()
+ assert page.locator('[data-act="routine85:words"]').get_attribute('aria-pressed')=='true'
+ assert page.locator('.routine-score85 strong').inner_text()=='1/3'
+ page.reload()
+ page.locator('.routine85').wait_for()
+ assert page.locator('.routine-score85 strong').inner_text()=='1/3'
+ page.locator('[data-act="routine85:words"]').click()
+ assert page.locator('.routine-score85 strong').inner_text()=='0/3'
  page.locator('.studyTile84').first.get_by_role('button').click()
  page.locator('.lesson-card').first.locator('button').click()
  page.locator('.saveLesson84').wait_for()
@@ -28,6 +38,9 @@ with sync_playwright() as p:
  page.goto(base+'?lang=cs#home')
  page.locator('.studyHub84').wait_for()
  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+ page.locator('[data-act="routine85:speak"]').click()
+ assert page.locator('.routine-score85 strong').inner_text()=='1/3'
+ assert page.locator('.routine-day85').count()==7
  page.goto(base+'edu/a1-b1/index.html?lang=en')
  page.locator('.audioFilters84').wait_for()
  assert page.locator('a.track:visible').count()==30
