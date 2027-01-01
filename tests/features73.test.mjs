@@ -35,5 +35,5 @@ test('Managed public copy is isolated, bounded, and escaped; admin-only fields',
 });
 test('Two hosting trees and all cache versions stay synchronized',()=>{
  for(const file of ['app.js','app.html','index.html','cloud.js','studio70.css','sw.js','manifest.webmanifest','en/index.html'])assert.equal(fs.readFileSync(file,'utf8'),fs.readFileSync('apps/web/public/'+file,'utf8'));
- assert.match(fs.readFileSync('sw.js','utf8'),/8\.4\.0/);assert.match(fs.readFileSync('README.md','utf8'),/Czechly – Czech Learning Platform/);
+ assert.ok(fs.readFileSync('sw.js','utf8').includes('czechly-public-studio-'+fs.readFileSync('VERSION','utf8').trim()));assert.match(fs.readFileSync('README.md','utf8'),/Czechly – Czech Learning Platform/);
 });
