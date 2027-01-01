@@ -5,7 +5,7 @@ module.exports=function coach(req,res){
  res.setHeader('Cache-Control','private, no-store');
  res.setHeader('X-Content-Type-Options','nosniff');
  if(req.method!=='POST')return res.status(405).end();
- if(req.headers.origin&&!['https://czechly-sigma.vercel.app','https://czechly-edu.vercel.app'].includes(req.headers.origin))return res.status(403).end();
+ if(req.headers.origin&&!['https://czechly-sigma.vercel.app','https://czechly-edu.vercel.app','https://czechly-learn.vercel.app'].includes(req.headers.origin))return res.status(403).end();
  if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return res.status(415).end();
  if(Number(req.headers['content-length'])>512)return res.status(413).end();
  if(req.body&&Object.hasOwn(req.body,'guide')){

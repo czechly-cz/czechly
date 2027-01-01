@@ -275,7 +275,7 @@ globalThis.createStudio50=()=>{
  }
  function privacy(){return '<section><h2>'+t('conversation')+'</h2><p>'+esc(L('Mikrofon je volitelný. Aplikace zpracuje zvuk jen na zařízení a odstraní jej při změně úlohy nebo stránky. Na ověřeném účtu ukládáme do Supabase body, data cvičení, čísla úloh a čas posledního pokusu, chyby, splněné rozhovory, studijní cíl a vybranou ikonu. Data slouží k přenosu pokroku mezi zařízeními po dobu existence účtu. Fotka zůstává v tomto prohlížeči. Volitelný online pomocník posílá na vlastní server Vercel pouze kódy nebo číselné příznaky tématu, bez zvuku a původního dotazu.','Микрофон необязателен. Звук остаётся на устройстве до смены задания или страницы. Для синхронизации до удаления аккаунта Supabase хранит баллы, даты занятий, номера заданий, время и результат последней попытки, диалоги, цель и значок. Фото остаётся в браузере. Онлайн-помощник по выбору отправляет на сервер Vercel только коды или числовые признаки темы, без звука и текста вопроса.','Мікрофон необов’язковий. Звук залишається на пристрої до зміни завдання чи сторінки. До видалення облікового запису Supabase зберігає для синхронізації бали, дати занять, номери завдань, час і результат останньої спроби, діалоги, ціль та значок. Фото залишається в браузері. Онлайн-помічник за вибором надсилає на сервер Vercel лише коди або числові ознаки теми, без звуку й тексту запитання.','The microphone is optional. Audio stays on the device until the exercise or page changes. For sync until account deletion, Supabase stores points, study dates, task IDs, latest attempt times and outcomes, completed dialogues, your goal and icon. The photo stays in this browser. The optional online helper sends only topic codes or numerical features to our Vercel server, without audio or the original question.'))+' '+visitsNote()+'</p></section>'}
  function tech(){
-  if(location.origin!=='https://czechly-sigma.vercel.app')return '';
+  if(!['https://czechly-sigma.vercel.app','https://czechly-learn.vercel.app'].includes(location.origin))return '';
   return '<label class="online50"><input id="online50" type="checkbox" '+(network?'checked':'')+'> '+esc(L('Použít online průvodce Czechly. Odesílají se jen kódy témat, nikoli celý dotaz.','Онлайн-справка Czechly. Передаются только коды тем, не весь вопрос.','Онлайн-довідка Czechly. Передаються лише коди тем, не все запитання.','Use the Czechly online guide. Only topic codes, not the full question, are sent.'))+'</label>'
  }
  let network=false,seq=0;
@@ -294,7 +294,7 @@ globalThis.createStudio50=()=>{
   const g=globalThis.CzechlyGuide82,guide=g?.detect(query);
   if(guide){
    let response=g.reply(guide,lang);assistantLast=null;
-   if(network&&location.origin==='https://czechly-sigma.vercel.app'&&net10()){
+   if(network&&['https://czechly-sigma.vercel.app','https://czechly-learn.vercel.app'].includes(location.origin)&&net10()){
     const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),3600);
     try{const r=await fetch('/api/coach',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal,body:JSON.stringify({guide,lang})});
      if(r.ok){const data=await r.json();if(data.guide===guide&&data.answer?.text===response.text){response={...response,source:'online-guide'}}}
@@ -305,7 +305,7 @@ globalThis.createStudio50=()=>{
   }
   const features=Coach50.features(query);
   let topic=Coach50.predict(features),remote=false;
-  if(network&&topic&&location.origin==='https://czechly-sigma.vercel.app'&&net10()){
+  if(network&&topic&&['https://czechly-sigma.vercel.app','https://czechly-learn.vercel.app'].includes(location.origin)&&net10()){
    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),3600);
    try{
     const r=await fetch('/api/coach',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal,body:JSON.stringify({features})});

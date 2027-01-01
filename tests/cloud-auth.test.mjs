@@ -138,3 +138,11 @@ test('public feed requests visible rows only, staff can link and hide a reel',as
   }
  }
 });
+
+test('New production address allows password login but callback-dependent actions stay on the original verified address',async()=>{
+ const {c,calls}=boot({disable_signup:false,external:{email:true,google:true}},{origin:'https://czechly-learn.vercel.app',pathname:'/'});
+ assert.equal(c.trustedOrigin,true);await c.api('health');assert.equal(c.google,false);assert.equal(c.registration,false);
+ await c.api('auth/login','POST',{email:'test@example.invalid',password:'example-password'});
+ assert.ok(calls.some(x=>x.url.includes('grant_type=password')));
+ await assert.rejects(c.api('auth/google','POST',{age15:true}));await assert.rejects(c.api('auth/recover','POST',{email:'test@example.invalid'}));
+});

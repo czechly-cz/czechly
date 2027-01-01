@@ -6,10 +6,12 @@ globalThis.CzechlyCloud=(()=>{
  const trustedRedirects=Object.freeze({
   'https://czechly-cz.github.io':'https://czechly-cz.github.io/czechly/',
   'https://czechly-sigma.vercel.app':'https://czechly-sigma.vercel.app/',
-  'https://czechly-edu.vercel.app':'https://czechly-edu.vercel.app/'
+  'https://czechly-edu.vercel.app':'https://czechly-edu.vercel.app/',
+  'https://czechly-learn.vercel.app':'https://czechly-learn.vercel.app/'
  });
  const redirect=Object.hasOwn(trustedRedirects,location.origin)?trustedRedirects[location.origin]:null;
  const trustedOrigin=redirect!==null;
+ const verifiedCallback=trustedOrigin&&!['https://czechly-edu.vercel.app','https://czechly-learn.vercel.app'].includes(location.origin);
  if(!trustedOrigin)return Object.freeze({trustedOrigin:false});
  const enc=encodeURIComponent;
  let session=null;
@@ -43,8 +45,8 @@ globalThis.CzechlyCloud=(()=>{
  async function authSettings(){
   try{const a=await request('/auth/v1/settings','GET',undefined,{},false);
   registration=a.disable_signup===false&&a.external?.email===true;
-  google=a.external?.google===true&&location.origin!=='https://czechly-edu.vercel.app';
-  if(location.origin==='https://czechly-edu.vercel.app')registration=false; // use original verified callback domain for registration/recovery/Google
+  google=a.external?.google===true&&verifiedCallback;
+  if(!verifiedCallback)registration=false; // use original verified callback domain for registration/recovery/Google
   // SMS deliberately disabled until provider and budget approved separately.
   sms=false;
   }catch{}
@@ -239,7 +241,7 @@ globalThis.CzechlyCloud=(()=>{
   if(path==='auth/google'){if(!data.age15)throw Error('15+');return startGoogle()}
   if(path==='auth/sms'){if(!sms||!data.age15)throw Error('SMS provider not enabled');if(!/^\+[1-9]\d{7,14}$/.test(data.phone))throw Error('International phone number required');return request('/auth/v1/otp','POST',{phone:data.phone,create_user:registration},{},false)}
   if(path==='auth/verify-sms'){if(!sms)throw Error('SMS provider not enabled');let result=await request('/auth/v1/verify','POST',{phone:data.phone,token:data.code,type:'sms'},{},false);setSession(result);return user()}
-  if(path==='auth/recover'){if(location.origin==='https://czechly-edu.vercel.app')throw Error('Use the main Czechly website for recovery');await request('/auth/v1/recover?redirect_to='+enc(redirect),'POST',{email:data.email},{},false);return {}}
+  if(path==='auth/recover'){if(!verifiedCallback)throw Error('Use the original Czechly website for recovery');await request('/auth/v1/recover?redirect_to='+enc(redirect),'POST',{email:data.email},{},false);return {}}
   if(path==='auth/login'&&!String(data.email).includes('@')){const result=await request('/functions/v1/czechly-username-login','POST',{username:data.email,password:data.password},{},false);setSession(result);return user()}
   if(path==='auth/login'){let s=await request('/auth/v1/token?grant_type=password','POST',{email:data.email,password:data.password},{},false);setSession(s);return user()}
   if(path==='auth/register'){if(!registration)throw Error('Registration not yet open');if(!data.age15)throw Error('15+');if(data.password.length<8)throw Error('Password must have at least 8 characters');let s=await request('/auth/v1/signup?redirect_to='+enc(redirect),'POST',{email:data.email,password:data.password,data:{age15:true}},{},false);if(s.access_token){persist(null);throw Error('Email verification must be enabled in Supabase')}return {pending:true}}
