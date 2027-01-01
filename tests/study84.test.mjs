@@ -22,3 +22,19 @@ test('New resources do not grant book permissions or cache protected audio',()=>
  const audio=fs.readFileSync('edu/a1-b1/catalog84.js','utf8');assert.doesNotMatch(audio,/fetch\(|\.mp3|\.wav|createSignedUrl/);assert.match(audio,/section\.hidden/);
  for(const p of ['workspace84.css','app.js','edu/library.js','edu/a1-b1/catalog84.js','edu/a1-b1/catalog84.css','edu/a1-b1/index.html'])assert.equal(fs.readFileSync(p,'utf8'),fs.readFileSync('apps/web/public/'+p,'utf8'),p);
 });
+
+test('Weekly routine uses Prague calendar boundaries and keeps manual marks per account',()=>{
+ const run=boot();run("lang='cs';me=null;lessons=[];progress={}");
+ const at=Date.parse('2027-01-03T23:10:00Z');
+ assert.equal(run('JSON.stringify(weekDays85('+at+'))'),'["2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08","2027-01-09","2027-01-10"]');
+ run('toggleRoutine85("lesson",'+at+');toggleRoutine85("words",'+at+');toggleRoutine85("bogus",'+at+')');
+ assert.equal(run('JSON.stringify(routineState85('+at+'))'),'{"2027-01-04":["lesson","words"]}');
+ assert.equal(run('JSON.stringify(progress)'),'{}');
+ run('me={id:"test-account"}');assert.equal(run('JSON.stringify(routineState85('+at+'))'),'{}');
+ run('toggleRoutine85("speak",'+at+');me=null;toggleRoutine85("lesson",'+at+')');
+ assert.equal(run('JSON.stringify(routineState85('+at+'))'),'{"2027-01-04":["words"]}');
+ assert.equal(run('JSON.stringify(routineState85('+Date.parse('2027-01-20T12:00Z')+'))'),'{}');
+ for(const lang of ['cs','ru','uk','en']){
+  run('lang='+JSON.stringify(lang));const markup=run('routinePanel85('+at+')');assert.match(markup,/1\/3/);assert.doesNotMatch(markup,/undefined|NaN/);assert.match(markup,/go:conversation/);
+ }
+});

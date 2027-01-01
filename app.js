@@ -191,7 +191,7 @@ function home(){
  const mission='<section class="banner62"><div class="copy62"><div class="over62"><i class="flag62" aria-hidden="true"></i>'+esc(picks)+' &nbsp;·&nbsp; '+levelName(track)+'</div><h1>'+esc(t('hero'))+'</h1><p>'+esc(next?title(next.l):t(track))+'</p><button class="button red start62" data-act="'+(next?'lesson:'+esc(next.l.id):'go:'+track)+'">'+esc(action)+navIcon11('right')+'</button></div></section>';
  const goalCard='<button class="goal62" type="button" data-act="go:profile"><span class="circle62" style="--pct:'+Math.min(100,hits/prefs.goal*100)+'%"><b>'+hits+'/'+prefs.goal+'</b></span><span><small>'+esc(goal)+'</small><strong>'+esc(hits>=prefs.goal?L('Cíl splněn','Цель достигнута','Мети досягнуто','Goal reached'):t('completed'))+'</strong></span><span class="xp62">'+navIcon11('bolt')+xp+' XP</span>'+navIcon11('arrow')+'</button>';
  const collection=L('Kurzy češtiny','Курсы чешского','Курси чеської','Czech courses');
- return '<div class="room62">'+mission+'<div class="duo62">'+goalCard+(lab50?.dailyBox()||'')+'</div>'+homeStudy84()+
+ return '<div class="room62">'+mission+'<div class="duo62">'+goalCard+(lab50?.dailyBox()||'')+'</div>'+routinePanel85()+homeStudy84()+
  '<div class="welcomeStrip73"><div><strong>'+esc(L('Jsi tu poprvé?','Ты здесь впервые?','Ти тут уперше?','New to Czechly?'))+'</strong><p>'+esc(L('Vyber si kurz a nauč se česky pro život v Česku.','Выбери курс и учи чешский для жизни в Чехии.','Обери курс і вивчай чеську для життя в Чехії.','Choose a course and learn Czech for daily life in Czechia.'))+'</p></div>'+infolink73('welcome',null,'button outline')+'</div>'+
  (lang==='en'?'<a class="entry51" href="./en/">New to Czech? Start with the alphabet →</a>':'')+
  heading62(collection,'placement',label32('placement'))+'<div class="courses62">'+classes+'</div>'+
@@ -672,6 +672,7 @@ async function act(a,button){const [op,id]=a.split(':');
  if(op==='u71register'){cloudAuthScreen='register';return go('login')}
  if(op==='u71load'){await loadSite71();return render()}
  if(!guestAction71(op,id))return;
+ if(op==='routine85'){if(toggleRoutine85(id)){render();root.querySelector('[data-act="routine85:'+id+'"]')?.focus();}return}
  if(op==='saveLesson84'){toggleLesson84(id);render();return}
  if(op.startsWith('u70'))return ops70(op,id);
  if(op==='reset62'){browse62=fresh62();render();$('#search')?.focus();return}
@@ -1753,6 +1754,45 @@ function studyPage84(){
  const list=(ids,empty)=>ids.length?'<div class="studyRows84">'+ids.map(id=>{const l=lessons.find(x=>x.id===id);return '<article class="card studyRow84"><div><small>'+esc(levelName(l.track))+'</small><h3>'+esc(title(l))+'</h3></div><div class="studyActions84">'+btn(t('continue'),'lesson:'+id,'outline small')+lessonSave84(l)+'</div></article>'}).join('')+'</div>':notice(empty);
  return '<section class="studyPage84"><header class="studyPageHead84"><h1>'+esc(studyLabel84())+'</h1><p>'+esc(studyLocal84())+'</p></header><h2>'+esc(L('Uložené lekce','Сохранённые уроки','Збережені уроки','Saved lessons'))+'</h2>'+list(state.saved,L('Otevři lekci a použij tlačítko Uložit lekci.','Открой урок и нажми «Сохранить урок».','Відкрий урок і натисни «Зберегти урок».','Open a lesson and select Save lesson.'))+'<h2>'+esc(L('Naposledy otevřené lekce','Последние открытые уроки','Останні відкриті уроки','Recently opened lessons'))+'</h2>'+list(state.recent,L('Zatím jsi neotevřel žádnou lekci.','Пока нет открытых уроков.','Поки немає відкритих уроків.','No lessons opened yet.'))+'</section>';
 }
+
+ // Czechly weekly routine: voluntary personal checklist, separate from test scores and XP.
+ const routineKeys85=['lesson','words','speak'];
+ function shiftDate85(day,n){
+  const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);
+ }
+ function weekDays85(now=Date.now()){
+  const today=day33(now),weekday=(new Date(today+'T12:00:00Z').getUTCDay()+6)%7;
+  return Array.from({length:7},(_,i)=>shiftDate85(today,i-weekday));
+ }
+ function routineState85(now=Date.now()){
+  const today=day33(now),cutoff=shiftDate85(today,-13),raw=read(deviceKey33('routine85'),{}),out={};
+  if(raw&&typeof raw==='object'&&!Array.isArray(raw))for(const [date,items] of Object.entries(raw)){
+   if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=cutoff&&date<=today&&Array.isArray(items)){
+    const valid=routineKeys85.filter(k=>items.includes(k));if(valid.length)out[date]=valid;
+   }
+  }
+  return out;
+ }
+ function toggleRoutine85(id,now=Date.now()){
+  if(!routineKeys85.includes(id))return false;
+  const state=routineState85(now),today=day33(now),done=state[today]||[];
+  const next=done.includes(id)?done.filter(k=>k!==id):[...done,id];
+  if(next.length)state[today]=next;else delete state[today];
+  write(deviceKey33('routine85'),state);return true;
+ }
+ function routineLocal85(){return L('Zaškrtni, co jsi opravdu procvičil/a. Přehled se ukládá jen v tomto prohlížeči a nemění výsledky testů.','Отмечай только то, что действительно выполнил(а). Список хранится только в этом браузере и не влияет на результаты тестов.','Позначай лише те, що справді виконав/ла. Список зберігається лише в цьому браузері та не змінює результати тестів.','Mark the activities you actually practised. Your checklist stays in this browser and does not change quiz results.')}
+ function routinePanel85(now=Date.now()){
+  const state=routineState85(now),today=day33(now),done=state[today]||[],days=weekDays85(now),prefs=planPrefs40(),next=plan40(prefs)[0];
+  const tasks=[
+   ['lesson',L('Jedna lekce','Один урок','Один урок','One lesson'),next?title(next.l):L('Vyber lekci ve své úrovni.','Выбери урок своего уровня.','Обери урок свого рівня.','Choose a lesson at your level.'),next?'lesson:'+next.l.id:'go:'+prefs.track,'courses'],
+   ['words',L('Pět slov','Пять слов','П’ять слів','Five words'),L('Zopakuj 5 slov a použij je ve větách.','Повтори 5 слов и составь с ними предложения.','Повтори 5 слів і склади з ними речення.','Review 5 words and use them in sentences.'),'go:dictionary','saved'],
+   ['speak',L('Krátká konverzace','Короткий разговор','Коротка розмова','Short conversation'),L('Vyzkoušej jeden rozhovor nahlas.','Попробуй один диалог вслух.','Спробуй один діалог уголос.','Try one conversation out loud.'),'go:conversation','train']
+  ];
+  const weekday=L(['Po','Út','St','Čt','Pá','So','Ne'],['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],['Пн','Вт','Ср','Чт','Пт','Сб','Нд'],['Mon','Tue','Wed','Thu','Fri','Sat','Sun']);
+  const marked=days.filter(d=>d<=today&&state[d]?.length).length,completed=days.filter(d=>d<=today&&state[d]?.length===3).length;
+  return '<section class="routine85" aria-labelledby="routine-title85"><header class="routine-head85"><div><h2 id="routine-title85">'+esc(L('Dnes si procvič','Практика на сегодня','Практика на сьогодні','Your practice today'))+'</h2><p>'+esc(L('Tři malé kroky k češtině','Три маленьких шага к чешскому','Три маленькі кроки до чеської','Three small steps in Czech'))+'</p></div><div class="routine-score85" aria-live="polite"><strong>'+done.length+'/3</strong><small>'+esc(L('splněno','выполнено','виконано','completed'))+'</small></div></header><progress class="routine-meter85" value="'+done.length+'" max="3" aria-label="'+esc(L('Dnešní checklist','Список на сегодня','Список на сьогодні','Today’s checklist'))+'"></progress><div class="routine-layout85"><div class="routine-tasks85">'+tasks.map(([id,label,desc,action,icon])=>'<article class="routine-task85"><button class="routine-check85" type="button" aria-pressed="'+done.includes(id)+'" aria-label="'+esc(label)+'" data-act="routine85:'+id+'"><span aria-hidden="true">'+(done.includes(id)?'✓':'')+'</span></button><div class="routine-task-text85"><h3>'+esc(label)+'</h3><p>'+esc(desc)+'</p></div>'+btn(L('Otevřít','Открыть','Відкрити','Open'),action,'outline small')+'</article>').join('')+'</div><div class="routine-week85"><h3>'+esc(L('Tento týden','На этой неделе','Цього тижня','This week'))+'</h3><div class="routine-days85">'+days.map((d,i)=>{const count=state[d]?.length||0;return '<div class="routine-day85 '+(d===today?'current85':'')+(d>today?' future85':'')+'"'+(d===today?' aria-current="date"':'')+' aria-label="'+esc(weekday[i]+' '+d+' · '+count+'/3')+'"><small>'+esc(weekday[i])+'</small><span class="routine-dot85" data-count="'+count+'">'+(count===3?'✓':count||'–')+'</span><small>'+Number(d.slice(8))+'</small></div>'}).join('')+'</div><p class="routine-week-summary85"><strong>'+marked+'/7</strong> '+esc(L('aktivních dní','активных дней','активних днів','active days'))+' · <strong>'+completed+'</strong> '+esc(L('plně splněných','полностью выполненных','повністю виконаних','fully completed'))+'</p>'+btn(L('Nastavení studijního cíle','Настройка учебной цели','Налаштування навчальної мети','Study goal settings'),'go:profile','outline small')+'</div></div><p class="routine-note85">'+esc(routineLocal85())+'</p></section>';
+ }
+
 function cooperationLabel84(){return L('Spolupráce','Сотрудничество','Співпраця','Collaboration')}
 function cooperationPage84(){
  const content=[
