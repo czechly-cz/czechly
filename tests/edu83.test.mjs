@@ -27,8 +27,8 @@ test('Every public material has a real, matching PDF and language/level filters'
  assert.equal(filterResources83({type:'nope'}).length,0);
 });
 test('Public cache and both hosting trees stay synchronized; private reader content remains uncached',()=>{
- for(const p of ['edu/library.js','edu/edu.css','edu/reader.js','edu/reader.html','edu/landing.js','edu/index.html','guide82.js','app.html','index.html','sw.js'])assert.equal(fs.readFileSync(p).compare(fs.readFileSync('apps/web/public/'+p)),0,p);
- const sw=fs.readFileSync('sw.js','utf8');assert.match(sw,/8\.7\.0/);assert.doesNotMatch(sw,/edu\/reader\.html|edu\/audio-player|edu\/a1-b1\/audio\/|api\/coach/);
+ for(const p of ['edu/library.js','edu/edu.css','edu/publication.js','edu/publication.html','edu/reader.js','edu/reader.html','edu/landing.js','edu/index.html','guide82.js','app.html','index.html','sw.js'])assert.equal(fs.readFileSync(p).compare(fs.readFileSync('apps/web/public/'+p)),0,p);
+ const sw=fs.readFileSync('sw.js','utf8'); assert.match(sw,/9\.0\.0-volume-ii/);assert.match(sw,/edu\/publication\.html/);assert.doesNotMatch(sw,/edu\/reader\.html|edu\/audio-player|edu\/a1-b1\/audio\/|api\/coach/);
 });
 
 test('Each extended preview has three free companion pages with tasks and answers',()=>{
@@ -45,4 +45,22 @@ test('Each extended preview has three free companion pages with tasks and answer
 test('First edition metadata matches the three finished publications',()=>{
  assert.deepEqual(Array.from(books,b=>[b.id,b.version,b.pages]),[['textbook','1.0',282],['workbook','1.0',215],['dictionary','1.0',242]]);
  for(const id of ['textbook','workbook','dictionary'])for(const kind of ['cover','sample']){const p='edu/'+id+'-'+kind+'.webp';assert.equal(fs.readFileSync(p).compare(fs.readFileSync('apps/web/public/'+p)),0,p);}
+});
+
+test('Volume II uses consistent public chapter identifiers and keeps editions unfinished',()=>{
+ const html=fs.readFileSync('edu/b1-c2.html','utf8');
+ for(const p of ['edu/b1-c2.html','edu/b1-c2.js'])assert.equal(fs.readFileSync(p).compare(fs.readFileSync('apps/web/public/'+p)),0,p);
+ for(const id of ['B1.01','B2.02','C1.03','C2.04'])assert.match(html,new RegExp(id));
+ for(const id of ['TB','WB','DG','AU'])assert.match(html,new RegExp(id));
+ assert.match(html,/CZ–RU · první vydání/);
+ assert.match(html,/UK · připravuje se/);
+ assert.match(html,/EN · připravuje se/);
+ assert.doesNotMatch(html,/\.pdf|FULL MANUSCRIPT|source file/i);
+ assert.match(fs.readFileSync('edu/b1-c2.js','utf8'),/el\.lang=selected/);
+ const sw=fs.readFileSync('sw.js','utf8');
+ assert.match(sw,/b1-c2\.html/);
+ const library=fs.readFileSync('edu/library.js','utf8');
+ const landing=fs.readFileSync('edu/landing.js','utf8');
+ assert.match(library,/b1-c2\.html\?lang=/);
+ assert.match(landing,/b1-c2\.html\?lang=/);
 });
