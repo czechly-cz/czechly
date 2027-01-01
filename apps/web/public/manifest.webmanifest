@@ -5,6 +5,8 @@
   "start_url": "./#home",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["window-controls-overlay","standalone","minimal-ui","browser"],
+  "categories": ["education","books","reference"],
   "background_color": "#f3f6fc",
   "theme_color": "#0a1a3f",
   "lang": "cs",
