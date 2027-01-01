@@ -41,3 +41,8 @@ test('Each extended preview has three free companion pages with tasks and answer
  assert.equal(ctx.CzechlyEDU.previewPages841('unknown').length,0);
  assert.equal(ctx.CzechlyEDU.previewPages841('__proto__').length,0);
 });
+
+test('First edition metadata matches the three finished publications',()=>{
+ assert.deepEqual(Array.from(books,b=>[b.id,b.version,b.pages]),[['textbook','1.0',282],['workbook','1.0',215],['dictionary','1.0',242]]);
+ for(const id of ['textbook','workbook','dictionary'])for(const kind of ['cover','sample']){const p='edu/'+id+'-'+kind+'.webp';assert.equal(fs.readFileSync(p).compare(fs.readFileSync('apps/web/public/'+p)),0,p);}
+});
