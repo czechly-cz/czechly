@@ -20,7 +20,7 @@ test('Visual refresh and cached assets are versioned consistently',()=>{
  for(const f of assets)assert.equal(fs.readFileSync(f).compare(fs.readFileSync('apps/web/public/'+f)),0,f);
  const sw=fs.readFileSync('sw.js','utf8');
  for(const f of ['cloud.js','visual81.css','studio80.css'])assert.ok(sw.includes(f+(f==='cloud.js'?'?v=87':'?v=81')),f);
- for(const f of ['app.js','edu/library.js','edu/edu.css','brand82.css','guide82.js'])assert.ok(sw.includes(f+(f==='app.js'?'?v=87':f==='edu/library.js'?'?v=86':f==='edu/edu.css'?'?v=841':f==='guide82.js'?'?v=83':'?v=82')),f);
+ for(const f of ['app.js','edu/library.js','edu/edu.css','brand82.css','guide82.js'])assert.ok(sw.includes(f+(f==='app.js'?'?v=87':f==='edu/library.js'?'?v=88':f==='edu/edu.css'?'?v=841':f==='guide82.js'?'?v=83':'?v=82')),f);
  assert.doesNotMatch(sw,/edu\/audio-player|edu\/a1-b1\/audio\/|edu\/reader\.html/);
  assert.equal(fs.readFileSync('VERSION','utf8').trim(),'8.7.0');
 });
