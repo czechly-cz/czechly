@@ -28,7 +28,7 @@ test('Every public material has a real, matching PDF and language/level filters'
 });
 test('Public cache and both hosting trees stay synchronized; private reader content remains uncached',()=>{
  for(const p of ['edu/library.js','edu/edu.css','edu/reader.js','edu/reader.html','edu/landing.js','edu/index.html','guide82.js','app.html','index.html','sw.js'])assert.equal(fs.readFileSync(p).compare(fs.readFileSync('apps/web/public/'+p)),0,p);
- const sw=fs.readFileSync('sw.js','utf8');assert.match(sw,/8\.5\.0/);assert.doesNotMatch(sw,/edu\/reader\.html|edu\/audio-player|edu\/a1-b1\/audio\/|api\/coach/);
+ const sw=fs.readFileSync('sw.js','utf8');assert.match(sw,/8\.6\.0/);assert.doesNotMatch(sw,/edu\/reader\.html|edu\/audio-player|edu\/a1-b1\/audio\/|api\/coach/);
 });
 
 test('Each extended preview has three free companion pages with tasks and answers',()=>{

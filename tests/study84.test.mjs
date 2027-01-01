@@ -38,3 +38,26 @@ test('Weekly routine uses Prague calendar boundaries and keeps manual marks per 
   run('lang='+JSON.stringify(lang));const markup=run('routinePanel85('+at+')');assert.match(markup,/1\/3/);assert.doesNotMatch(markup,/undefined|NaN/);assert.match(markup,/go:conversation/);
  }
 });
+
+
+test('Global search matches published lesson titles and vocabulary, respects route permissions and supports all languages',()=>{
+ const run=boot();run("lessons=[{id:'one',title:'Můj plán',titleRu:'Мой план',titleUk:'Мій план',titleEn:'My plan',track:'beginner',published:true,vocabulary:[['vlak','поезд','train']]},{id:'draft',title:'Tajný plán',track:'beginner',published:false}];lang='cs';me=null");
+ assert.equal(run("quickResults86('muj plan').rows.some(r=>r.id==='one')"),true);
+ assert.equal(run("quickResults86('vlak').rows.some(r=>r.id==='one')"),true);
+ assert.equal(run("quickResults86('tajny').rows.some(r=>r.id==='draft')"),false);
+ assert.equal(run("quickResults86('admin').rows.some(r=>r.id==='admin')"),false);
+ assert.equal(run("quickResults86('zzzzxyz').total"),0);
+ assert.equal(run("quickResults86('').rows.length"),6);
+ assert.equal(run("quickResults86('slovnik').rows.some(r=>r.id==='dictionary')"),true);
+ for(const lang of ['cs','ru','uk','en']){
+  run('lang='+JSON.stringify(lang));assert.doesNotMatch(run('quickDialog86()+quickLinks86()+quickButton86()'),/undefined|\[object Object\]/);
+ }
+});
+test('Saved filtering and sorting retain correct original lesson IDs and do not write progress',()=>{
+ const run=boot();run("lessons=[{id:'z',title:'Zahrada',track:'beginner',examples:[['Zahrada']]},{id:'a',title:'Auto',track:'beginner',examples:[['Auto']]}];progress={};me=null;lang='cs';toggleLesson84('z')");
+ assert.match(run("resultRows62('beginner',{q:'',filter:'saved',track:'all',sort:'course',limit:9})"),/lesson:z/);
+ assert.doesNotMatch(run("resultRows62('beginner',{q:'',filter:'saved',track:'all',sort:'course',limit:9})"),/lesson:a/);
+ const sorted=run("resultRows62('beginner',{q:'',filter:'all',track:'all',sort:'title',limit:9})");
+ assert.ok(sorted.indexOf('lesson:a')<sorted.indexOf('lesson:z'));
+ assert.equal(run('JSON.stringify(progress)'),'{}');
+});

@@ -129,7 +129,7 @@ root.addEventListener('input',e=>{
 });
 function shell(html){
  const prevQuery=screen==='more'?$('#menuSearch61')?.value:'';
- const navScroll=$(".nav11")?.scrollTop||0;document.documentElement.lang=lang;theme33();root.innerHTML='<div class="shell"><aside><a class="brand" href="#home"><img src="logo.webp" alt=""><div><strong>Czechly</strong><small>'+esc(L('Čeština každý den','Чешский каждый день','Чеська щодня','Czech every day'))+'</small></div></a><nav class="nav nav11" aria-label="'+esc(L('Hlavní navigace','Главное меню','Головне меню','Main navigation'))+'">'+nav()+'</nav><div class="aside-bottom nav-end11"><p>'+esc(t('free'))+' <span>·</span> A1–C2</p></div></aside><div class="workspace"><header class="topbar">' +path62()+'<a class="mobile-brand" href="#home"><img src="logo.webp" alt=""><strong>Czechly</strong></a><div class="top-actions"><select aria-label="Language" class="lang" id="lang"><option value="uk" '+(lang==='uk'?'selected':'')+'>Українська</option><option value="ru" '+(lang==='ru'?'selected':'')+'>Русский</option><option value="cs" '+(lang==='cs'?'selected':'')+'>Čeština</option><option value="en" '+(lang==='en'?'selected':'')+'>English</option></select>'+themeButton62()+(canShowAdmin11()&&me?'<button type="button" class="button outline small adminQuick80" data-act="go:admin">'+esc(t('admin'))+'</button>':'')+btn(me?t('logout'):t('login'),me?'logout':'go:login','outline small')+'</div></header><main id="content" class="content" data-page="'+esc(screen)+'">'+banner71()+guestBar71()+html+(!online?notice(L('Místní režim: změny se nesynchronizují s účtem.','Локальный режим: без синхронизации.','Локальний режим: без синхронізації.','Local mode: changes are not synced to an account.')):'')+'<footer class="footer footer11"><span>© Czechly · Czech Learning Platform</span>'+(lang==='en'?'<a href="./en/">English course ↗</a>':'')+'<div class="footer-links11">'+infolink73('about')+infolink73('contact')+infolink73('cooperation')+infolink73('faq')+infolink73('status')+(!['login','privacy','terms','legal'].includes(screen)?'<button data-act="go:privacy">'+esc(legalTitle('privacy'))+'</button><button data-act="go:terms">'+esc(legalTitle('terms'))+'</button>':'')+publicSocial71()+'<button data-analytics-settings>'+esc(L('Nastavení statistiky','Настройки статистики','Налаштування статистики','Analytics settings'))+'</button></div></footer></main></div><nav class="mobile-nav" aria-label="'+esc(L('Mobilní navigace','Мобильная навигация','Мобільна навігація','Mobile navigation'))+'">'+nav(true)+'</nav></div>';const navEl=$('.nav11');if(navEl)navEl.scrollTop=navScroll;
+ const navScroll=$(".nav11")?.scrollTop||0;document.documentElement.lang=lang;theme33();root.innerHTML='<div class="shell"><aside><a class="brand" href="#home"><img src="logo.webp" alt=""><div><strong>Czechly</strong><small>'+esc(L('Čeština každý den','Чешский каждый день','Чеська щодня','Czech every day'))+'</small></div></a><nav class="nav nav11" aria-label="'+esc(L('Hlavní navigace','Главное меню','Головне меню','Main navigation'))+'">'+nav()+'</nav><div class="aside-bottom nav-end11"><p>'+esc(t('free'))+' <span>·</span> A1–C2</p></div></aside><div class="workspace"><header class="topbar">' +path62()+'<a class="mobile-brand" href="#home"><img src="logo.webp" alt=""><strong>Czechly</strong></a><div class="top-actions">'+quickButton86()+'<select aria-label="Language" class="lang" id="lang"><option value="uk" '+(lang==='uk'?'selected':'')+'>Українська</option><option value="ru" '+(lang==='ru'?'selected':'')+'>Русский</option><option value="cs" '+(lang==='cs'?'selected':'')+'>Čeština</option><option value="en" '+(lang==='en'?'selected':'')+'>English</option></select>'+themeButton62()+(canShowAdmin11()&&me?'<button type="button" class="button outline small adminQuick80" data-act="go:admin">'+esc(t('admin'))+'</button>':'')+btn(me?t('logout'):t('login'),me?'logout':'go:login','outline small')+'</div></header><main id="content" class="content" data-page="'+esc(screen)+'">'+banner71()+guestBar71()+html+(!online?notice(L('Místní režim: změny se nesynchronizují s účtem.','Локальный режим: без синхронизации.','Локальний режим: без синхронізації.','Local mode: changes are not synced to an account.')):'')+'<footer class="footer footer11"><span>© Czechly · Czech Learning Platform</span>'+(lang==='en'?'<a href="./en/">English course ↗</a>':'')+'<div class="footer-links11">'+infolink73('about')+infolink73('contact')+infolink73('cooperation')+infolink73('faq')+infolink73('status')+(!['login','privacy','terms','legal'].includes(screen)?'<button data-act="go:privacy">'+esc(legalTitle('privacy'))+'</button><button data-act="go:terms">'+esc(legalTitle('terms'))+'</button>':'')+publicSocial71()+'<button data-analytics-settings>'+esc(L('Nastavení statistiky','Настройки статистики','Налаштування статистики','Analytics settings'))+'</button></div></footer></main></div><nav class="mobile-nav" aria-label="'+esc(L('Mobilní navigace','Мобильная навигация','Мобільна навігація','Mobile navigation'))+'">'+nav(true)+'</nav></div>'+quickDialog86();const navEl=$('.nav11');if(navEl)navEl.scrollTop=navScroll;
  if(prevQuery){const field=$('#menuSearch61');if(field){field.value=prevQuery;field.dispatchEvent(new Event('input',{bubbles:true}))}}
 }
 const tracks30=['beginner','advanced','profi'];
@@ -191,28 +191,30 @@ function home(){
  const mission='<section class="banner62"><div class="copy62"><div class="over62"><i class="flag62" aria-hidden="true"></i>'+esc(picks)+' &nbsp;·&nbsp; '+levelName(track)+'</div><h1>'+esc(t('hero'))+'</h1><p>'+esc(next?title(next.l):t(track))+'</p><button class="button red start62" data-act="'+(next?'lesson:'+esc(next.l.id):'go:'+track)+'">'+esc(action)+navIcon11('right')+'</button></div></section>';
  const goalCard='<button class="goal62" type="button" data-act="go:profile"><span class="circle62" style="--pct:'+Math.min(100,hits/prefs.goal*100)+'%"><b>'+hits+'/'+prefs.goal+'</b></span><span><small>'+esc(goal)+'</small><strong>'+esc(hits>=prefs.goal?L('Cíl splněn','Цель достигнута','Мети досягнуто','Goal reached'):t('completed'))+'</strong></span><span class="xp62">'+navIcon11('bolt')+xp+' XP</span>'+navIcon11('arrow')+'</button>';
  const collection=L('Kurzy češtiny','Курсы чешского','Курси чеської','Czech courses');
- return '<div class="room62">'+mission+'<div class="duo62">'+goalCard+(lab50?.dailyBox()||'')+'</div>'+routinePanel85()+homeStudy84()+
+ return '<div class="room62">'+mission+quickLinks86()+heading62(collection,'placement',label32('placement'))+'<div class="courses62">'+classes+'</div><div class="duo62">'+goalCard+(lab50?.dailyBox()||'')+'</div>'+routinePanel85()+homeStudy84()+
  '<div class="welcomeStrip73"><div><strong>'+esc(L('Jsi tu poprvé?','Ты здесь впервые?','Ти тут уперше?','New to Czechly?'))+'</strong><p>'+esc(L('Vyber si kurz a nauč se česky pro život v Česku.','Выбери курс и учи чешский для жизни в Чехии.','Обери курс і вивчай чеську для життя в Чехії.','Choose a course and learn Czech for daily life in Czechia.'))+'</p></div>'+infolink73('welcome',null,'button outline')+'</div>'+
  (lang==='en'?'<a class="entry51" href="./en/">New to Czech? Start with the alphabet →</a>':'')+
- heading62(collection,'placement',label32('placement'))+'<div class="courses62">'+classes+'</div>'+
  '<section class="eduBridge82"><img src="brand/czechly-edu.webp" alt=""><div><strong>Czechly EDU</strong><p>'+esc(L('Učebnice, pracovní sešit, slovník a poslechové materiály.','Учебник, рабочая тетрадь, словарь и аудиоматериалы.','Підручник, робочий зошит, словник і аудіоматеріали.','Textbook, workbook, dictionary and companion audio.'))+'</p></div>'+btn(L('Digitální knihovna','Цифровая библиотека','Цифрова бібліотека','Digital library'),'go:books','outline')+'</section>'+
  (six?.shelf()||'')+heading62(L('Další možnosti','Ещё для учёбы','Ще для навчання','More ways to learn'))+
- '<div class="links62">'+destination62('practice','practice',t('practice'))+destination62('dictionary','courses',t('dictionary'))+destination62('pronunciation','headphones',t('pronunciation'))+destination62('ai','ai',t('ai'))+'</div></div>'
+ '<div class="links62">'+destination62('materials','resources',t('materials'))+destination62('games','train',t('games'))+destination62('pronunciation','headphones',t('pronunciation'))+destination62('ai','ai',t('ai'))+'</div></div>'
 }
 // Filters work only on the lessons already available for this learner.
 const all62=()=>L('Vše','Все','Усі','All');
 const noMatch62=()=>L('Nic jsme nenašli. Zkus jiné slovo nebo změň filtr.','Ничего не найдено. Измени запрос или фильтр.','Нічого не знайдено. Зміни запит або фільтр.','No matches. Try another word or filter.');
-const match62=(l,q)=>!q||[l.title,l.titleRu,l.titleUk,l.titleEn].some(v=>v&&filterText61(v).includes(q));
+const match62=(l,q)=>!q||lessonSearchText86(l).includes(q);
 function search62(id,label,value=''){
  return '<label class="find62">'+navIcon11('find')+'<input autocomplete="off" type="search" id="'+id+'" aria-label="'+esc(label)+'" placeholder="'+esc(label)+'" value="'+esc(value)+'"></label>'
 }
-const fresh62=()=>({q:'',filter:'all',track:'all',limit:9});
+const fresh62=()=>({q:'',filter:'all',track:'all',sort:'course',limit:9});
 let browse62=fresh62(),sheetQuery62='';
 function resultRows62(k,criteria){
  const q=filterText61(criteria.q);
  const base=lessons.filter(l=>k==='practice'||l.track===k);
+ const saved=criteria.filter==='saved'?new Set(studyState84().saved):null;
  const rows=base.map((l,i)=>({l,i})).filter(({l})=>(k!=='practice'||criteria.track==='all'||l.track===criteria.track)&&match62(l,q)&&
-  (criteria.filter==='all'||Boolean(progress[l.id])===(criteria.filter==='done')));
+  (criteria.filter==='all'||(criteria.filter==='saved'?saved.has(l.id):Boolean(progress[l.id])===(criteria.filter==='done'))));
+ if(criteria.sort==='title')rows.sort((a,b)=>title(a.l).localeCompare(title(b.l),lang));
+ if(criteria.sort==='recent')rows.sort((a,b)=>(Date.parse(progress[b.l.id]?.updatedAt)||0)-(Date.parse(progress[a.l.id]?.updatedAt)||0));
  const next=rows.length>criteria.limit;
  const meta='<div class="results62" role="status">'+esc(t('lessons'))+' <b>'+rows.length+' / '+base.length+'</b></div>';
  if(!rows.length)return meta+notice(noMatch62())+btn(t('reset'),'reset62','outline small');
@@ -244,11 +246,11 @@ function reviewQueue63(k){
 }
 function catalog(k){
  const practice=k==='practice',state=browse62,{n,total}=levelStats62(k);
- const filters=[['all',all62()],['open',L('Nedokončené','Не пройдены','Незавершені','Unfinished')],['done',L('Hotové','Пройдены','Завершені','Completed')]];
+ const filters=[['all',all62()],['open',L('Nedokončené','Не пройдены','Незавершені','Unfinished')],['done',L('Hotové','Пройдены','Завершені','Completed')],['saved',L('Uložené','Сохранённые','Збережені','Saved')]];
  const intro='<header class="courseHead62 '+k+'"><div><small>'+(practice?'A1–C2':levelName(k))+'</small><h1>'+esc(t(k))+'</h1><p>'+esc(practice?t('practiceDesc'):trackDesc(k))+'</p><div class="headMeter62">'+meter62(n,total)+'<b>'+n+' / '+total+'</b></div></div>'+levelArt62(k)+'</header>';
  const shortcuts=practice?(lab50?.dailyBox()||'')+'<div class="links62 actions62">'+destination62('conversation','conversation',t('conversation'))+destination62('materials','resources',t('materials'))+destination62('game','train',t('game'))+'</div>':'';
  const levels=practice?'<select id="level62" aria-label="'+esc(L('Úroveň','Уровень','Рівень','Level'))+'"><option value="all">'+esc(L('Všechny úrovně','Все уровни','Усі рівні','All levels'))+'</option>'+tracks30.map(v=>'<option value="'+v+'" '+(state.track===v?'selected':'')+'>'+levelName(v)+'</option>').join('')+'</select>':'';
- return intro+(!practice?outline63(k):'')+reviewQueue63(k)+shortcuts+'<div class="filters62">'+search62('search',t('search'),state.q)+levels+'<div class="chips62">'+filters.map(([id,text])=>'<button type="button" aria-pressed="'+(state.filter===id)+'" data-status62="'+id+'">'+esc(text)+'</button>').join('')+'</div></div><div id="catalog">'+resultRows62(k,state)+'</div>'
+ return intro+(!practice?outline63(k):'')+reviewQueue63(k)+shortcuts+'<div class="filters62">'+search62('search',t('search'),state.q)+levels+sortControl86(state)+'<div class="chips62">'+filters.map(([id,text])=>'<button type="button" aria-pressed="'+(state.filter===id)+'" data-status62="'+id+'">'+esc(text)+'</button>').join('')+'</div></div><div id="catalog">'+resultRows62(k,state)+'</div>'
 }
 function refreshResults62(expand=false){
  const list=$('#catalog');
@@ -273,6 +275,7 @@ root.addEventListener('click',e=>{
 });
 root.addEventListener('change',e=>{
  if(e.target.id==='level62'){browse62.track=e.target.value;refreshResults62()}
+ if(e.target.id==='sort86'){browse62.sort=e.target.value;refreshResults62()}
 });
 root.addEventListener('input',e=>{
  if(e.target.id==='search'){browse62.q=e.target.value;refreshResults62()}
@@ -1587,7 +1590,7 @@ function adminNav71(tabs,active){
  ];
  return '<nav class="adminNav71" aria-label="'+esc(t('admin'))+'"><label class="adminFind80">'+navIcon11('find')+'<input id="adminFind80" type="search" aria-label="'+esc(t('search'))+'" placeholder="'+esc(t('search'))+'"></label>'+groups.map(([label,keys])=>{const visible=tabs.filter(x=>keys.includes(x[0]));return visible.length?'<div class="adminGroup71"><h3>'+esc(label)+'</h3>'+visible.map(([key,name,icon])=>'<button type="button" data-tab62="'+key+'" aria-current="'+(active===key?'page':'false')+'" aria-pressed="'+(active===key)+'">'+navIcon11(icon)+'<span>'+esc(name)+'</span></button>').join('')+'</div>':''}).join('')+'</nav>'
 }
-function releases71Page(){return '<h1>'+text70('Nové verze Czechly','Новые версии Czechly','Нові версії Czechly','Czechly releases')+'</h1><article class="card"><span class="level70">7.4.0</span><h2>Czechly EDU</h2><p>'+text70('Digitální knihovna: ukázky, soukromé redakční vydání, čtečka a správa čtenářských oprávnění.','Цифровая библиотека: фрагменты, закрытое редакционное издание, чтение и права доступа.','Цифрова бібліотека: уривки, закрите редакційне видання, читання й права доступу.','Digital library: previews, private editorial editions, reader and access management.')+'</p>'+btn('Czechly EDU','go:books')+'</article>'+releaseCards73()+'<article class="card"><span class="level70">7.1.0</span><h2>'+text70('Studijní centrum a správa webu','Учебный центр и управление сайтом','Навчальний центр і керування сайтом','Learning hub and site controls')+'</h2><ul>'+[L('Učebnice A1–C2 a 18 diktátů','Учебники A1–C2 и 18 диктантов','Підручники A1–C2 і 18 диктантів','A1–C2 textbook chapters and 18 dictations'),L('Editor her, zpětná vazba a statistiky','Редактор игр, обратная связь и статистика','Редактор ігор, відгуки та статистика','Game editor, feedback and statistics'),L('Kontakty, oznámení, limit hostů a nové přihlášení','Контакты, объявления, лимит гостей и новый вход','Контакти, оголошення, ліміт гостей і новий вхід','Contacts, announcements, guest trial and new sign-in')].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="picker70"><a class="button outline" href="https://github.com/czechly-cz/czechly/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a><a class="button outline" href="https://czechly-cz.github.io/czechly/" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a></div></article>'}
+function releases71Page(){return '<h1>'+text70('Nové verze Czechly','Новые версии Czechly','Нові версії Czechly','Czechly releases')+'</h1><article class="card"><span class="level70">8.6.0</span><h2>'+esc(L('Přehlednější studovna','Удобная учебная зона','Зручніша навчальна зона','Improved study room'))+'</h2><p>'+esc(L('Rychlé vyhledávání lekcí a sekcí, lepší navigace, řazení a uložené lekce. Czechly EDU A1–B1 ve vydání 1.0.','Быстрый поиск уроков и разделов, навигация, сортировка и сохранённые уроки. Czechly EDU A1–B1, издание 1.0.','Швидкий пошук уроків і розділів, навігація, сортування та збережені уроки. Czechly EDU A1–B1, видання 1.0.','Quick search for lessons and sections, better navigation, sorting and saved lessons. Czechly EDU A1–B1 first edition 1.0.'))+'</p></article><article class="card"><span class="level70">7.4.0</span><h2>Czechly EDU</h2><p>'+text70('Digitální knihovna: ukázky, soukromé redakční vydání, čtečka a správa čtenářských oprávnění.','Цифровая библиотека: фрагменты, закрытое редакционное издание, чтение и права доступа.','Цифрова бібліотека: уривки, закрите редакційне видання, читання й права доступу.','Digital library: previews, private editorial editions, reader and access management.')+'</p>'+btn('Czechly EDU','go:books')+'</article>'+releaseCards73()+'<article class="card"><span class="level70">7.1.0</span><h2>'+text70('Studijní centrum a správa webu','Учебный центр и управление сайтом','Навчальний центр і керування сайтом','Learning hub and site controls')+'</h2><ul>'+[L('Učebnice A1–C2 a 18 diktátů','Учебники A1–C2 и 18 диктантов','Підручники A1–C2 і 18 диктантів','A1–C2 textbook chapters and 18 dictations'),L('Editor her, zpětná vazba a statistiky','Редактор игр, обратная связь и статистика','Редактор ігор, відгуки та статистика','Game editor, feedback and statistics'),L('Kontakty, oznámení, limit hostů a nové přihlášení','Контакты, объявления, лимит гостей и новый вход','Контакти, оголошення, ліміт гостей і новий вхід','Contacts, announcements, guest trial and new sign-in')].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="picker70"><a class="button outline" href="https://github.com/czechly-cz/czechly/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a><a class="button outline" href="https://czechly-cz.github.io/czechly/" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a></div></article>'}
 root.addEventListener('submit',async e=>{
  const form=e.target;if(form.id==='answer50'){if(!takeGuest71()){e.preventDefault();e.stopImmediatePropagation()}return}
  if(form.id!=='siteForm71')return;e.preventDefault();e.stopImmediatePropagation();const fd=new FormData(form),button=form.querySelector('button[type=submit]');button.disabled=true;
@@ -1720,10 +1723,10 @@ for(const [locale,copy] of Object.entries({
 }))legalDocs[locale].terms[1][1][1]+=' '+copy;
 
 for(const [locale,copy] of Object.entries({
- cs:'Při čtení v Czechly EDU ukládáme identifikátor uživatele, oprávnění k publikaci, číslo vydání, poslední stranu, záložky a vlastní poznámky. Poznámky a pokrok může čtenář vymazat ve čtečce. Plné redakční knihy nejsou součástí offline mezipaměti.',
- ru:'В Czechly EDU сохраняются идентификатор пользователя, права доступа, версия издания, последняя страница, закладки и заметки. Читатель может удалить заметки и прогресс в читалке. Полные редакционные книги не сохраняются в офлайн-кеше.',
- uk:'У Czechly EDU зберігаються ідентифікатор користувача, права доступу, версія видання, остання сторінка, закладки та нотатки. Читач може видалити нотатки й прогрес у читалці. Повні редакційні книжки не зберігаються в офлайн-кеші.',
- en:'Czechly EDU stores user identifiers, publication permissions, edition, last page, bookmarks and personal notes. Readers can delete notes and reading progress in the reader. Complete editorial books are not stored in the offline cache.'
+ cs:'Při čtení v Czechly EDU ukládáme identifikátor uživatele, oprávnění k publikaci, číslo vydání, poslední stranu, záložky a vlastní poznámky. Poznámky a pokrok může čtenář vymazat ve čtečce. Plné knihy nejsou součástí offline mezipaměti.',
+ ru:'В Czechly EDU сохраняются идентификатор пользователя, права доступа, версия издания, последняя страница, закладки и заметки. Читатель может удалить заметки и прогресс в читалке. Полные книги не сохраняются в офлайн-кеше.',
+ uk:'У Czechly EDU зберігаються ідентифікатор користувача, права доступу, версія видання, остання сторінка, закладки та нотатки. Читач може видалити нотатки й прогрес у читалці. Повні книжки не зберігаються в офлайн-кеші.',
+ en:'Czechly EDU stores user identifiers, publication permissions, edition, last page, bookmarks and personal notes. Readers can delete notes and reading progress in the reader. Complete books are not stored in the offline cache.'
 }))legalDocs[locale].privacy[1][1][1]+=' '+copy;
 
 // 8.4: device-only study lists; only identifiers of currently visible lessons.
@@ -1802,6 +1805,91 @@ function cooperationPage84(){
  ];
  return pageHead73('cooperation',L('Společně můžeme udělat výuku češtiny srozumitelnější a dostupnější.','Вместе сделаем изучение чешского понятнее и доступнее.','Разом зробимо вивчення чеської зрозумілішим і доступнішим.','Together we can make Czech learning clearer and more accessible.'))+'<div class="cooperationGrid84">'+content.map(([h,p,r])=>infoCard73(h,p,r,r==='feedback'?L('Poslat zpětnou vazbu','Отправить отзыв','Надіслати відгук','Send feedback'):undefined)).join('')+'</div>'+textPanel73(L('Jak poslat návrh','Как отправить предложение','Як надіслати пропозицію','How to send a suggestion'),L('Popište oblast, konkrétní lekci a očekávaný výsledek. Nezasílejte hesla, údaje studentů ani jiné soukromé informace.','Опишите тему, конкретный урок и ожидаемый результат. Не отправляйте пароли, данные учеников или другие личные сведения.','Опишіть тему, конкретний урок та очікуваний результат. Не надсилайте паролі, дані учнів чи іншу приватну інформацію.','Describe the topic, specific lesson and desired result. Do not send passwords, student data or other private information.'))+infolink73('contact',null,'button outline');
 }
+
+// Czechly 8.6: accessible global search and quick access, restricted to published learner content.
+function searchLabel86(){return L('Hledat v Czechly','Поиск в Czechly','Пошук у Czechly','Search Czechly')}
+function quickButton86(){
+ const label=searchLabel86();
+ return '<button class="quickSearch86" type="button" data-search-open86 aria-haspopup="dialog" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+navIcon11('find')+'<span>'+esc(label)+'</span><kbd>Ctrl K</kbd></button>';
+}
+function quickLinks86(){
+ const links=[['practice','practice',t('practice')],['conversation','conversation',t('conversation')],['dictionary','courses',t('dictionary')],['books','resources',L('Knihovna EDU','Библиотека EDU','Бібліотека EDU','EDU library')]];
+ return '<section class="quickLinks86" aria-label="'+esc(L('Rychlý přístup','Быстрый доступ','Швидкий доступ','Quick access'))+'">'+links.map(([route,icon,label])=>'<button type="button" data-act="go:'+route+'"><span class="quickIcon86">'+navIcon11(icon)+'</span><strong>'+esc(label)+'</strong>'+navIcon11('arrow')+'</button>').join('')+'</section>';
+}
+function lessonSearchText86(l){
+ const chunks=[l.title,l.titleRu,l.titleUk,l.titleEn,l.track,levelName(l.track)];
+ if(Array.isArray(l.vocabulary))for(const v of l.vocabulary.slice(0,40)){if(Array.isArray(v))chunks.push(...v.filter(x=>typeof x==='string'));else if(typeof v==='string')chunks.push(v)}
+ if(Array.isArray(l.examples))for(const v of l.examples.slice(0,8)){if(Array.isArray(v))chunks.push(...v.filter(x=>typeof x==='string'))}
+ return filterText61(chunks.filter(x=>typeof x==='string').join(' '));
+}
+function sortControl86(state){
+ const choices=[['course',L('Pořadí kurzu','Порядок курса','Порядок курсу','Course order')],['title',L('Podle názvu','По названию','За назвою','By title')],['recent',L('Naposledy procvičené','Недавно пройденные','Нещодавно пройдені','Recently practised')]];
+ const label=L('Seřadit lekce','Сортировать уроки','Сортувати уроки','Sort lessons');
+ return '<select id="sort86" aria-label="'+esc(label)+'">'+choices.map(([id,text])=>'<option value="'+id+'" '+(state.sort===id?'selected':'')+'>'+esc(text)+'</option>').join('')+'</select>';
+}
+function quickResults86(raw='',limit=12){
+ const q=filterText61(String(raw).slice(0,120)),tokens=q.split(/\s+/).filter(Boolean);
+ const isMatch=v=>tokens.every(x=>v.includes(x));
+ const routes=[...new Set(['home','beginner','advanced','profi','practice','conversation','dictionary','books','studylist','placement',...groups11().flatMap(g=>g.routes),'cooperation','about','faq','contact','status'])].filter(k=>k!=='admin'||['admin','editor'].includes(me?.role));
+ const preferred=['beginner','practice','conversation','dictionary','books','studylist'];
+ const routeRows=routes.map(k=>{
+  const label=menuLabel11(k),group=groups11().find(g=>g.routes.includes(k)),description=group?.title||L('Sekce','Раздел','Розділ','Section');
+  const words=filterText61([label,description,k,levelName(k)].join(' '));
+  return {kind:'route',id:k,label,description,words,rank:filterText61(label).startsWith(q)?0:2};
+ }).filter(x=>q?isMatch(x.words):preferred.includes(x.id));
+ if(!q)routeRows.sort((a,b)=>preferred.indexOf(a.id)-preferred.indexOf(b.id));
+ const lessonRows=q?lessons.filter(l=>due(l)).map(l=>{
+  const label=title(l),description=levelName(l.track)+' · '+l.title;
+  return {kind:'lesson',id:l.id,label,description,words:lessonSearchText86(l),rank:filterText61([label,l.title].join(' ')).includes(q)?1:3};
+ }).filter(x=>isMatch(x.words)):[];
+ const all=[...routeRows,...lessonRows].sort((a,b)=>a.rank-b.rank);
+ return {total:all.length,rows:all.slice(0,limit)};
+}
+function quickDialog86(){
+ return '<dialog id="quickDialog86" class="quickDialog86" aria-labelledby="quickTitle86"><header class="quickHeader86"><h2 id="quickTitle86">'+esc(searchLabel86())+'</h2><button class="quickClose86" type="button" data-search-close86 aria-label="'+esc(L('Zavřít','Закрыть','Закрити','Close'))+'">×</button></header><label class="quickField86">'+navIcon11('find')+'<input type="search" id="quickInput86" maxlength="120" autocomplete="off" placeholder="'+esc(L('Lekce, slova, sekce…','Уроки, слова, разделы…','Уроки, слова, розділи…','Lessons, words, sections…'))+'" aria-label="'+esc(searchLabel86())+'"></label><p class="quickMeta86" id="quickMeta86" role="status" aria-live="polite"></p><div id="quickResults86" class="quickResults86"></div></dialog>';
+}
+let quickTrigger86=null;
+function paintQuick86(){
+ const input=$('#quickInput86'),out=$('#quickResults86'),meta=$('#quickMeta86');if(!input||!out||!meta)return;
+ const q=input.value.trim(),r=quickResults86(q);
+ meta.textContent=q?L('Výsledky','Результаты','Результати','Results')+': '+r.rows.length+' / '+r.total:L('Rychlý přístup','Быстрый доступ','Швидкий доступ','Quick access');
+ out.innerHTML=r.rows.length?r.rows.map(x=>'<button type="button" class="quickResult86" data-quick-kind86="'+x.kind+'" data-quick-id86="'+esc(x.id)+'"><span class="quickResultIcon86">'+navIcon11(x.kind==='lesson'?'courses':'more')+'</span><span><strong>'+esc(x.label)+'</strong><small>'+esc(x.description)+'</small></span>'+navIcon11('arrow')+'</button>').join(''):'<p class="quickEmpty86">'+esc(noMatch62())+'</p>';
+}
+function openQuick86(trigger){
+ const d=$('#quickDialog86');if(!d||d.open||typeof d.showModal!=='function')return;
+ quickTrigger86=trigger||document.activeElement;d.showModal();const input=$('#quickInput86');input.value='';paintQuick86();input.focus();
+}
+function closeQuick86(restore=true){
+ const d=$('#quickDialog86');if(!d?.open)return;
+ d.close();if(restore&&quickTrigger86?.isConnected)quickTrigger86.focus();quickTrigger86=null;
+}
+root.addEventListener('click',e=>{
+ const trigger=e.target.closest('[data-search-open86]');if(trigger){openQuick86(trigger);return;}
+ const close=e.target.closest('[data-search-close86]');if(close){closeQuick86();return;}
+ const result=e.target.closest('[data-quick-kind86]');
+ if(result){const kind=result.dataset.quickKind86,id=result.dataset.quickId86;
+  if(!quickResults86($('#quickInput86').value).rows.some(x=>x.kind===kind&&x.id===id))return;
+  closeQuick86(false);void act((kind==='lesson'?'lesson:':'go:')+id);return;
+ }
+ if(e.target.id==='quickDialog86')closeQuick86();
+});
+root.addEventListener('input',e=>{if(e.target.id==='quickInput86')paintQuick86()});
+root.addEventListener('keydown',e=>{
+ const dialog=$('#quickDialog86');if(!dialog?.open)return;
+ if(e.key==='Escape'){e.preventDefault();closeQuick86();return;}
+ if(!['ArrowDown','ArrowUp','Enter'].includes(e.key))return;
+ const rows=[...dialog.querySelectorAll('.quickResult86')];if(!rows.length)return;
+ const i=rows.indexOf(document.activeElement);
+ if(e.key==='Enter'&&document.activeElement!==$('#quickInput86'))return;
+ e.preventDefault();
+ if(e.key==='Enter')rows[0].click();
+ else if(e.key==='ArrowDown')rows[Math.min(rows.length-1,i+1)].focus();
+ else if(i<=0)$('#quickInput86').focus();else rows[i-1].focus();
+});
+window.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.altKey){e.preventDefault();openQuick86($('.quickSearch86'))}
+});
+
 
 (async()=>{
  try{

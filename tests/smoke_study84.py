@@ -8,6 +8,26 @@ with sync_playwright() as p:
  errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
  page.goto(base+'?lang=cs#home')
  page.locator('.studyHub84').wait_for()
+ page.locator('.quickLinks86').wait_for()
+ assert page.locator('.quickLinks86 button').count()==4
+ page.locator('.quickSearch86').click()
+ page.locator('#quickInput86').fill('slovník')
+ page.locator('.quickResult86').first.wait_for()
+ page.keyboard.press('Escape')
+ assert not page.locator('#quickDialog86').is_visible()
+ assert page.locator('.quickSearch86').evaluate('(el) => el === document.activeElement')
+ page.keyboard.press('Control+k')
+ page.locator('#quickInput86').fill('slovník')
+ page.locator('.quickResult86').first.wait_for()
+ page.keyboard.press('Enter')
+ page.locator('#dictionarySearch').wait_for()
+ page.goto(base+'?lang=cs#beginner')
+ page.locator('#sort86').wait_for()
+ page.locator('.lesson-card').first.wait_for()
+ page.locator('#sort86').select_option('title')
+ page.locator('[data-status62="saved"]').click()
+ assert page.locator('.lesson-card').count()==0
+ page.goto(base+'?lang=cs#home')
  page.locator('.routine85').wait_for()
  assert page.locator('.routine-score85 strong').inner_text()=='0/3'
  page.locator('[data-act="routine85:words"]').click()
@@ -38,6 +58,11 @@ with sync_playwright() as p:
  page.goto(base+'?lang=cs#home')
  page.locator('.studyHub84').wait_for()
  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+ page.locator('.quickSearch86').click()
+ page.locator('#quickInput86').fill('slovník')
+ page.locator('.quickResult86').first.wait_for()
+ assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+ page.locator('[data-search-close86]').click()
  page.locator('[data-act="routine85:speak"]').click()
  assert page.locator('.routine-score85 strong').inner_text()=='1/3'
  assert page.locator('.routine-day85').count()==7
