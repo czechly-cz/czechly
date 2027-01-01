@@ -1,3 +1,8 @@
+## Czechly EDU — Česky mezi lidmi, first edition 1.0 (January 2027)
+
+- Volume I A1–B1: textbook (282 pp.), workbook (215 pp.), dictionary and grammar (242 pp.), 739 pages total. Updated content, practical appendices, cover and publication metadata; all 104 PDF QR codes decoded successfully. Internal review only, no independent didactic review or accreditation.
+- Full editions remain in protected database chunks; public repository contains only public covers and preview extracts. Reader permissions and earlier edition-specific progress are retained. The next planned volume is B2–C2, not published.
+
 <div align="center">
   <img src="apps/web/public/logo.webp" alt="Czechly – Čeština každý den" width="160">
 
