@@ -22,5 +22,5 @@ test('Visual refresh and cached assets are versioned consistently',()=>{
  for(const f of ['cloud.js','visual81.css','studio80.css'])assert.ok(sw.includes(f+(f==='cloud.js'?'?v=87':'?v=81')),f);
  for(const f of ['app.js','edu/library.js','edu/publication.js','edu/edu.css','brand82.css','guide82.js'])assert.ok(sw.includes(f+(f==='app.js'?'?v=87':f==='edu/library.js'||f==='edu/publication.js'?f==='edu/publication.js'?'?v=90':'?v=90':f==='edu/edu.css'?'?v=90':f==='guide82.js'?'?v=83':'?v=82')),f);
  assert.doesNotMatch(sw,/edu\/audio-player|edu\/a1-b1\/audio\/|edu\/reader\.html/);
- assert.equal(fs.readFileSync('VERSION','utf8').trim(),'8.7.0');
+ assert.equal(fs.readFileSync('VERSION','utf8').trim(),'9.0.0');
 });

@@ -12,10 +12,16 @@ function env(){
  const run=s=>vm.runInContext(s,ctx);return {run,row:()=>row,calls:()=>calls};
 }
 test('mobile menu, manifest, offline PDFs and versioned public assets',()=>{
- const {run}=env();assert.match(run('nav(true)'),/go:saved/);assert.match(run('mobilePage10()'),/Czechly Mobile 6.0/);assert.match(run('mobilePage10()'),/Signed-in completed quizzes are stored locally/);
- const m=JSON.parse(fs.readFileSync(base+'manifest.webmanifest','utf8'));assert.equal(m.display,'standalone');assert.equal(m.scope,'./');assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);for(const i of m.icons)assert.ok(fs.existsSync(base+i.src));
+ const {run}=env();assert.match(run('nav(true)'),/go:saved/);assert.match(run('mobilePage10()'),/Czechly Mobile 6.0/);assert.match(run('mobilePage10()'),/Signed-in completed quizzes are stored locally/);assert.match(run('mobilePage10()'),/App update/);
+ const m=JSON.parse(fs.readFileSync(base+'manifest.webmanifest','utf8'));assert.equal(m.display,'standalone');assert.equal(m.scope,'./');assert.deepEqual(m.display_override,['window-controls-overlay','standalone','minimal-ui','browser']);assert.ok(m.categories.includes('education'));assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);for(const i of m.icons)assert.ok(fs.existsSync(base+i.src));
  assert.equal(run('pack10.length'),20);for(const p of JSON.parse(run('JSON.stringify(pack10)')))assert.ok(fs.existsSync(base+p.slice(2)));
  const sw=fs.readFileSync(base+'sw.js','utf8');assert.match(sw,/pdfUrls.has/);assert.match(sw,/publicUrls.has/);assert.match(sw,/searchParams.has\('code'\)/);
+ assert.match(sw,/offline\.html/);  assert.match(sw,/SKIP_WAITING/);assert.match(sw,/publicUrls\.has\(shellUrl\)/);assert.match(sw,/9\.0\.0-pwa/);assert.doesNotMatch(sw,/c\.put\(|then\(\(\)=>self\.skipWaiting\(\)\)/);
+ assert.ok(fs.existsSync(base+'offline.html'));
+ assert.equal(fs.readFileSync('offline.html').compare(fs.readFileSync(base+'offline.html')),0);
+ assert.match(source,/reg\.installing/);
+ assert.match(source,/updateActivationRequested/);
+ assert.match(fs.readFileSync(base+'offline.html','utf8'),/czechly:lang/);
  for(const name of ['app.js','cloud.js','style.css','scenes.js','studio.js','coach.js'])assert.ok(sw.includes(name+(name==='app.js'?'?v=87':name==='studio.js'?'?v=87':name==='cloud.js'?'?v=87':'?v=studio62')));
 });
 test('offline queue is per account, retries conflict without overwriting other device, removal syncs',async()=>{
