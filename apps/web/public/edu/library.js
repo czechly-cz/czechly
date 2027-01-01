@@ -127,6 +127,7 @@ globalThis.CzechlyEDU=(()=>{
   const exists=b=>!!(b.file_path||b.database_asset);
   const allowed=b=>loaded&&exists(b)&&(me?.role==='admin'||grants.includes(b.id)&&me?.ageConfirmed);
   const href=b=>base+'reader.html?book='+encodeURIComponent(b.id)+'&amp;lang='+e(lang)+(standalone?'&amp;from=edu':'');
+  const detailHref=b=>base+'publication.html?book='+encodeURIComponent(b.id)+'&lang='+e(lang)+(standalone?'&from=edu':'');
 
   const drawResults=()=>{
    const select=filterBooks83(catalog,{lang,filter,query,sort,admin:me?.role==='admin',allowed,reading});
@@ -134,7 +135,7 @@ globalThis.CzechlyEDU=(()=>{
    el.querySelector('[data-edu-count]').textContent=c[9]+': '+select.length+' / '+catalog.filter(b=>b.visible||me?.role==='admin').length;
    grid.innerHTML=select.map(b=>{
     const open=allowed(b),pos=open?reading[b.id]?.page:0,ratio=pos?Math.max(1,Math.min(100,Math.round(pos/Math.max(1,b.pages)*100))):0;
-    return '<article class="edu-card"><div class="edu-art"><img src="'+base+b.id+'-cover.webp" alt="'+e(title(b,lang))+'"></div><div class="edu-card-body"><span class="edu-tag">A1–B1 · v'+e(b.version)+'</span><h3>'+e(title(b,lang))+'</h3><p>'+e(description(b,lang))+'</p><small>'+e(b.pages)+' '+tr(5)+' · '+(open?tr(10):loaded&&!exists(b)?tr(13):tr(12))+' · '+e((previewCopy841[lang]||previewCopy841.cs)[5])+'</small>'+(pos?'<div class="edu-read-progress83"><small>'+ct(8)+' '+e(pos)+' / '+e(b.pages)+'</small><progress max="100" value="'+ratio+'" aria-label="'+ct(17)+'"></progress></div>':'')+'<div class="edu-card-actions">'+button(t(lang,9),'sample:'+b.id)+(open?'<a class="edu-btn primary" href="'+href(b)+'">'+(pos?ct(7):tr(10))+'</a>':!me?'<a class="edu-btn primary" href="'+e(loginHref)+'">'+tr(11)+'</a>':'<button class="edu-btn" disabled>'+tr(12)+'</button>')+'</div></div></article>'
+    return '<article class="edu-card"><a class="edu-art" href="'+detailHref(b)+'" aria-label="'+e(title(b,lang))+'"><img src="'+base+b.id+'-cover.webp" alt="'+e(title(b,lang))+'"></a><div class="edu-card-body"><span class="edu-tag">A1–B1 · v'+e(b.version)+'</span><h3><a href="'+detailHref(b)+'">'+e(title(b,lang))+'</a></h3><p>'+e(description(b,lang))+'</p><small>'+e(b.pages)+' '+tr(5)+' · '+(open?tr(10):loaded&&!exists(b)?tr(13):tr(12))+' · '+e((previewCopy841[lang]||previewCopy841.cs)[5])+'</small>'+(pos?'<div class="edu-read-progress83"><small>'+ct(8)+' '+e(pos)+' / '+e(b.pages)+'</small><progress max="100" value="'+ratio+'" aria-label="'+ct(17)+'"></progress></div>':'')+'<div class="edu-card-actions">'+button(t(lang,9),'sample:'+b.id)+(open?'<a class="edu-btn primary" href="'+href(b)+'">'+(pos?ct(7):tr(10))+'</a>':'<a class="edu-btn" href="'+detailHref(b)+'">'+(lang==='ru'?'Подробнее':lang==='uk'?'Докладніше':lang==='en'?'Publication details':'Detail publikace')+'</a>')+'</div></div></article>'
    }).join('')||'<div class="edu-empty83"><p>'+tr(40)+'</p>'+button(c[10],'clear')+'</div>';
    const summary=el.querySelector('[data-edu-reading-summary]');if(summary){
     const started=catalog.filter(b=>allowed(b)&&reading[b.id]?.page>0);
