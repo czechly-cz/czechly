@@ -42,7 +42,7 @@ test('Database, cache and public hosting copies are isolated',()=>{
  assert.match(sql,/edu_reading_select[^\n]+user_id=\(select auth.uid\(\)\)/);
  assert.doesNotMatch(fs.readFileSync('sw.js','utf8'),/edu\/reader\.html|czechly-edu-private|edu\/vendor/);
  for(const p of ['edu/library.js','edu/reader.js','edu/reader.html','edu/edu.css','edu/index.html','edu/vendor/pdf.min.mjs','edu/vendor/pdf.worker.min.mjs','edu/vendor/LICENSE.pdfjs','edu/textbook-cover.webp','edu/workbook-cover.webp','edu/dictionary-cover.webp','edu/textbook-sample.webp','edu/workbook-sample.webp','edu/dictionary-sample.webp'])assert.equal(fs.readFileSync(p).compare(fs.readFileSync('apps/web/public/'+p)),0,p);
- assert.ok(!fs.readdirSync('edu').some(x=>x.endsWith('.pdf')));
+ assert.deepEqual(fs.readdirSync('edu').filter(x=>x.endsWith('.pdf')).sort(),['dictionary-b2-c2-preview.pdf','textbook-b2-c2-preview.pdf','workbook-b2-c2-preview.pdf']);
  const ctx=vm.createContext({});vm.runInContext(fs.readFileSync('edu/library.js','utf8'),ctx);for(const l of ['cs','ru','uk','en'])for(let i=0;i<59;i++)assert.equal(typeof ctx.CzechlyEDU.t(l,i),'string');
 });
 

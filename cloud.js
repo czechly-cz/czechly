@@ -75,7 +75,7 @@ globalThis.CzechlyCloud=(()=>{
  async function api(path,method='GET',data){
   // EDU uses authenticated Storage requests and database RLS; no public document URLs.
   if(path.startsWith('edu/')){
-   const ids=['textbook','workbook','dictionary'], id=data?.book_id, bookOK=ids.includes(id);
+   const ids=['textbook','workbook','dictionary','textbook-b2-c2','workbook-b2-c2','dictionary-b2-c2'], id=data?.book_id, bookOK=ids.includes(id);
    const endpoint='/rest/v1/czechly_edu_', uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
    const byBook='?id=eq.'+enc(id);
    if(path==='edu/books'&&method==='GET')return rows('edu_books','select=*&order=id');
