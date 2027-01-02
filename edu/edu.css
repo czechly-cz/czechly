@@ -138,3 +138,11 @@ html[data-theme=dark] .edu-landing-body{background:#121c2c}
 .edu-sample-paper841 summary{cursor:pointer;font-weight:700;color:var(--edu-blue)}
 .edu-sample-paper841 details p{margin-top:10px}
 @media(max-width:480px){.edu-preview841 .edu-preview-top,.edu-preview-nav841{padding:10px 12px}.edu-preview-content841{padding:10px}.edu-preview-nav841 .edu-btn{padding:6px 9px}.edu-preview841 h3{font-size:16px}}
+
+/* Czechly EDU 9.1: independent PDF and interactive companion samples. */
+.edu74 .edu-card-actions:has(.edu-interactive91){grid-template-columns:repeat(2,minmax(0,1fr))}
+.edu74 .edu-card-actions:has(.edu-interactive91)>:last-child{grid-column:1/-1}
+.edu74 .edu-card-actions .edu-btn{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+.edu74 .edu-card-actions .edu-interactive91{color:var(--edu-blue);border-color:var(--edu-blue)}
+.edu74 .edu-card-actions .edu-interactive91:hover{background:var(--edu-tint)}
+@media(max-width:575px){.edu74 .edu-card-actions:has(.edu-interactive91){grid-template-columns:1fr}}

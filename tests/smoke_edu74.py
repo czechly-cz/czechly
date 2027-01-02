@@ -26,6 +26,18 @@ with sync_playwright() as p:
  page.locator('.edu-edition-tabs90 [data-edu="volume:advanced"]').click()
  assert page.locator('.edu-card').count()==3
  assert page.locator('.edu-card a[href$="-preview.pdf"]').count()==3
+ assert page.locator('.edu-card .edu-interactive91').count()==3
+ page.locator('[data-edu="sample:textbook-b2-c2"]').click()
+ page.locator('[data-preview-next]').click()
+ assert 'B2' in page.locator('.edu-sample-paper841').inner_text()
+ page.locator('[data-preview-next]').click()
+ assert 'C1' in page.locator('.edu-sample-paper841').inner_text()
+ page.locator('[data-preview-next]').click()
+ assert 'C2' in page.locator('.edu-sample-paper841').inner_text()
+ page.locator('.edu-sample-paper841 summary').click()
+ assert page.locator('.edu-sample-paper841 details').get_attribute('open') is not None
+ page.locator('[data-preview-close]').click()
+ assert not page.locator('.edu-preview841').is_visible()
  assert page.locator('a[href*="reader.html"]').count()==0
  page.locator('.edu-edition-tabs90 [data-edu="volume:all"]').click()
  page.locator('[data-edu-search]').fill('ucebnice')

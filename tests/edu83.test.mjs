@@ -32,11 +32,11 @@ test('Public cache and both hosting trees stay synchronized; private reader cont
 });
 
 test('Each extended preview has three free companion pages with tasks and answers',()=>{
- for(const b of books.filter(b=>!b.id.endsWith('-b2-c2'))){
+ for(const b of books){
   const pages=ctx.CzechlyEDU.previewPages841(b.id);
   assert.equal(pages.length,3);
   assert.ok(pages.every(p=>p.length===6&&p.every(x=>typeof x==='string'&&x.length>0)));
-  assert.deepEqual(Array.from(pages,p=>p[0].slice(0,2)),['A1','A2','B1']);
+  assert.deepEqual(Array.from(pages,p=>p[0].slice(0,2)),b.id.endsWith('-b2-c2')?['B2','C1','C2']:['A1','A2','B1']);
  }
  assert.equal(ctx.CzechlyEDU.previewPages841('unknown').length,0);
  assert.equal(ctx.CzechlyEDU.previewPages841('__proto__').length,0);
@@ -52,4 +52,15 @@ test('B2–C2 search and separate reader grants',()=>{
  assert.deepEqual(advanced,['textbook-b2-c2','workbook-b2-c2','dictionary-b2-c2']);
  assert.equal(filterBooks83(books,{filter:'mine',allowed:b=>b.id==='textbook'}).length,1);
  for(const id of advanced){for(const kind of ['cover.webp','sample.webp','preview.pdf']){const p='edu/'+id+'-'+kind;assert.equal(fs.readFileSync(p).compare(fs.readFileSync('apps/web/public/'+p)),0,p);}}
+});
+
+test('The three B2–C2 books have public interactive companions as well as PDF previews; no private files cached',()=>{
+ const source=fs.readFileSync('edu/library.js','utf8');
+ assert.match(source,/Interaktivní ukázka/);
+ for(const id of ['textbook','workbook','dictionary']){
+  const p=id+'-b2-c2';
+  assert.equal(ctx.CzechlyEDU.previewPages841(p).length,3);
+  assert.ok(fs.readFileSync('sw.js','utf8').includes('./edu/'+p+'-sample.webp'));
+ }
+ assert.doesNotMatch(fs.readFileSync('sw.js','utf8'),/edu\/reader\.html|edu\/audio-player|edu\/a1-b1\/audio\//);
 });
