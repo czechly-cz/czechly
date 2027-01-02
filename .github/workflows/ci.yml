@@ -49,17 +49,22 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - run: |
-          python -m http.server 8765 --directory apps/web/public &
-          python tests/smoke.py
-          python tests/smoke33.py
-          python tests/smoke_mobile10.py
-          python tests/smoke_start40.py
-          python tests/smoke_voice41.py
-          python tests/smoke_studio50.py
-          python tests/smoke51.py
-          python tests/smoke_analytics63.py
-          python tests/smoke_edu74.py
-          python tests/smoke_edu81.py
-          python tests/smoke_brand82.py
-          python tests/smoke_study84.py
+      - name: Browser smoke tests (report all failures)
+        run: |
+          python -m http.server 8765 --directory apps/web/public > /tmp/czechly-web.log 2>&1 &
+          web_pid=$!
+          trap 'kill "$web_pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS http://localhost:8765/ >/dev/null && break; sleep 1; done
+          curl -fsS http://localhost:8765/ >/dev/null
+          failed=0
+          for test in tests/smoke.py tests/smoke33.py tests/smoke_mobile10.py tests/smoke_start40.py tests/smoke_voice41.py tests/smoke_studio50.py tests/smoke51.py tests/smoke_analytics63.py tests/smoke_edu74.py tests/smoke_edu81.py tests/smoke_brand82.py tests/smoke_study84.py; do
+            echo "::group::$test"
+            if python "$test"; then
+              echo "PASS: $test"
+            else
+              echo "::error file=$test::Browser smoke test failed"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failed"

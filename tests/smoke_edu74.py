@@ -23,11 +23,11 @@ with sync_playwright() as p:
  page.wait_for_load_state('networkidle')
  assert page.locator('.edu-card').count()==6
  assert page.locator('a[href*="reader.html"]').count()==0
- page.locator('[data-edu="volume:advanced"]').click()
+ page.locator('.edu-edition-tabs90 [data-edu="volume:advanced"]').click()
  assert page.locator('.edu-card').count()==3
  assert page.locator('.edu-card a[href$="-preview.pdf"]').count()==3
  assert page.locator('a[href*="reader.html"]').count()==0
- page.locator('[data-edu="volume:all"]').click()
+ page.locator('.edu-edition-tabs90 [data-edu="volume:all"]').click()
  page.locator('[data-edu-search]').fill('ucebnice')
  assert page.locator('.edu-card').count()==2
  page.locator('[data-edu-search]').fill('xyzz000')
