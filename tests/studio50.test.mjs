@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {assertPublicAssetCached} from './public-assets.mjs';
 import predict from '../api/coach.js';
 import classifier from '../coach.js';
 const source=name=>fs.readFileSync('apps/web/public/'+name,'utf8');
@@ -78,8 +79,7 @@ test('matching server accepts bounded feature ids only, validates origin and has
 test('navigation and mobile offline assets include all studio files',()=>{
  const sw=source('sw.js');
  for(const name of ['scenes.js','studio.js','app.js','coach.js','cloud.js','style.css']){
-  assert.ok(sw.includes(name+(name==='app.js'?'?v=87':name==='studio.js'?'?v=87':name==='cloud.js'?'?v=87':'?v=studio62')));
-  assert.ok(source('index.html').includes(name+(name==='app.js'?'?v=87':name==='studio.js'?'?v=87':name==='cloud.js'?'?v=87':'?v=studio62')));
+  assertPublicAssetCached(name,{base:'apps/web/public/'});
   assert.equal(source(name),fs.readFileSync(name,'utf8'))
  }
  assert.doesNotMatch(sw,/api\/coach/);

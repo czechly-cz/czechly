@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {assertPublicAssetCached} from './public-assets.mjs';
 const base='apps/web/public/';
 const source=fs.readFileSync(base+'app.js','utf8');
 function env(){
@@ -16,7 +17,7 @@ test('mobile menu, manifest, offline PDFs and versioned public assets',()=>{
  const m=JSON.parse(fs.readFileSync(base+'manifest.webmanifest','utf8'));assert.equal(m.display,'standalone');assert.equal(m.scope,'./');assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);for(const i of m.icons)assert.ok(fs.existsSync(base+i.src));
  assert.equal(run('pack10.length'),20);for(const p of JSON.parse(run('JSON.stringify(pack10)')))assert.ok(fs.existsSync(base+p.slice(2)));
  const sw=fs.readFileSync(base+'sw.js','utf8');assert.match(sw,/pdfUrls.has/);assert.match(sw,/publicUrls.has/);assert.match(sw,/searchParams.has\('code'\)/);
- for(const name of ['app.js','cloud.js','style.css','scenes.js','studio.js','coach.js'])assert.ok(sw.includes(name+(name==='app.js'?'?v=87':name==='studio.js'?'?v=87':name==='cloud.js'?'?v=87':'?v=studio62')));
+ for(const name of ['app.js','cloud.js','style.css','scenes.js','studio.js','coach.js','design90.css'])assertPublicAssetCached(name,{base});
 });
 test('offline queue is per account, retries conflict without overwriting other device, removal syncs',async()=>{
  const {run,row,calls}=env();run('me={id:"account-a",ageConfirmed:true};online=false;saveVocab10({local:{due:123,stage:1}},"local")');assert.equal(run('pending10("account-a").local.stage'),1);
@@ -36,7 +37,7 @@ test('navigation groups cover every destination once; mobile More excludes the p
   const desktop=routes(run('nav()')),tabs=routes(run('nav(true)')),more=routes(run('morePage32()'));
   assert.equal(new Set(desktop).size,desktop.length);
   assert.equal(new Set([...tabs,...more]).size,tabs.length+more.length);
-  assert.deepEqual(tabs,['home','practice','saved','profile','more']);
+  assert.deepEqual(tabs,['home','studylist','practice','books','more']);
   assert.deepEqual([...desktop].sort(),[...tabs.filter(x=>x!=='more'),...more].sort());
   assert.ok(!desktop.includes('admin'));assert.ok(!desktop.includes('listening'));
   assert.match(run('nav()'),/nav-group11/);assert.match(run('morePage32()'),/menu-list11/);
@@ -48,7 +49,7 @@ test('navigation groups cover every destination once; mobile More excludes the p
 test('compact menu keeps just one branch open, with direct access to the project and exercise',()=>{
  const {run}=env();
  const expanded=s=>[...s.matchAll(/data-fold="(\w+)" aria-controls="[^"]+" aria-expanded="true"/g)].map(m=>m[1]);
- for(const [route,wanted] of [['home',[]],['beginner',['courses']],['life',['courses']],['exam',['train']],['account',['personal']],['dictionary',['resources']],['conversation',[]],['about',[]]]){
+ for(const [route,wanted] of [['home',[]],['beginner',['courses']],['life',['courses']],['exam',['train']],['account',['personal']],['dictionary',[]],['conversation',['train']],['studylist',[]],['books',[]],['profile',[]],['about',[]]]){
   run('screen='+JSON.stringify(route));
   assert.deepEqual(expanded(run('nav()')),wanted);
  }
