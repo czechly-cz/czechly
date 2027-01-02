@@ -46,6 +46,14 @@ with sync_playwright() as p:
  page.evaluate("location.hash='studylist'")
  page.locator('.studyPage84').wait_for()
  assert page.locator('.studyRow84').count()==2
+ page.locator('#studyQuery91').fill('zzzzxyz')
+ assert page.locator('.studyRow84').count()==0
+ page.locator('#studyQuery91').fill('')
+ assert page.locator('.studyRow84').count()==2
+ page.locator('#studyTrack91').select_option('profi')
+ assert page.locator('.studyRow84').count()==0
+ page.locator('#studyTrack91').select_option('all')
+ assert page.locator('.studyRow84').count()==2
  page.reload()
  page.locator('.studyPage84').wait_for()
  assert page.locator('.studyRow84').count()==2
@@ -55,6 +63,9 @@ with sync_playwright() as p:
  page.locator('.cooperationGrid84').wait_for()
  assert page.locator('.cooperationGrid84 article').count()==3
  page.set_viewport_size({'width':390,'height':844})
+ page.goto(base+'?lang=cs#studylist')
+ page.locator('.studyStats91').wait_for()
+ assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
  page.goto(base+'?lang=cs#home')
  page.locator('.studyHub84').wait_for()
  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')

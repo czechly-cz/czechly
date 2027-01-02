@@ -696,14 +696,14 @@ async function go(k){stop41();six?.pause();const route51=k;
  }
  if(k==='conversation'&&lab50?.linked())lab50.reset();
  if(k==='life'||k.startsWith('life/')){extra51?.select(k.slice(5));k='life'}
- if(k!==screen){if(k!=='lesson'&&screen!=='lesson')browse62=fresh62();if(k!=='worksheet'&&screen!=='worksheet')sheetQuery62='';fold61.desktop.route='';fold61.more.open='';lab50?.leave();extra51?.away()}if(k==='listening')k='pronunciation';if(k.startsWith('lesson/')){let id;try{id=decodeURIComponent(k.slice(7))}catch{}if(lessons.some(l=>l.id===id))return act('lesson:'+id);k='home'}screen=k;editing=null;if(k==='mobile')void inspectPack10();if(k==='admin'||k==='calendar'){if(k==='admin'&&cloudMode&&me?.role==='admin'&&deskTab62==='lessons'&&!recent62)deskTab62='overview80';if(online&&['admin','editor'].includes(me?.role)){adminItems=(await api('admin/lessons')).map(refine62);if(k==='admin')await six?.load();if(cloudMode&&me.role==='admin')await Promise.all([loadStudents(),lab50?.loadStats()]);}else if(!online&&!cloudMode)adminItems=read('demoLessons',original.map(x=>({...x}))).map(refine62)}const hash=k==='life'?route51:k;if(location.hash!=='#'+hash)location.hash=hash;render();window.scrollTo(0,0)}
+ if(k!==screen){if(k==='studylist')studyFilter91={query:'',track:'all'};if(k!=='lesson'&&screen!=='lesson')browse62=fresh62();if(k!=='worksheet'&&screen!=='worksheet')sheetQuery62='';fold61.desktop.route='';fold61.more.open='';lab50?.leave();extra51?.away()}if(k==='listening')k='pronunciation';if(k.startsWith('lesson/')){let id;try{id=decodeURIComponent(k.slice(7))}catch{}if(lessons.some(l=>l.id===id))return act('lesson:'+id);k='home'}screen=k;editing=null;if(k==='mobile')void inspectPack10();if(k==='admin'||k==='calendar'){if(k==='admin'&&cloudMode&&me?.role==='admin'&&deskTab62==='lessons'&&!recent62)deskTab62='overview80';if(online&&['admin','editor'].includes(me?.role)){adminItems=(await api('admin/lessons')).map(refine62);if(k==='admin')await six?.load();if(cloudMode&&me.role==='admin')await Promise.all([loadStudents(),lab50?.loadStats()]);}else if(!online&&!cloudMode)adminItems=read('demoLessons',original.map(x=>({...x}))).map(refine62)}const hash=k==='life'?route51:k;if(location.hash!=='#'+hash)location.hash=hash;render();window.scrollTo(0,0)}
 const norm=s=>String(s).trim().replace(/[.!?]$/,'').replace(/\s+/g,' ').toLocaleLowerCase('cs');
 async function act(a,button){const [op,id]=a.split(':');
  if(op==='u71register'){cloudAuthScreen='register';return go('login')}
  if(op==='u71load'){await loadSite71();return render()}
  if(!guestAction71(op,id))return;
  if(op==='routine85'){if(toggleRoutine85(id)){render();root.querySelector('[data-act="routine85:'+id+'"]')?.focus();}return}
- if(op==='saveLesson84'){toggleLesson84(id);render();return}
+ if(op==='saveLesson84'){toggleLesson84(id);render();if(screen==='studylist'){const same=[...root.querySelectorAll('.saveLesson84')].find(el=>el.dataset.act===a);(same||$('#studyQuery91'))?.focus();}return}
  if(op.startsWith('u70'))return ops70(op,id);
  if(op==='reset62'){browse62=fresh62();render();$('#search')?.focus();return}
  if(op==='more62')return refreshResults62(true);
@@ -1779,11 +1779,49 @@ function homeStudy84(){
  const state=studyState84(),recent=lessons.find(l=>l.id===state.recent[0]);
  return '<section class="studyHub84" aria-labelledby="studyHubTitle84"><div class="studyHead84"><h2 id="studyHubTitle84">'+esc(L('Tvoje studovna','Твоя учебная зона','Твоя навчальна зона','Your study space'))+'</h2>'+btn(studyLabel84(),'go:studylist','outline small')+'</div><div class="studyGrid84"><article class="studyTile84"><span class="studyIcon84">'+navIcon11('courses')+'</span><div><small>'+esc(L('Naposledy otevřeno','Последний открытый урок','Останній відкритий урок','Last opened lesson'))+'</small><h3>'+esc(recent?title(recent):L('Vyber si první lekci','Выбери первый урок','Обери перший урок','Choose your first lesson'))+'</h3></div>'+btn(recent?L('Znovu otevřít','Открыть снова','Відкрити знову','Open again'):t('start'),recent?'lesson:'+recent.id:'go:beginner','outline small')+'</article><article class="studyTile84"><span class="studyIcon84">'+navIcon11('saved')+'</span><div><small>'+esc(studyLabel84())+'</small><h3>'+state.saved.length+' '+esc(L('v seznamu','в списке','у списку','in your list'))+'</h3></div>'+btn(L('Zobrazit','Показать','Показати','View'),'go:studylist','outline small')+'</article><article class="studyTile84"><span class="studyIcon84">'+navIcon11('train')+'</span><div><small>'+esc(L('Trénink','Тренировка','Тренування','Practice'))+'</small><h3>'+esc(L('Upevni si češtinu','Закрепи чешский','Закріпи чеську','Strengthen your Czech'))+'</h3></div>'+btn(t('practice'),'go:practice','outline small')+'</article></div></section>';
 }
-function studyPage84(){
- const state=studyState84();
- const list=(ids,empty)=>ids.length?'<div class="studyRows84">'+ids.map(id=>{const l=lessons.find(x=>x.id===id);return '<article class="card studyRow84"><div><small>'+esc(levelName(l.track))+'</small><h3>'+esc(title(l))+'</h3></div><div class="studyActions84">'+btn(t('continue'),'lesson:'+id,'outline small')+lessonSave84(l)+'</div></article>'}).join('')+'</div>':notice(empty);
- return '<section class="studyPage84"><header class="studyPageHead84"><h1>'+esc(studyLabel84())+'</h1><p>'+esc(studyLocal84())+'</p></header><h2>'+esc(L('Uložené lekce','Сохранённые уроки','Збережені уроки','Saved lessons'))+'</h2>'+list(state.saved,L('Otevři lekci a použij tlačítko Uložit lekci.','Открой урок и нажми «Сохранить урок».','Відкрий урок і натисни «Зберегти урок».','Open a lesson and select Save lesson.'))+'<h2>'+esc(L('Naposledy otevřené lekce','Последние открытые уроки','Останні відкриті уроки','Recently opened lessons'))+'</h2>'+list(state.recent,L('Zatím jsi neotevřel žádnou lekci.','Пока нет открытых уроков.','Поки немає відкритих уроків.','No lessons opened yet.'))+'</section>';
+// Czechly 9.1 — student workspace. No additional persistence or permissions.
+let studyFilter91={query:'',track:'all'};
+function studyVisible91(l,now=Date.now()){return l.published!==false&&(!l.publishAt||Date.parse(l.publishAt)<=now)}
+function studyModel91(){
+ const catalog=lessons.filter(l=>studyVisible91(l)),state=studyState84(),ids=new Set(catalog.map(l=>l.id));
+ const {recent,review,levels}=progress87Rows(catalog,progress),prefs=planPrefs40();
+ const next=plan40(prefs).find(x=>ids.has(x.l.id));
+ const scores=new Map(recent.map(x=>[x.l.id,x.score]));
+ return {catalog,state:{saved:state.saved.filter(id=>ids.has(id)),recent:state.recent.filter(id=>ids.has(id))},review,levels,next,scores,prefs};
 }
+function studyMatches91(l,filter){
+ const q=filterText61(String(filter.query||'').slice(0,120));
+ return (filter.track==='all'||l.track===filter.track)&&(!q||q.split(/\s+/).every(word=>lessonSearchText86(l).includes(word)));
+}
+function studyLists91(model=studyModel91(),filter=studyFilter91){
+ const lookup=new Map(model.catalog.map(l=>[l.id,l]));
+ const groups=[
+  [L('Uložené lekce','Сохранённые уроки','Збережені уроки','Saved lessons'),model.state.saved,L('Otevři lekci a použij tlačítko Uložit lekci.','Открой урок и нажми «Сохранить урок».','Відкрий урок і натисни «Зберегти урок».','Open a lesson and select Save lesson.')],
+  [L('Naposledy otevřené lekce','Последние открытые уроки','Останні відкриті уроки','Recently opened lessons'),model.state.recent,L('Zatím jsi neotevřel žádnou lekci.','Пока нет открытых уроков.','Поки немає відкритих уроків.','No lessons opened yet.')]
+ ];
+ return groups.map(([label,ids,empty])=>{
+  const rows=ids.map(id=>lookup.get(id)).filter(l=>l&&studyMatches91(l,filter));
+  const content=rows.map(l=>{
+   const score=model.scores.get(l.id);
+   return '<article class="card studyRow84"><div><small>'+esc(levelName(l.track))+'</small><h3>'+esc(title(l))+'</h3>'+(score!==undefined?'<small class="studyResult91">'+esc(L('Poslední výsledek','Последний результат','Останній результат','Latest result'))+' · '+score+' %</small>':'')+'</div><div class="studyActions84">'+btn(t('continue'),'lesson:'+l.id,'outline small')+lessonSave84(l)+'</div></article>';
+  }).join('');
+  return '<section class="studyListSection91"><h2>'+esc(label)+' <span>'+rows.length+'</span></h2>'+(rows.length?'<div class="studyRows84">'+content+'</div>':notice(ids.length?noMatch62():empty))+'</section>';
+ }).join('');
+}
+function studyPage84(){
+ const model=studyModel91(),{state,review,next,levels,prefs}=model;
+ const done=levels.reduce((n,x)=>n+x.done,0),total=levels.reduce((n,x)=>n+x.total,0);
+ const stats=[[state.saved.length,L('Uložené lekce','Сохранённые уроки','Збережені уроки','Saved lessons'),'saved'],[review.length,L('K opakování','К повторению','До повторення','To review'),'train'],[done+' / '+total,L('Dokončené lekce','Завершённые уроки','Завершені уроки','Completed lessons'),'courses']];
+ const nextTitle=next?title(next.l):L('Vyber další lekci','Выбери следующий урок','Обери наступний урок','Choose your next lesson');
+ const reason=next?.review?L('Doporučené opakování','Рекомендованное повторение','Рекомендоване повторення','Recommended review'):L('Tvůj studijní plán','Твой учебный план','Твій навчальний план','Your study plan');
+ return '<section class="studyPage84 studyPage91"><header class="studyPageHead84 studyHeader91"><div><h1>'+esc(L('Moje studium','Моя учёба','Моє навчання','My learning'))+'</h1><p>'+esc(studyLocal84())+'</p></div>'+btn(L('Nastavit plán','Настроить план','Налаштувати план','Edit study plan'),'go:profile','outline')+'</header><div class="studyStats91">'+stats.map(([value,label,icon])=>'<article><span aria-hidden="true">'+navIcon11(icon)+'</span><div><strong>'+esc(String(value))+'</strong><small>'+esc(label)+'</small></div></article>').join('')+'</div><div class="studyFeature91"><section class="studyNext91"><div><small>'+esc(reason)+' · '+esc(levelName(prefs.track))+'</small><h2>'+esc(nextTitle)+'</h2></div>'+btn(next?t('continue'):t('start'),next?'lesson:'+next.l.id:'go:'+prefs.track)+'</section><section class="studyReview91"><h2>'+esc(L('Doporučené opakování','Рекомендуемое повторение','Рекомендоване повторення','Recommended review'))+'</h2>'+(review.length?review.slice(0,3).map(r=>'<div class="studyReviewRow91"><div><strong>'+esc(title(r.l))+'</strong><small>'+esc(levelName(r.l.track))+' · '+r.score+' %</small></div>'+btn(t('continue'),'lesson:'+r.l.id,'outline small')+'</div>').join(''):'<p>'+esc(L('Zatím tu nejsou výsledky pod 70 %.','Пока нет результатов ниже 70 %.','Поки немає результатів нижче 70 %.','No results below 70% yet.'))+'</p>')+'</section></div><div class="studyToolbar91"><label>'+esc(L('Hledat v mých lekcích','Поиск в моих уроках','Пошук у моїх уроках','Search my lessons'))+'<input id="studyQuery91" type="search" maxlength="120" value="'+esc(studyFilter91.query)+'" autocomplete="off"></label><label>'+esc(L('Úroveň','Уровень','Рівень','Level'))+'<select id="studyTrack91">'+[['all',all62()],...tracks30.map(k=>[k,levelName(k)])].map(([k,label])=>'<option value="'+k+'" '+(studyFilter91.track===k?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select></label></div><div id="studyLists91" aria-live="polite">'+studyLists91(model)+'</div></section>';
+}
+function updateStudy91(){
+ const list=$('#studyLists91');if(list)list.innerHTML=studyLists91();
+}
+root.addEventListener('input',e=>{if(e.target.id==='studyQuery91'){studyFilter91.query=e.target.value.slice(0,120);updateStudy91()}});
+root.addEventListener('change',e=>{if(e.target.id==='studyTrack91'){studyFilter91.track=['all',...tracks30].includes(e.target.value)?e.target.value:'all';updateStudy91()}});
+
 
  // Czechly weekly routine: voluntary personal checklist, separate from test scores and XP.
  const routineKeys85=['lesson','words','speak'];

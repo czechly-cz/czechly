@@ -70,3 +70,18 @@ test('Progress overview uses only published catalog results, sorts recent and we
  for(const lang of ['cs','ru','uk','en']){run('lang='+JSON.stringify(lang));const html=run('progress87()');assert.match(html,/go:beginner/);assert.match(html,/lesson:one/);assert.doesNotMatch(html,/Tajné|undefined|NaN/)}
  assert.equal(run('JSON.stringify(progress)'),before)
 });
+
+test('Study workspace has actual scores, excludes drafts and schedules, supports search and all languages',()=>{
+ const run=boot();run("lang='cs';me=null;lessons=[{id:'one',title:'Můj vlak',track:'beginner',published:true},{id:'two',title:'Auto',track:'advanced',published:true},{id:'draft',title:'Tajné',track:'beginner',published:false},{id:'future',title:'Budoucí',track:'beginner',published:true,publishAt:'2099-01-01'}];progress={one:{score:3,maxScore:10,updatedAt:'2026-12-31'},two:{score:9,maxScore:10},draft:{score:0,maxScore:10}};for(const id of ['one','two','draft','future']){toggleLesson84(id);rememberLesson84(id)}");
+ assert.equal(run('studyModel91().review.length'),1);assert.equal(run('studyModel91().state.saved.length'),2);
+ const before=run('JSON.stringify(progress)');
+ assert.match(run("studyLists91(studyModel91(),{query:'muj',track:'all'})"),/lesson:one/);
+ assert.doesNotMatch(run("studyLists91(studyModel91(),{query:'muj',track:'all'})"),/lesson:two/);
+ assert.doesNotMatch(run("studyLists91(studyModel91(),{query:'',track:'advanced'})"),/lesson:one/);
+ for(const lang of ['cs','ru','uk','en']){run('lang='+JSON.stringify(lang));const html=run('studyPage84()');assert.match(html,/studyQuery91/);assert.match(html,/30 %/);assert.doesNotMatch(html,/Tajné|Budoucí|undefined|NaN/)}
+ assert.equal(run('JSON.stringify(progress)'),before);
+});
+test('Study workspace ships synchronized and is available offline',()=>{
+ for(const p of ['design91.css','app.js','app.html','index.html','sw.js'])assert.equal(fs.readFileSync(p,'utf8'),fs.readFileSync('apps/web/public/'+p,'utf8'),p);
+ assert.match(fs.readFileSync('sw.js','utf8'),/design91.css\?v=91-1/);
+});

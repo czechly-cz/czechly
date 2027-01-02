@@ -1,0 +1,33 @@
+/* Czechly 9.1 — focused personal learning workspace. */
+.studyPage91{max-width:1160px;margin-inline:auto;min-width:0;color:var(--cl-ink)}
+.studyPage91 .studyHeader91{display:flex;align-items:center;justify-content:space-between;gap:18px;background:transparent;border:0;padding:0 0 6px;margin-bottom:16px}
+.studyHeader91 h1{font-size:clamp(28px,4vw,40px);line-height:1.13;letter-spacing:-.03em;margin:0}
+.studyHeader91 p{font-size:14px;max-width:65ch;color:var(--cl-muted)}
+.studyStats91{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.studyStats91 article{display:flex;align-items:center;gap:14px;min-width:0;padding:18px;background:var(--cl-panel);border:1px solid var(--cl-line);border-radius:16px}
+.studyStats91 article>span{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:var(--cl-soft);color:var(--cl-blue)}
+.studyStats91 article>span svg{width:24px;height:24px}
+.studyStats91 article strong,.studyStats91 article small{display:block;overflow-wrap:anywhere}
+.studyStats91 article strong{font-size:clamp(19px,2.4vw,28px);line-height:1.15;font-variant-numeric:tabular-nums}
+.studyStats91 article small{font-size:13px;color:var(--cl-muted);margin-top:5px}
+.studyFeature91{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:14px;margin-bottom:24px}
+.studyNext91,.studyReview91{min-width:0;border-radius:18px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.studyNext91{background:#102747;color:#fff;justify-content:space-between;border-left:5px solid #e84a61;min-height:188px}
+.studyNext91 h2{color:#fff;font-size:clamp(24px,3vw,34px);line-height:1.15;margin:9px 0 0;overflow-wrap:anywhere}
+.studyNext91 small{color:#c4d6ef;font-size:13px}
+.studyNext91 .button{background:#fff;color:#102747;border:1px solid #fff;min-height:44px}.studyNext91 .button:hover{background:#e8f0fa}
+.studyReview91{background:var(--cl-panel);border:1px solid var(--cl-line)}.studyReview91 h2{font-size:20px;margin:0}
+.studyReview91 p{margin:0;color:var(--cl-muted);line-height:1.5}
+.studyReviewRow91{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding-top:10px;border-top:1px solid var(--cl-line)}
+.studyReviewRow91 strong,.studyReviewRow91 small{display:block;overflow-wrap:anywhere}.studyReviewRow91 small{font-size:12px;color:var(--cl-muted);margin-top:4px}
+.studyReviewRow91 .button{flex-shrink:0;min-height:44px}
+.studyToolbar91{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px);gap:12px;padding:15px;background:var(--cl-panel);border:1px solid var(--cl-line);border-radius:14px;margin-bottom:20px}
+.studyToolbar91 label{display:grid;gap:6px;min-width:0;font-size:13px;font-weight:650;color:var(--cl-ink)}
+.studyToolbar91 input,.studyToolbar91 select{width:100%;min-width:0;min-height:44px;background:var(--cl-bg);color:var(--cl-ink);border:1px solid var(--cl-line);border-radius:9px;padding:10px}
+.studyListSection91{margin:0 0 22px}.studyListSection91 h2{margin:0 0 12px;font-size:21px;display:flex;align-items:center;gap:10px}
+.studyListSection91 h2 span{font-size:14px;font-weight:650;color:var(--cl-muted);font-variant-numeric:tabular-nums}
+.studyPage91 .studyRows84{margin-bottom:0}.studyPage91 .studyRow84{background:var(--cl-panel);border-color:var(--cl-line);gap:14px;padding:18px}
+.studyPage91 .studyRow84>div:first-child{min-width:0}.studyPage91 .studyRow84 h3{overflow-wrap:anywhere}
+.studyPage91 .studyActions84 .button{min-height:44px}.studyPage91 .studyResult91{margin-top:6px}
+@media(max-width:850px){.studyPage91 .studyHeader91{align-items:flex-start}.studyStats91 article{align-items:flex-start;padding:12px;gap:8px;flex-direction:column}.studyStats91 article>span{width:36px;height:36px}.studyStats91 article small{font-size:12px}.studyFeature91{grid-template-columns:1fr}.studyNext91,.studyReview91{padding:18px}.studyNext91{min-height:155px}.studyToolbar91{padding:12px;grid-template-columns:minmax(0,1fr) 120px}.studyPage91 .studyRow84{align-items:flex-start;flex-direction:column}.studyPage91 .studyActions84{width:100%}.studyPage91 .studyActions84 .button{flex:1;justify-content:center;text-align:center}}
+@media(max-width:360px){.studyPage91 .studyHeader91{flex-direction:column;gap:8px}.studyStats91{gap:6px}.studyStats91 article{padding:9px}.studyToolbar91{grid-template-columns:1fr}}
