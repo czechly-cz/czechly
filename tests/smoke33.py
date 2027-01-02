@@ -9,7 +9,7 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.goto(url+'?lang=en')
-    page.get_by_role('heading',name='Speak Czech. Without fear.').wait_for()
+    page.get_by_role('heading',name='Your learning').wait_for()
     page.locator('[data-act=theme33]').click()
     assert page.locator('html').get_attribute('data-theme')=='dark'
     page.locator('[data-act=theme33]').click()
@@ -33,13 +33,13 @@ with sync_playwright() as p:
     page.goto(url+'?lang=en#listening')
     page.get_by_role('heading',name='Listening & pronunciation').wait_for()
     page.goto(url+'?lang=en#home')
-    page.get_by_role('heading',name='Speak Czech. Without fear.').wait_for()
+    page.get_by_role('heading',name='Your learning').wait_for()
     assert not page.locator('[data-act="go:listening"]').count()
     page.evaluate('navigator.serviceWorker.ready')
     page.wait_for_function('navigator.serviceWorker.controller !== null')
     context.set_offline(True)
     page.reload()
-    page.get_by_role('heading',name='Speak Czech. Without fear.').wait_for()
+    page.get_by_role('heading',name='Your learning').wait_for()
     page.goto(url+'?lang=en#beginner')
     page.locator('[data-act="lesson:sentence"]').wait_for()
     assert not errors, errors

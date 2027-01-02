@@ -8,7 +8,7 @@ test('mobile shell and profile do not wait for stalled content downloads',async(
  const ctx=vm.createContext({document:{querySelector:s=>s==='#app'?root:null,documentElement:{dataset:{}}},window:{addEventListener(){},scrollTo(){}},location:{hostname:'localhost',protocol:'http:',search:'?lang=en',hash:'#home'},URLSearchParams,localStorage:{getItem:()=>null,setItem(){}},navigator:{onLine:true},fetch:()=>new Promise(resolve=>pending.push(resolve)),console,setTimeout,clearTimeout});
  vm.runInContext(source,ctx);
  await new Promise(resolve=>setImmediate(resolve));
- assert.match(root.innerHTML,/Speak Czech\. Without fear\./);
+ assert.match(root.innerHTML,/Your learning/);
  assert.match(root.innerHTML,/mobile-nav/);
  assert.equal(pending.length,4);
  await vm.runInContext("go('account')",ctx);

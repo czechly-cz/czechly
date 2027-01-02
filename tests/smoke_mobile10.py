@@ -11,11 +11,11 @@ with sync_playwright() as p:
     page.goto(url+'?lang=en#mobile')
     page.get_by_role('heading',name='Mobile app & offline').wait_for()
     assert page.locator('.mobile-nav button').count()==5
-    assert page.locator('.mobile-nav [data-act="go:saved"]').is_visible()
+    assert page.locator('.mobile-nav [data-act="go:studylist"]').is_visible()
     page.locator('.mobile-nav [data-act="go:more"]').click()
     page.get_by_role('heading',name='More',exact=True).wait_for()
     assert page.locator('.menu-grid11 .menu-section11').count()==4
-    for route in ['home','practice','saved','profile','more']:
+    for route in ['home','studylist','practice','books','more']:
         assert page.locator('.menu-grid11 [data-act="go:'+route+'"]').count()==0
     assert not page.locator('aside').is_visible()
     page.set_viewport_size({'width':800,'height':812})
@@ -73,7 +73,7 @@ with sync_playwright() as p:
     page.get_by_text('PDF pack ready',exact=True).wait_for()
     assert page.evaluate("fetch('./pdf/czechly-beginner-en.pdf').then(async r=>r.ok&&(await r.text()).startsWith('%PDF-'))")
     page.locator('.mobile-nav [data-act="go:home"]').click()
-    page.get_by_role('heading',name='Speak Czech. Without fear.').wait_for()
+    page.get_by_role('heading',name='Your learning').wait_for()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors, errors
     print('PASS: mobile navigation, installation page, PDF cache and offline reload')
