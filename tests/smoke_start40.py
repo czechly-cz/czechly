@@ -13,7 +13,7 @@ with sync_playwright() as p:
         held.append(route)
     page.route('**/lessons*.json',hold)
     page.goto(url+'?lang=en#home',wait_until='domcontentloaded')
-    page.get_by_role('heading',name='Speak Czech. Without fear.').wait_for(timeout=3000)
+    page.get_by_role('heading',name='Your learning').wait_for(timeout=3000)
     assert page.locator('.mobile-nav button').count()==5
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.locator('.mobile-nav [data-act="go:more"]').click()

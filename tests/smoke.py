@@ -9,7 +9,7 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.goto(url);page.get_by_role('heading',name='Говори чеською. Без страху.').wait_for()
     page.select_option('#lang','cs')
-    page.get_by_role('heading',name='Mluv česky. Bez strachu.').wait_for()
+    page.get_by_role('heading',name='Tvoje studium').wait_for()
     page.screenshot(path='/tmp/czechly-desktop.png',full_page=True)
     nav=page.locator('.nav11')
     assert nav.locator('.menu-list11:visible').count()==0
@@ -56,7 +56,7 @@ with sync_playwright() as p:
     page.select_option('#lang','en')
     page.locator('.intro h1').wait_for()
     page.goto(url+'?lang=en#home')
-    page.get_by_role('heading',name='Speak Czech. Without fear.').wait_for()
+    page.get_by_role('heading',name='Your learning').wait_for()
     page.locator('button[data-act="go:beginner"]').last.click()
     page.locator('button[data-act="lesson:sentence"]').click()
     page.get_by_role('heading',name='Sentence structure').wait_for()

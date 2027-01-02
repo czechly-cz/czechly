@@ -12,7 +12,7 @@ function env(){
  const run=s=>vm.runInContext(s,ctx);return {run,row:()=>row,calls:()=>calls};
 }
 test('mobile menu, manifest, offline PDFs and versioned public assets',()=>{
- const {run}=env();assert.match(run('nav(true)'),/go:saved/);assert.match(run('mobilePage10()'),/Czechly Mobile 6.0/);assert.match(run('mobilePage10()'),/Signed-in completed quizzes are stored locally/);
+ const {run}=env();assert.match(run('nav(true)'),/go:studylist/);assert.match(run('mobilePage10()'),/Czechly Mobile 6.0/);assert.match(run('mobilePage10()'),/Signed-in completed quizzes are stored locally/);
  const m=JSON.parse(fs.readFileSync(base+'manifest.webmanifest','utf8'));assert.equal(m.display,'standalone');assert.equal(m.scope,'./');assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);for(const i of m.icons)assert.ok(fs.existsSync(base+i.src));
  assert.equal(run('pack10.length'),20);for(const p of JSON.parse(run('JSON.stringify(pack10)')))assert.ok(fs.existsSync(base+p.slice(2)));
  const sw=fs.readFileSync(base+'sw.js','utf8');assert.match(sw,/pdfUrls.has/);assert.match(sw,/publicUrls.has/);assert.match(sw,/searchParams.has\('code'\)/);

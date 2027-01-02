@@ -18,7 +18,7 @@ const t=k=>labels70(k)??publicLabel73(k)??(k==='studylist'?studyLabel84():null)?
 const btn=(label,action,style='')=>'<button type="button" class="button '+style+'" data-act="'+esc(action)+'">'+esc(label)+'</button>';
 const notice=s=>'<div class="notice">'+esc(s)+'</div>';
 // All destinations come from one list. Pinned destinations move out of their groups.
-const mobileTabs11=['home','practice','saved','profile','more'];
+const mobileTabs11=['home','studylist','practice','books','more'];
 const canShowAdmin11=()=>!cloudMode?!online||['admin','editor'].includes(me?.role):['admin','editor'].includes(me?.role);
 const groups11=()=>[
  {key:'courses',title:L('Kurzy češtiny','Курсы чешского','Курси чеської','Czech courses'),routes:['beginner','advanced','profi','life','studylist']},
@@ -28,7 +28,7 @@ const groups11=()=>[
 ];
 const routeList=['home',...groups11().flatMap(g=>g.routes),'more','about','admin'].filter((v,i,a)=>a.indexOf(v)===i).map(k=>[k]);
 function studyLabel84(){return L('Moje lekce','Мои уроки','Мої уроки','My lessons')}
-function menuLabel11(k){return k==='saved'?L('Uložené fráze','Сохранённые фразы','Збережені фрази','Saved phrases'):t(k)}
+function menuLabel11(k){return k==='home'?L('Přehled','Обзор','Огляд','Overview'):k==='books'?'Czechly EDU':k==='saved'?L('Uložené fráze','Сохранённые фразы','Збережені фрази','Saved phrases'):t(k)}
 function currentRoute11(){return ['lesson','worksheet'].includes(screen)?(current?.track||'home'):screen==='game'?'games':screen==='calendar'?'admin':screen}
 const symbols61={
  calendar:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18m-14 5h3m4 0h3',
@@ -58,15 +58,16 @@ const symbols61={
  find:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6',
  arrow:'m9 6 6 6-6 6'
 };
+Object.assign(symbols61,{studylist:symbols61.saved,books:symbols61.resources,dictionary:symbols61.courses});
 const navIcon11=k=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+symbols61[k]+'"/></svg>';
 function navButton11(k,kind){
  const route=aboutRoutes73.includes(screen)?'about':currentRoute11(),mobile=kind==='mobile',row=kind==='row';
- const mobileCurrent=['beginner','advanced','profi'].includes(route)?'home':mobileTabs11.includes(route)?route:route==='login'?'profile':'more';
+ const mobileCurrent=['beginner','advanced','profi'].includes(route)?'home':mobileTabs11.includes(route)?route:route==='login'?'more':'more';
  const active=mobile?mobileCurrent===k:route===k;
  const label=mobile?short10(k):menuLabel11(k),level=['beginner','advanced','profi'].includes(k)?levelName(k):'';
  return '<button type="button" class="'+(row?'menu-row11 ':'')+(active?'active':'')+'" data-act="go:'+k+'"'+(active?' aria-current="'+(screen===k?'page':'location')+'"':'')+'>'+(row?'':'<span class="ico nav-icon11" aria-hidden="true">'+navIcon11(k)+'</span>')+'<span class="nav-label11">'+esc(label)+'</span>'+(level?'<span class="nav-level11">'+esc(level)+'</span>':'')+'</button>';
 }
-const pinned61=['home','conversation','ai','about'];
+const pinned61=['home','studylist','practice','dictionary','books','ai','profile','about'];
 const fold61={desktop:{route:'',open:''},more:{route:'',open:''}};
 function group61(g,where){
  const mobile=where==='more',state=fold61[where],route=currentRoute11();
@@ -79,7 +80,7 @@ function group61(g,where){
 function nav(mobile=false){
  if(mobile)return mobileTabs11.map(k=>navButton11(k,'mobile')).join('');
  const groups=groups11().map(g=>group61(g,'desktop'));
- return navButton11('home','desktop')+groups[0]+groups[1]+navButton11('conversation','desktop')+navButton11('ai','desktop')+groups[2]+groups[3]+'<div class="aboutLink61">'+navButton11('about','desktop')+'</div>'
+ return navButton11('home','desktop')+navButton11('studylist','desktop')+groups[0]+navButton11('practice','desktop')+groups[1]+navButton11('dictionary','desktop')+navButton11('ai','desktop')+navButton11('books','desktop')+groups[2]+navButton11('profile','desktop')+groups[3]+'<div class="aboutLink61">'+navButton11('about','desktop')+'</div>'
 }
 function open61(box,button){
  const wasOpen=button?.getAttribute('aria-expanded')==='true';
@@ -181,22 +182,30 @@ function home(){
   return time&&Number.isFinite(Date.parse(time))&&day33(time)===today
  }).length;
  const data=lab50?.data(),xp=data?.xp||0;
- const goal=L('Denní cíl','Цель на день','Денна мета','Daily goal');
  const picks=next?(next.review?L('K zopakování','Повтори','Повтори','Review'):L('Další lekce','Следующий урок','Наступний урок','Next lesson')):L('Tvůj kurz','Твой курс','Твій курс','Your course');
  const action=next?.review?L('Zopakovat lekci','Повторить урок','Повторити урок','Review lesson'):next?t('continue'):t('start');
  const classes=tracks30.map(k=>{
   const {n,total}=levelStats62(k);
   return '<button type="button" class="course62 '+k+'" data-act="go:'+k+'"><span class="artbox62">'+levelArt62(k)+'</span><span class="info62"><small>'+levelName(k)+'</small><strong>'+esc(t(k))+'</strong></span>'+navIcon11('arrow')+'<span class="courseMeter62"><span>'+esc(t('completed'))+'</span><b>'+n+' / '+total+'</b>'+meter62(n,total)+'</span></button>'
  }).join('');
- const mission='<section class="banner62"><div class="copy62"><div class="over62"><i class="flag62" aria-hidden="true"></i>'+esc(picks)+' &nbsp;·&nbsp; '+levelName(track)+'</div><h1>'+esc(t('hero'))+'</h1><p>'+esc(next?title(next.l):t(track))+'</p><button class="button red start62" data-act="'+(next?'lesson:'+esc(next.l.id):'go:'+track)+'">'+esc(action)+navIcon11('right')+'</button></div></section>';
- const goalCard='<button class="goal62" type="button" data-act="go:profile"><span class="circle62" style="--pct:'+Math.min(100,hits/prefs.goal*100)+'%"><b>'+hits+'/'+prefs.goal+'</b></span><span><small>'+esc(goal)+'</small><strong>'+esc(hits>=prefs.goal?L('Cíl splněn','Цель достигнута','Мети досягнуто','Goal reached'):t('completed'))+'</strong></span><span class="xp62">'+navIcon11('bolt')+xp+' XP</span>'+navIcon11('arrow')+'</button>';
+ const mission='<section class="banner62" aria-labelledby="nextLesson90"><div class="copy62"><div class="over62"><i class="flag62" aria-hidden="true"></i>'+esc(picks)+' &nbsp;·&nbsp; '+levelName(track)+'</div><h2 id="nextLesson90">'+esc(next?title(next.l):L('Začni se učit česky','Начни учить чешский','Почни вивчати чеську','Start learning Czech'))+'</h2><p>'+esc(next?L('Pokračuj ve svém studijním plánu.','Продолжай свой учебный план.','Продовжуй свій навчальний план.','Continue your study plan.'):t(track))+'</p><button class="button red start62" data-act="'+(next?'lesson:'+esc(next.l.id):'go:'+track)+'">'+esc(action)+navIcon11('right')+'</button></div></section>';
  const collection=L('Kurzy češtiny','Курсы чешского','Курси чеської','Czech courses');
- return '<div class="room62">'+mission+quickLinks86()+heading62(collection,'placement',label32('placement'))+'<div class="courses62">'+classes+'</div><div class="duo62">'+goalCard+(lab50?.dailyBox()||'')+'</div>'+routinePanel85()+homeStudy84()+
+ return '<div class="room62"><header class="overview90"><div><h1>'+esc(L('Tvoje studium','Твоя учёба','Твоє навчання','Your learning'))+'</h1><p>'+esc(L('Vyber další krok a sleduj svůj pokrok.','Выбери следующий шаг и следи за прогрессом.','Обери наступний крок і стеж за прогресом.','Choose your next step and track your progress.'))+'</p></div>'+btn(L('Studijní plán','Учебный план','Навчальний план','Study plan'),'go:profile','outline')+'</header><div class="heroGrid90">'+mission+learningSnapshot90(prefs,hits,xp)+'</div>'+quickLinks86()+heading62(collection,'placement',label32('placement'))+'<div class="courses62">'+classes+'</div>'+(lab50?.dailyBox()||'')+routinePanel85()+homeStudy84()+
  '<div class="welcomeStrip73"><div><strong>'+esc(L('Jsi tu poprvé?','Ты здесь впервые?','Ти тут уперше?','New to Czechly?'))+'</strong><p>'+esc(L('Vyber si kurz a nauč se česky pro život v Česku.','Выбери курс и учи чешский для жизни в Чехии.','Обери курс і вивчай чеську для життя в Чехії.','Choose a course and learn Czech for daily life in Czechia.'))+'</p></div>'+infolink73('welcome',null,'button outline')+'</div>'+
  (lang==='en'?'<a class="entry51" href="./en/">New to Czech? Start with the alphabet →</a>':'')+
  '<section class="eduBridge82"><img src="brand/czechly-edu.webp" alt=""><div><strong>Czechly EDU</strong><p>'+esc(L('Učebnice, pracovní sešit, slovník a poslechové materiály.','Учебник, рабочая тетрадь, словарь и аудиоматериалы.','Підручник, робочий зошит, словник і аудіоматеріали.','Textbook, workbook, dictionary and companion audio.'))+'</p></div>'+btn(L('Digitální knihovna','Цифровая библиотека','Цифрова бібліотека','Digital library'),'go:books','outline')+'</section>'+
  (six?.shelf()||'')+heading62(L('Další možnosti','Ещё для учёбы','Ще для навчання','More ways to learn'))+
  '<div class="links62">'+destination62('materials','resources',t('materials'))+destination62('games','train',t('games'))+destination62('pronunciation','headphones',t('pronunciation'))+destination62('ai','ai',t('ai'))+'</div></div>'
+}
+// Dashboard statistics are derived solely from available lessons and recorded results.
+function learningSnapshot90(prefs,hits,xp=0){
+ const {levels,recent,review}=progress87Rows();
+ const done=levels.reduce((n,x)=>n+x.done,0),total=levels.reduce((n,x)=>n+x.total,0);
+ const days=weekDays85(),today=day33(Date.now()),counts=days.map(day=>recent.filter(x=>x.date&&day33(x.date)===day).length),max=Math.max(1,...counts);
+ const dayLabels=L('Po,Út,St,Čt,Pá,So,Ne','Пн,Вт,Ср,Чт,Пт,Сб,Вс','Пн,Вт,Ср,Чт,Пт,Сб,Нд','M,T,W,T,F,S,S').split(',');
+ const week=counts.map((n,i)=>'<div class="weekDay90'+(days[i]===today?' current90':'')+'"><div class="weekTrack90"><i style="--height90:'+Math.round(n/max*100)+'%"></i></div><b>'+n+'</b><small>'+esc(dayLabels[i])+'</small></div>').join('');
+ const pct=Math.min(100,Math.round(hits/Math.max(1,prefs.goal)*100));
+ return '<section class="snapshot90" aria-labelledby="snapshotTitle90"><div class="snapshotTop90"><h2 id="snapshotTitle90">'+esc(L('Tento týden','На этой неделе','Цього тижня','This week'))+'</h2><span>'+esc(L('Lekce','Уроки','Уроки','Lessons'))+'</span></div><div class="weekChart90" aria-label="'+esc(L('Počet lekcí podle posledního výsledku','Уроки по дате последнего результата','Уроки за датою останнього результату','Lessons by latest result date'))+'">'+week+'</div><div class="goalLine90"><span>'+esc(L('Dnešní cíl','Цель дня','Мета дня','Daily goal'))+'</span><strong>'+hits+' / '+prefs.goal+'</strong></div><progress max="100" value="'+pct+'" aria-label="'+esc(L('Dnešní cíl','Цель дня','Мета дня','Daily goal'))+'">'+pct+'%</progress><div class="snapshotStats90"><div><strong>'+done+' / '+total+'</strong><small>'+esc(t('completed'))+'</small></div><div><strong>'+review.length+'</strong><small>'+esc(L('K opakování','Повторить','Повторити','To review'))+'</small></div><div><strong>'+xp+'</strong><small>XP</small></div></div>'+btn(L('Podrobný pokrok','Подробный прогресс','Докладний прогрес','View progress'),'go:profile','outline small')+'</section>';
 }
 // Filters work only on the lessons already available for this learner.
 const all62=()=>L('Vše','Все','Усі','All');
@@ -1208,7 +1217,7 @@ dialogues.push(
 );
 // Czechly Mobile 1.0: account-scoped, conflict-aware vocabulary sync and public offline package.
 const mobileLabel10=()=>L('Mobilní aplikace a offline','Мобильное приложение и офлайн','Мобільний застосунок та офлайн','Mobile app & offline');
-const short10=k=>({home:L('Studium','Учёба','Навчання','Study'),practice:L('Cvičení','Практика','Практика','Practice'),saved:L('Uložené','Фразы','Фрази','Saved'),profile:L('Pokrok','Прогресс','Прогрес','Progress'),more:L('Více','Ещё','Більше','More')}[k]||t(k));
+const short10=k=>({studylist:L('Moje lekce','Уроки','Уроки','My lessons'),books:'EDU',home:L('Studium','Учёба','Навчання','Study'),practice:L('Cvičení','Практика','Практика','Practice'),saved:L('Uložené','Фразы','Фрази','Saved'),profile:L('Pokrok','Прогресс','Прогрес','Progress'),more:L('Více','Ещё','Більше','More')}[k]||t(k));
 const pack10=['beginner-ru','beginner-uk','beginner-en','advanced-ru','advanced-uk','advanced-en','practice24-ru','practice24-uk','practice24-en','v3-register','v3-motion','v3-gender','life-office','life-doctor','life-work','life-flat','life-phone','life-school','life-casual','life-extra'].map(x=>'./pdf/czechly-'+x+'.pdf');
 let install10=null, packState10='unknown', syncState10='idle', syncFlight10=null;
 const net10=()=>typeof navigator==='undefined'||navigator.onLine!==false;

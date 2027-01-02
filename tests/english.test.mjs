@@ -19,7 +19,7 @@ test('English student UI renders lessons, hints, materials and game',()=>{
  vm.runInContext(code.slice(0,code.lastIndexOf('\n(async()=>')),ctx);
  const run=s=>vm.runInContext(s,ctx);
  assert.equal(run('lang'),'en');
- assert.match(run('lessons=data;home()'),/Speak Czech. Without fear./);
+ assert.match(run('lessons=data;home()'),/Your learning/);
  run('shell(home())');
  assert.match(root.innerHTML,/English/);
  assert.match(run('catalog("beginner")'),/Sentence structure/);
