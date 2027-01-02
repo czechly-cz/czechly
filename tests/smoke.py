@@ -7,18 +7,20 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={'width':1440,'height':1000})
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
-    page.goto(url);page.get_by_role('heading',name='Говори чеською. Без страху.').wait_for()
+    page.goto(url);page.get_by_role('heading',name='Твоє навчання').wait_for()
     page.select_option('#lang','cs')
     page.get_by_role('heading',name='Tvoje studium').wait_for()
     page.screenshot(path='/tmp/czechly-desktop.png',full_page=True)
     nav=page.locator('.nav11')
     assert nav.locator('.menu-list11:visible').count()==0
-    assert nav.locator('button:visible').count()==8
+    assert nav.locator('button:visible').count()==12
+    assert nav.locator('[data-act="go:dictionary"]').is_visible()
     nav.locator('[data-fold="resources"]').click()
-    nav.locator('[data-act="go:dictionary"]').wait_for()
+    nav.locator('[data-act="go:saved"]').wait_for()
     nav.locator('[data-fold="courses"]').click()
     assert nav.locator('.menu-list11:visible').count()==1
-    assert not nav.locator('[data-act="go:dictionary"]').is_visible()
+    assert not nav.locator('[data-act="go:saved"]').is_visible()
+    assert nav.locator('[data-act="go:dictionary"]').is_visible()
     nav.locator('[data-act="go:beginner"]').click()
     page.locator('button[data-act="lesson:sentence"]').click()
     for word in ['Dnes','pracuji','doma']:
@@ -36,7 +38,6 @@ with sync_playwright() as p:
     page.locator('[data-act=tutorReset]').click();assert page.locator('.chat-answer').count()==0
     page.locator('[data-act="go:privacy"]').first.click();page.get_by_role('heading',name='Zásady zpracování a ochrany osobních údajů').wait_for()
     page.locator('[data-act="go:terms"]').first.click();page.get_by_role('heading',name='Obchodní podmínky / podmínky používání').wait_for()
-    nav.locator('[data-fold="train"]').click()
     nav.locator('[data-act="go:practice"]').click()
     page.locator('[data-act="go:game"]').click()
     page.locator('[data-act="gameStart:beginner"]').click()
@@ -49,7 +50,7 @@ with sync_playwright() as p:
     nav.locator('[data-act="go:admin"]').click();page.locator('[data-act=demoAdmin]').click();page.locator('[data-act="edit:byt"]').click();page.locator('input[name=title]').fill('Být – test editace');page.locator('#editor button[type=submit]').click();page.get_by_text('Být – test editace',exact=True).wait_for()
     page.locator('[data-act=new]').click();page.locator('[data-act=addQuestion]').click();assert page.locator('#questionRows fieldset').count()==2
     page.select_option('#lang','ru');page.get_by_role('heading',name='Администрирование').wait_for()
-    page.goto(url+'#home');page.get_by_role('heading',name='Говори по-чешски. Без страха.').wait_for()
+    page.goto(url+'#home');page.get_by_role('heading',name='Твоя учёба').wait_for()
     page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(300)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path='/tmp/czechly-mobile.png',full_page=True)

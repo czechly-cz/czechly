@@ -21,17 +21,22 @@ with sync_playwright() as p:
  page.goto(base+'?lang=cs#books')
  page.locator('.edu-card').first.wait_for()
  page.wait_for_load_state('networkidle')
- assert page.locator('.edu-card').count()==3
+ assert page.locator('.edu-card').count()==6
  assert page.locator('a[href*="reader.html"]').count()==0
+ page.locator('[data-edu="volume:advanced"]').click()
+ assert page.locator('.edu-card').count()==3
+ assert page.locator('.edu-card a[href$="-preview.pdf"]').count()==3
+ assert page.locator('a[href*="reader.html"]').count()==0
+ page.locator('[data-edu="volume:all"]').click()
  page.locator('[data-edu-search]').fill('ucebnice')
- assert page.locator('.edu-card').count()==1
+ assert page.locator('.edu-card').count()==2
  page.locator('[data-edu-search]').fill('xyzz000')
  assert page.locator('.edu-card').count()==0
  page.locator('[data-edu-search]').fill('')
  page.locator('[data-edu-filter]').select_option('mine')
  assert page.locator('.edu-card').count()==0
  page.locator('[data-edu-filter]').select_option('all')
- assert page.locator('.edu-card').count()==3
+ assert page.locator('.edu-card').count()==6
  assert page.locator('[data-edu-resources] article').count()==20
  page.locator('[data-edu-resource-filter=type]').select_option('grammar')
  assert page.locator('[data-edu-resources] article').count()==3
@@ -57,7 +62,7 @@ with sync_playwright() as p:
  page.screenshot(path='/tmp/czechly-edu-desktop.png',full_page=True)
  for lang in ['ru','uk','en']:
   page.goto(base+'?lang='+lang+'#books');page.locator('.edu-card').first.wait_for()
-  assert page.locator('.edu-card').count()==3 and 'undefined' not in page.locator('.edu74').inner_text()
+  assert page.locator('.edu-card').count()==6 and 'undefined' not in page.locator('.edu74').inner_text()
  page.set_viewport_size({'width':375,'height':812})
  page.goto(base+'?lang=cs#books');page.locator('.edu-card').first.wait_for()
  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -68,7 +73,7 @@ with sync_playwright() as p:
  # New standalone publisher, separate from the study-room shell.
  page.goto(base+'edu/index.html?lang=cs')
  page.locator('.edu-card').first.wait_for()
- assert page.locator('.edu-card').count()==3
+ assert page.locator('.edu-card').count()==6
  assert page.locator('.edu-landing-brand').is_visible()
  assert page.locator('#edu-next').is_visible()
  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
