@@ -34,7 +34,7 @@ jobs:
       - run: npm run build -w apps/web
       - run: node --check apps/web/public/app.js
       - run: node --check apps/web/public/cloud.js
-      - run: node --test tests/cloud-auth.test.mjs tests/english.test.mjs tests/features32.test.mjs tests/features33.test.mjs tests/mobile10.test.mjs tests/start40.test.mjs tests/voice41.test.mjs tests/studio50.test.mjs tests/v51.test.mjs tests/analytics63.test.mjs tests/features70.test.mjs tests/features71.test.mjs tests/features73.test.mjs tests/edu74.test.mjs tests/edu75.test.mjs tests/edu81.test.mjs tests/brand82.test.mjs tests/edu83.test.mjs tests/study84.test.mjs
+      - run: node --test tests/cloud-auth.test.mjs tests/english.test.mjs tests/features32.test.mjs tests/features33.test.mjs tests/mobile10.test.mjs tests/start40.test.mjs tests/voice41.test.mjs tests/studio50.test.mjs tests/v51.test.mjs tests/analytics63.test.mjs tests/features70.test.mjs tests/features71.test.mjs tests/features73.test.mjs tests/edu74.test.mjs tests/edu75.test.mjs tests/edu81.test.mjs tests/brand82.test.mjs tests/edu83.test.mjs tests/study84.test.mjs tests/design90.test.mjs
       - run: node scripts/voice-lines.mjs --check
       - run: python3 scripts/voice-build.py check
       - run: npx prisma migrate deploy --schema apps/api/prisma/schema.prisma
@@ -49,17 +49,22 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - run: |
-          python -m http.server 8765 --directory apps/web/public &
-          python tests/smoke.py
-          python tests/smoke33.py
-          python tests/smoke_mobile10.py
-          python tests/smoke_start40.py
-          python tests/smoke_voice41.py
-          python tests/smoke_studio50.py
-          python tests/smoke51.py
-          python tests/smoke_analytics63.py
-          python tests/smoke_edu74.py
-          python tests/smoke_edu81.py
-          python tests/smoke_brand82.py
-          python tests/smoke_study84.py
+      - name: Browser smoke tests (report all failures)
+        run: |
+          python -m http.server 8765 --directory apps/web/public > /tmp/czechly-web.log 2>&1 &
+          web_pid=$!
+          trap 'kill "$web_pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS http://localhost:8765/ >/dev/null && break; sleep 1; done
+          curl -fsS http://localhost:8765/ >/dev/null
+          failed=0
+          for test in tests/smoke.py tests/smoke33.py tests/smoke_mobile10.py tests/smoke_start40.py tests/smoke_voice41.py tests/smoke_studio50.py tests/smoke51.py tests/smoke_analytics63.py tests/smoke_edu74.py tests/smoke_edu81.py tests/smoke_brand82.py tests/smoke_study84.py; do
+            echo "::group::$test"
+            if python "$test"; then
+              echo "PASS: $test"
+            else
+              echo "::error file=$test::Browser smoke test failed"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failed"

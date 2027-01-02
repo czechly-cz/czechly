@@ -1,5 +1,6 @@
 """Editorial audio and reader management UI with synthetic auth/data, never real accounts."""
 import os
+import re
 from playwright.sync_api import sync_playwright
 base=os.environ.get('CZECHLY_URL','http://127.0.0.1:8765/')
 with sync_playwright() as p:
@@ -20,7 +21,8 @@ with sync_playwright() as p:
  if(p==='edu/audio')return {track:1,bytes:new Uint8Array([0x49,0x44,0x33]),transcript:'Chráněný testovací přepis'};
  throw Error('Not mocked');
  }};"""
- page.route('**/cloud.js?v=90',lambda r:r.fulfill(body=mock,content_type='application/javascript'))
+ cloud_script=re.compile(r'/cloud\.js(?:\?.*)?$')
+ page.route(cloud_script,lambda r:r.fulfill(body=mock,content_type='application/javascript'))
  page.reload()
  page.locator('[data-audio-player]').wait_for(state='visible')
  assert page.locator('audio').get_attribute('src').startswith('blob:')
@@ -28,7 +30,7 @@ with sync_playwright() as p:
  page.evaluate("window.dispatchEvent(new StorageEvent('storage',{key:'czechly:cloud-session'}))")
  assert page.locator('[data-audio-player]').is_hidden()
  assert page.locator('[data-transcript-text]').text_content()==''
- page.unroute('**/cloud.js?v=90')
+ page.unroute(cloud_script)
  # Render in a controlled page using the actual public admin component.
  page.goto(base+'edu/index.html?lang=cs')
  page.evaluate("""() => {
